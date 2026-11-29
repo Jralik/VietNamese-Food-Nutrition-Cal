@@ -29,8 +29,8 @@ import json
 from pathlib import Path
 
 from utils import (
-    _display_detected_frame, detect_camera, detect_image, detect_video, detect_webcam,
-    load_model, calculate_bmi, calculate_tdee_mifflin_st_jeor,
+    _display_detected_frame, detect_camera, detect_image, detect_multi_view_images,
+    detect_video, detect_webcam, load_model, calculate_bmi, calculate_tdee_mifflin_st_jeor,
     build_structured_facts, retrieve_context
 )
 import ui_components as ui
@@ -186,8 +186,16 @@ def render_sidebar_ai_config():
         )
         st.success(f"✅ Đã kết nối Ollama Local (`{st.session_state.ollama_model}`)", icon=None)
     elif llm_provider == "Gemini":
+        # Auto-load key from .streamlit/secrets.toml if not yet set in session
+        if not st.session_state.get("gemini_api_key"):
+            try:
+                _sec_key = st.secrets.get("GEMINI_API_KEY", "")
+                if _sec_key:
+                    st.session_state.gemini_api_key = _sec_key
+            except Exception:
+                pass
         api_key_input = st.text_input("Gemini API Key", type="password",
-                                      help="Nhận key miễn phí từ Google AI Studio")
+                                      help="Nhận key miễn phí từ Google AI Studio (tự nạp từ .streamlit/secrets.toml nếu có)")
         if api_key_input:
             st.session_state.gemini_api_key = api_key_input
         if st.session_state.get("gemini_api_key"):
@@ -410,21 +418,32 @@ def render_scan_tab():
     _foodsam_ok = os.path.isdir(os.path.join(_pc.FOODSAM_REPO, "env"))
     _config_default = getattr(_pc, "SEGMENTATION_BACKEND", "sam2")
 
+    _backend_options = ["mobilesam", "sam2", "foodsam"]
+
     def _backend_label(b):
-        if b == "sam2":
-            label = "SAM2 — box-prompted, nhanh"
+        if b == "mobilesam":
+            label = "MobileSAM — TinyViT box-prompted, nhanh nhất"
+        elif b == "sam2":
+            label = "SAM2 — Hiera-Small box-prompted"
         else:
             label = "FoodSAM — SAM2 + SETR FoodSeg103 + ingredient"
         if b == _config_default:
             label += "  ★ mặc định (pipeline_config)"
         return label
 
+    _default_idx = (
+        _backend_options.index(_config_default)
+        if _config_default in _backend_options
+        else 0
+    )
+
     seg_backend = st.selectbox(
         "Backend phân đoạn (ước lượng khẩu phần)",
-        ["sam2", "foodsam"],
+        _backend_options,
         format_func=_backend_label,
-        index=1 if _config_default == "foodsam" else 0,
-        help=("SAM2: phân đoạn theo bbox YOLO (nhanh). FoodSAM: chạy trong môi "
+        index=_default_idx,
+        help=("MobileSAM: phân đoạn theo bbox YOLO (TinyViT, nhẹ và nhanh nhất). "
+              "SAM2: phân đoạn theo bbox YOLO (Hiera-Small). FoodSAM: chạy trong môi "
               "trường riêng, thêm nhãn ngữ nghĩa món và tách nguyên liệu "
               "(trứng, rau...) ngoài bbox món — chậm hơn (~1-3 phút/ảnh). "
               "Giá trị ban đầu lấy từ SEGMENTATION_BACKEND trong pipeline_config.py."
@@ -432,6 +451,21 @@ def render_scan_tab():
                  "chọn FoodSAM sẽ fallback về dinh dưỡng phần chuẩn.")),
     )
     st.session_state.seg_backend = seg_backend
+
+    _yolo26_onnx_ok = os.path.exists(os.path.join(".", "model", "yolov26", "best.onnx"))
+    use_ensemble = st.checkbox(
+        "🤝 Bật Ensemble phát hiện (YOLOv10b + YOLO26m ONNX — độ chính xác cao)",
+        value=bool(st.session_state.get("use_yolo_ensemble", False)),
+        disabled=not _yolo26_onnx_ok,
+        help=(
+            "Kết hợp 2 mô hình phát hiện độc lập trên VietFood67 (0 tham số tinh chỉnh): "
+            "tăng độ chính xác nhận diện đúng lớp (+5,6%), giảm hơn nửa ảnh bỏ sót 0-box (18 → 8), "
+            "đặc biệt hiệu quả khi dùng cùng chế độ Đa góc chụp (Multi-View Median). "
+            "Tốn thêm ~1,2 giây/ảnh trên CPU; tắt để giữ chế độ Nhanh mặc định."
+            + ("" if _yolo26_onnx_ok else " ⚠️ Chưa tìm thấy model/yolov26/best.onnx.")
+        ),
+    )
+    st.session_state.use_yolo_ensemble = bool(use_ensemble and _yolo26_onnx_ok)
 
     with st.expander("🚦 Hệ thống màu giao thông cho giá trị dinh dưỡng"):
         ui.traffic_legend(st)
@@ -442,7 +476,7 @@ def render_scan_tab():
 
     input_mode = st.radio(
         "Nguồn ảnh / video",
-        ["🖼️ Ảnh mẫu (Demo)", "📁 Tải ảnh lên", "🎥 Video", "📷 Webcam", "📡 IP Camera"],
+        ["🖼️ Ảnh mẫu (Demo)", "📁 Tải ảnh lên", "📐 Đa góc chụp (Multi-View)", "🎥 Video", "📷 Webcam", "📡 IP Camera"],
         horizontal=True,
         label_visibility="collapsed",
     )
@@ -451,6 +485,8 @@ def render_scan_tab():
         _render_demo_mode(confidence, model1)
     elif input_mode == "📁 Tải ảnh lên":
         _render_image_mode(confidence, model1)
+    elif input_mode == "📐 Đa góc chụp (Multi-View)":
+        _render_multiview_mode(confidence, model1)
     elif input_mode == "🎥 Video":
         _render_video_mode(confidence, model1)
     elif input_mode == "📷 Webcam":
@@ -502,6 +538,26 @@ def _render_image_mode(confidence, model1):
                                      type=["png", "jpg", "jpeg"])
     if uploaded_file:
         detect_image(confidence, model=model1, uploaded_file=uploaded_file)
+
+
+def _render_multiview_mode(confidence, model1):
+    with st.expander("📖 Hướng dẫn: phân tích đa góc chụp (Multi-View Median)"):
+        st.markdown("""
+        - Tải lên **2–5 ảnh** (khuyến nghị **3 góc chụp khác nhau**, nghiêng nhẹ ~15°–35°) của **cùng một bữa ăn** có đặt **marker ArUco 30 mm**.
+        - Hệ thống tự động ước lượng từng góc rồi **gộp trung vị (0 tham số)** để khử nhiễu góc chụp 3D và lọc bỏ phát hiện nhiễu đơn góc (giảm sai số E2E trọn bữa ~6–10 điểm %).
+        - Gợi ý: tích thêm tùy chọn **Ensemble (YOLOv10b + YOLO26m ONNX)** bên trên để đạt độ chính xác cao nhất.
+        """)
+    uploaded_files = st.file_uploader(
+        "Chọn 2–5 ảnh từ các góc chụp khác nhau của cùng bữa ăn",
+        accept_multiple_files=True,
+        type=["png", "jpg", "jpeg"],
+        key="multiview_uploader",
+    )
+    if uploaded_files:
+        if len(uploaded_files) > 5:
+            st.warning("⚠️ Chỉ xử lý tối đa 5 ảnh đầu tiên để đảm bảo tốc độ phản hồi.")
+            uploaded_files = uploaded_files[:5]
+        detect_multi_view_images(confidence, uploaded_files=uploaded_files, model=model1)
 
 
 def _render_video_mode(confidence, model1):
@@ -948,11 +1004,11 @@ def render_chat_tab():
                             except Exception:
                                 pass
                             if not models_to_try:
-                                models_to_try = ["gemini-3.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
-                            for latest in ["gemini-3.5-flash", "gemini-2.0-flash"]:
+                                models_to_try = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
+                            for latest in ["gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]:
                                 if latest in models_to_try:
                                     models_to_try.remove(latest)
-                                    models_to_try.insert(0, latest)
+                                models_to_try.insert(0, latest)
                             success = False
                             last_error = ""
                             response_text = ""

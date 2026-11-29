@@ -69,16 +69,23 @@ def volume_pipeline_available(backend: Optional[str] = None) -> bool:
     return True
 
 
-def extract_yolo_detections(result, class_names: list, bbox_scale=None) -> List[Dict]:
+def extract_yolo_detections(
+    result,
+    class_names: list,
+    bbox_scale=None,
+    min_confidence: Optional[float] = None,
+) -> List[Dict]:
     """Convert an Ultralytics Results object into pipeline detection dicts.
 
     Each dict: {"bbox": (x1, y1, x2, y2), "class_name": str, "confidence": float}.
-    Non-food classes and low-confidence boxes are skipped.
+    Non-food classes and boxes below `min_confidence` (defaults to
+    MIN_DETECTION_CONFIDENCE) are skipped.
 
     `bbox_scale` = (sx, sy) rescales boxes from the original image space (the
     coordinates Ultralytics already maps detections back to) to the
     aspect-preserving source image given to the volume pipeline.
     """
+    thr = MIN_DETECTION_CONFIDENCE if min_confidence is None else float(min_confidence)
     detections: List[Dict] = []
     for r in result:
         for box in r.boxes:
@@ -89,7 +96,7 @@ def extract_yolo_detections(result, class_names: list, bbox_scale=None) -> List[
             if class_name == NON_FOOD_CLASS:
                 continue
             conf = float(box.conf[0].item())
-            if conf < MIN_DETECTION_CONFIDENCE:
+            if conf < thr:
                 continue
             xyxy = box.xyxy
             if hasattr(xyxy, "cpu"):

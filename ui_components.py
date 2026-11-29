@@ -402,6 +402,7 @@ def portion_badge_html(volume_cm3, mass_g, mass_std_g, confidence_level):
 
 _BACKEND_DISPLAY = {
     "FoodSAMSegmenter": "FoodSAM (SAM2 + SETR + tách nguyên liệu)",
+    "MobileSAMSegmenter": "MobileSAM (TinyViT theo bbox YOLO)",
     "SAM2Segmenter": "SAM2 (theo bbox YOLO)",
 }
 
@@ -426,6 +427,7 @@ def time_note_html(yolo_s=None, pipeline_s=None, backend_label=None):
         chips.append(f"<b>{format_duration(yolo_s)}</b> nhận diện (YOLO)")
     if pipeline_s is not None:
         stage = ("pipeline ước lượng khẩu phần (FoodSAM)" if backend_label == "FoodSAM"
+                 else "pipeline ước lượng khẩu phần (MobileSAM)" if backend_label == "MobileSAM"
                  else "pipeline ước lượng khẩu phần (SAM2)" if backend_label == "SAM2"
                  else "pipeline ước lượng khẩu phần")
         chips.append(f"<b>{format_duration(pipeline_s)}</b> {stage}")
@@ -440,6 +442,15 @@ def time_note_html(yolo_s=None, pipeline_s=None, backend_label=None):
 def volume_note_html(scale_source=None, error=None, requested_backend=None,
                      backend_used=None, fallback_used=False, seg_error=None):
     lines = []
+    if scale_source == "reference_serving_fallback":
+        lines.append(
+            "<div class='volume-status-note' style='border-left-color: #F59E0B;'>⚠️ "
+            "<b>Không phát hiện marker ArUco 30 mm hoặc bảng bàn cờ</b> "
+            "(<code>reference_serving_fallback</code>) — hệ thống không ước lượng thể tích "
+            "bằng phỏng đoán đĩa mà hiển thị dinh dưỡng theo <b>khẩu phần tham chiếu chuẩn</b>. "
+            "Hãy chụp lại kèm marker ArUco 30 mm để ước lượng đúng cho bữa ăn của bạn.</div>"
+        )
+        return "".join(lines)
     if scale_source:
         backend_html = ""
         if backend_used:

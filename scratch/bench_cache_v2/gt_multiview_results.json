@@ -1,0 +1,969 @@
+{
+  "group_gt_multiview": {
+    "1-View": {
+      "n_servings": 97,
+      "mae": 64.29,
+      "rmse": 95.16,
+      "mape": 31.58,
+      "med_ape": 28.33,
+      "mpe": -8.03,
+      "r": null
+    },
+    "2-View Mean": {
+      "n_servings": 97,
+      "mae": 59.22,
+      "rmse": 86.09,
+      "mape": 28.21,
+      "med_ape": 23.09,
+      "mpe": -8.03,
+      "r": null
+    },
+    "3-View Median": {
+      "n_servings": 97,
+      "mae": 56.41,
+      "rmse": 80.5,
+      "mape": 26.94,
+      "med_ape": 22.51,
+      "mpe": -10.12,
+      "r": null
+    },
+    "3-View Mean": {
+      "n_servings": 97,
+      "mae": 56.99,
+      "rmse": 82.85,
+      "mape": 26.58,
+      "med_ape": 23.49,
+      "mpe": -8.03,
+      "r": null
+    },
+    "All-View Median": {
+      "n_servings": 97,
+      "mae": 56.06,
+      "rmse": 78.03,
+      "mape": 26.54,
+      "med_ape": 22.34,
+      "mpe": -10.34,
+      "r": 0.951
+    },
+    "All-View Mean": {
+      "n_servings": 97,
+      "mae": 55.48,
+      "rmse": 80.49,
+      "mape": 25.5,
+      "med_ape": 21.49,
+      "mpe": -8.03,
+      "r": 0.946
+    }
+  },
+  "meal_gt_multiview": {
+    "1-View": {
+      "n_servings": 76,
+      "mae": 74.66,
+      "rmse": 108.42,
+      "mape": 29.86,
+      "med_ape": 22.42,
+      "mpe": -11.43,
+      "r": null
+    },
+    "2-View Mean": {
+      "n_servings": 76,
+      "mae": 69.77,
+      "rmse": 99.29,
+      "mape": 27.23,
+      "med_ape": 21.45,
+      "mpe": -11.43,
+      "r": null
+    },
+    "3-View Median": {
+      "n_servings": 76,
+      "mae": 67.06,
+      "rmse": 93.97,
+      "mape": 26.48,
+      "med_ape": 20.76,
+      "mpe": -13.19,
+      "r": null
+    },
+    "3-View Mean": {
+      "n_servings": 76,
+      "mae": 67.89,
+      "rmse": 96.05,
+      "mape": 25.97,
+      "med_ape": 22.91,
+      "mpe": -11.43,
+      "r": null
+    },
+    "All-View Median": {
+      "n_servings": 76,
+      "mae": 66.46,
+      "rmse": 90.65,
+      "mape": 26.17,
+      "med_ape": 20.76,
+      "mpe": -13.47,
+      "r": 0.951
+    },
+    "All-View Mean": {
+      "n_servings": 76,
+      "mae": 66.54,
+      "rmse": 93.7,
+      "mape": 25.09,
+      "med_ape": 21.02,
+      "mpe": -11.43,
+      "r": 0.946
+    }
+  },
+  "meal_residuals": [
+    {
+      "session": "BanhXeo::banhxeo",
+      "n_views": 3,
+      "gt_g": 227.8,
+      "pred_med_g": 37.1,
+      "err_g": -190.7,
+      "ape_pct": 83.71,
+      "classes": [
+        "Banh xeo (Vietnamese sizzling pancake)"
+      ]
+    },
+    {
+      "session": "Ca::thitgachien",
+      "n_views": 4,
+      "gt_g": 54.6,
+      "pred_med_g": 98.0,
+      "err_g": 43.4,
+      "ape_pct": 79.49,
+      "classes": [
+        "Ca (Fish)"
+      ]
+    },
+    {
+      "session": "Oc::oc",
+      "n_views": 4,
+      "gt_g": 280.9,
+      "pred_med_g": 77.7,
+      "err_g": -203.2,
+      "ape_pct": 72.36,
+      "classes": [
+        "Oc (Snails)"
+      ]
+    },
+    {
+      "session": "Trung::trungchien1",
+      "n_views": 3,
+      "gt_g": 107.0,
+      "pred_med_g": 168.6,
+      "err_g": 61.6,
+      "ape_pct": 57.57,
+      "classes": [
+        "Trung (Egg)"
+      ]
+    },
+    {
+      "session": "DuaLeo::dualeo1",
+      "n_views": 3,
+      "gt_g": 63.0,
+      "pred_med_g": 28.0,
+      "err_g": -35.0,
+      "ape_pct": 55.56,
+      "classes": [
+        "Dua leo (Cucumber)"
+      ]
+    },
+    {
+      "session": "ThitNuong::comthitnuong2",
+      "n_views": 3,
+      "gt_g": 297.8,
+      "pred_med_g": 458.4,
+      "err_g": 160.6,
+      "ape_pct": 53.93,
+      "classes": [
+        "Com tam (Broken rice)"
+      ]
+    },
+    {
+      "session": "KhoQuaThit::kho qua thit",
+      "n_views": 3,
+      "gt_g": 408.2,
+      "pred_med_g": 619.1,
+      "err_g": 210.9,
+      "ape_pct": 51.67,
+      "classes": [
+        "Canh (Soup)"
+      ]
+    },
+    {
+      "session": "KhoQuaThit::kho qua thit",
+      "n_views": 5,
+      "gt_g": 149.4,
+      "pred_med_g": 72.3,
+      "err_g": -77.1,
+      "ape_pct": 51.61,
+      "classes": [
+        "Kho qua thit (Stuffed bitter melon soup)"
+      ]
+    },
+    {
+      "session": "Ca::ca1",
+      "n_views": 4,
+      "gt_g": 111.4,
+      "pred_med_g": 54.2,
+      "err_g": -57.2,
+      "ape_pct": 51.35,
+      "classes": [
+        "Ca (Fish)"
+      ]
+    },
+    {
+      "session": "Mi::mi",
+      "n_views": 5,
+      "gt_g": 167.3,
+      "pred_med_g": 250.2,
+      "err_g": 82.9,
+      "ape_pct": 49.55,
+      "classes": [
+        "Mi (Egg noodles)"
+      ]
+    },
+    {
+      "session": "ComGa::comga2",
+      "n_views": 3,
+      "gt_g": 572.1,
+      "pred_med_g": 304.3,
+      "err_g": -267.8,
+      "ape_pct": 46.81,
+      "classes": [
+        "Com chien ga (Fried rice with chicken)",
+        "Thit ga (Chicken)"
+      ]
+    },
+    {
+      "session": "CaChua::cachua1",
+      "n_views": 3,
+      "gt_g": 212.8,
+      "pred_med_g": 113.8,
+      "err_g": -99.0,
+      "ape_pct": 46.52,
+      "classes": [
+        "Ca chua (Tomato)"
+      ]
+    },
+    {
+      "session": "BanhXeo::banhxeo2",
+      "n_views": 5,
+      "gt_g": 142.8,
+      "pred_med_g": 77.6,
+      "err_g": -65.2,
+      "ape_pct": 45.66,
+      "classes": [
+        "Banh xeo (Vietnamese sizzling pancake)"
+      ]
+    },
+    {
+      "session": "ThitBo::thitbo",
+      "n_views": 3,
+      "gt_g": 98.1,
+      "pred_med_g": 53.8,
+      "err_g": -44.3,
+      "ape_pct": 45.16,
+      "classes": [
+        "Thit bo (Beef)"
+      ]
+    },
+    {
+      "session": "ThitNuong::thitnuong1",
+      "n_views": 5,
+      "gt_g": 94.5,
+      "pred_med_g": 136.0,
+      "err_g": 41.5,
+      "ape_pct": 43.92,
+      "classes": [
+        "Thit nuong (Grilled meat)"
+      ]
+    },
+    {
+      "session": "CaChua::cachua3",
+      "n_views": 3,
+      "gt_g": 58.8,
+      "pred_med_g": 33.6,
+      "err_g": -25.2,
+      "ape_pct": 42.86,
+      "classes": [
+        "Ca chua (Tomato)"
+      ]
+    },
+    {
+      "session": "SupCua::supcua",
+      "n_views": 6,
+      "gt_g": 470.6,
+      "pred_med_g": 270.6,
+      "err_g": -200.0,
+      "ape_pct": 42.5,
+      "classes": [
+        "Sup cua (Crab soup)"
+      ]
+    },
+    {
+      "session": "ComGa::comga1",
+      "n_views": 8,
+      "gt_g": 466.1,
+      "pred_med_g": 271.0,
+      "err_g": -195.1,
+      "ape_pct": 41.85,
+      "classes": [
+        "Com chien ga (Fried rice with chicken)"
+      ]
+    },
+    {
+      "session": "Trung::trung1",
+      "n_views": 3,
+      "gt_g": 53.4,
+      "pred_med_g": 31.2,
+      "err_g": -22.2,
+      "ape_pct": 41.57,
+      "classes": [
+        "Trung (Egg)"
+      ]
+    },
+    {
+      "session": "ComChienDuongChau::com chien",
+      "n_views": 5,
+      "gt_g": 459.5,
+      "pred_med_g": 647.7,
+      "err_g": 188.2,
+      "ape_pct": 40.96,
+      "classes": [
+        "Com chien duong chau (Yangzhou fried rice)"
+      ]
+    },
+    {
+      "session": "BanhCuon::banhcuon2",
+      "n_views": 4,
+      "gt_g": 293.3,
+      "pred_med_g": 175.6,
+      "err_g": -117.7,
+      "ape_pct": 40.13,
+      "classes": [
+        "Banh cuon (Rolled rice pancake)"
+      ]
+    },
+    {
+      "session": "ThitGa::thitga1",
+      "n_views": 4,
+      "gt_g": 298.4,
+      "pred_med_g": 183.4,
+      "err_g": -114.9,
+      "ape_pct": 38.52,
+      "classes": [
+        "Thit ga (Chicken)"
+      ]
+    },
+    {
+      "session": "ChaGio::cha gio",
+      "n_views": 10,
+      "gt_g": 115.3,
+      "pred_med_g": 71.3,
+      "err_g": -44.0,
+      "ape_pct": 38.16,
+      "classes": [
+        "Cha gio (Spring rolls)"
+      ]
+    },
+    {
+      "session": "LongHeo::long heo",
+      "n_views": 3,
+      "gt_g": 74.2,
+      "pred_med_g": 48.2,
+      "err_g": -26.0,
+      "ape_pct": 35.04,
+      "classes": [
+        "Long heo (Pork offal)"
+      ]
+    },
+    {
+      "session": "BanhTrang::banhtrangtron1",
+      "n_views": 3,
+      "gt_g": 210.5,
+      "pred_med_g": 139.0,
+      "err_g": -71.5,
+      "ape_pct": 33.97,
+      "classes": [
+        "Banh trang tron (Rice paper salad)"
+      ]
+    },
+    {
+      "session": "BanhKhot::banhkhot1",
+      "n_views": 7,
+      "gt_g": 172.4,
+      "pred_med_g": 115.1,
+      "err_g": -57.3,
+      "ape_pct": 33.24,
+      "classes": [
+        "Banh khot (Mini savory pancakes)"
+      ]
+    },
+    {
+      "session": "ThitGa::thitga2",
+      "n_views": 5,
+      "gt_g": 370.4,
+      "pred_med_g": 250.0,
+      "err_g": -120.4,
+      "ape_pct": 32.51,
+      "classes": [
+        "Thit ga (Chicken)"
+      ]
+    },
+    {
+      "session": "ThitGa::thitga",
+      "n_views": 4,
+      "gt_g": 157.4,
+      "pred_med_g": 107.7,
+      "err_g": -49.7,
+      "ape_pct": 31.58,
+      "classes": [
+        "Thit ga (Chicken)"
+      ]
+    },
+    {
+      "session": "BongCai::bongcai",
+      "n_views": 4,
+      "gt_g": 72.8,
+      "pred_med_g": 50.3,
+      "err_g": -22.5,
+      "ape_pct": 30.84,
+      "classes": [
+        "Bong cai (Cauliflower)"
+      ]
+    },
+    {
+      "session": "BanhXeo::banhxeo1",
+      "n_views": 4,
+      "gt_g": 292.5,
+      "pred_med_g": 204.3,
+      "err_g": -88.2,
+      "ape_pct": 30.15,
+      "classes": [
+        "Banh xeo (Vietnamese sizzling pancake)"
+      ]
+    },
+    {
+      "session": "BunCha::buncha2",
+      "n_views": 3,
+      "gt_g": 718.4,
+      "pred_med_g": 502.0,
+      "err_g": -216.4,
+      "ape_pct": 30.12,
+      "classes": [
+        "Bun (Rice vermicelli)",
+        "Bun cha (Grilled pork with vermicelli)",
+        "Rau (Vegetables)"
+      ]
+    },
+    {
+      "session": "BanhTrang::banhtrangtron2",
+      "n_views": 4,
+      "gt_g": 166.6,
+      "pred_med_g": 117.3,
+      "err_g": -49.3,
+      "ape_pct": 29.59,
+      "classes": [
+        "Banh trang tron (Rice paper salad)"
+      ]
+    },
+    {
+      "session": "Bun::bun",
+      "n_views": 6,
+      "gt_g": 272.7,
+      "pred_med_g": 192.2,
+      "err_g": -80.5,
+      "ape_pct": 29.52,
+      "classes": [
+        "Bun (Rice vermicelli)"
+      ]
+    },
+    {
+      "session": "ComSuonTrung::img_20260927",
+      "n_views": 6,
+      "gt_g": 75.9,
+      "pred_med_g": 55.2,
+      "err_g": -20.7,
+      "ape_pct": 27.27,
+      "classes": [
+        "Thit nuong (Grilled meat)"
+      ]
+    },
+    {
+      "session": "DauHu::dauhu",
+      "n_views": 4,
+      "gt_g": 51.9,
+      "pred_med_g": 40.2,
+      "err_g": -11.7,
+      "ape_pct": 22.54,
+      "classes": [
+        "Dau hu (Tofu)"
+      ]
+    },
+    {
+      "session": "NuiXaoBo::nui xao bo",
+      "n_views": 12,
+      "gt_g": 288.5,
+      "pred_med_g": 224.1,
+      "err_g": -64.4,
+      "ape_pct": 22.34,
+      "classes": [
+        "Nui xao bo (Stir-fried macaroni with beef)"
+      ]
+    },
+    {
+      "session": "Muc::muclau",
+      "n_views": 4,
+      "gt_g": 46.4,
+      "pred_med_g": 36.5,
+      "err_g": -9.9,
+      "ape_pct": 21.44,
+      "classes": [
+        "Muc (Squid)"
+      ]
+    },
+    {
+      "session": "ThitKho::thitkho2",
+      "n_views": 3,
+      "gt_g": 55.6,
+      "pred_med_g": 43.9,
+      "err_g": -11.7,
+      "ape_pct": 21.04,
+      "classes": [
+        "Thit kho (Braised pork)"
+      ]
+    },
+    {
+      "session": "ChaoLong::chao long",
+      "n_views": 3,
+      "gt_g": 839.6,
+      "pred_med_g": 1011.6,
+      "err_g": 172.0,
+      "ape_pct": 20.49,
+      "classes": [
+        "Chao long (Pork organ congee)",
+        "Long heo (Pork offal)"
+      ]
+    },
+    {
+      "session": "KhoaiTayChien::khoai tay chien",
+      "n_views": 5,
+      "gt_g": 153.3,
+      "pred_med_g": 123.5,
+      "err_g": -29.8,
+      "ape_pct": 19.44,
+      "classes": [
+        "Khoai tay chien (French fries)"
+      ]
+    },
+    {
+      "session": "CaChua::cachua2",
+      "n_views": 3,
+      "gt_g": 79.6,
+      "pred_med_g": 65.0,
+      "err_g": -14.6,
+      "ape_pct": 18.34,
+      "classes": [
+        "Ca chua (Tomato)"
+      ]
+    },
+    {
+      "session": "Nam::nam",
+      "n_views": 3,
+      "gt_g": 143.8,
+      "pred_med_g": 118.1,
+      "err_g": -25.7,
+      "ape_pct": 17.87,
+      "classes": [
+        "Nam (Mushroom)"
+      ]
+    },
+    {
+      "session": "BoKho::bokho1",
+      "n_views": 4,
+      "gt_g": 554.2,
+      "pred_med_g": 652.2,
+      "err_g": 98.0,
+      "ape_pct": 17.68,
+      "classes": [
+        "Banh mi (Vietnamese baguette sandwich)",
+        "Bo kho (Beef stew)",
+        "Rau (Vegetables)"
+      ]
+    },
+    {
+      "session": "GoiCuon::goi cuon",
+      "n_views": 11,
+      "gt_g": 173.7,
+      "pred_med_g": 145.6,
+      "err_g": -28.1,
+      "ape_pct": 16.18,
+      "classes": [
+        "Goi cuon (Fresh spring rolls)"
+      ]
+    },
+    {
+      "session": "BanhMi::banhmiductri",
+      "n_views": 3,
+      "gt_g": 210.0,
+      "pred_med_g": 177.1,
+      "err_g": -32.9,
+      "ape_pct": 15.67,
+      "classes": [
+        "Banh mi (Vietnamese baguette sandwich)"
+      ]
+    },
+    {
+      "session": "ThitNuong::thitchien2",
+      "n_views": 3,
+      "gt_g": 56.1,
+      "pred_med_g": 47.6,
+      "err_g": -8.5,
+      "ape_pct": 15.15,
+      "classes": [
+        "Thit nuong (Grilled meat)"
+      ]
+    },
+    {
+      "session": "Xoi::xoi1",
+      "n_views": 7,
+      "gt_g": 316.0,
+      "pred_med_g": 268.6,
+      "err_g": -47.4,
+      "ape_pct": 15.0,
+      "classes": [
+        "Xoi (Sticky rice)"
+      ]
+    },
+    {
+      "session": "BunMam::bunmam",
+      "n_views": 6,
+      "gt_g": 987.0,
+      "pred_med_g": 840.3,
+      "err_g": -146.7,
+      "ape_pct": 14.86,
+      "classes": [
+        "Bun mam (Fermented fish noodle soup)",
+        "Rau (Vegetables)"
+      ]
+    },
+    {
+      "session": "BanhBeo::banh beo",
+      "n_views": 9,
+      "gt_g": 248.9,
+      "pred_med_g": 283.5,
+      "err_g": 34.6,
+      "ape_pct": 13.9,
+      "classes": [
+        "Banh beo (Vietnamese savory steamed rice cake)"
+      ]
+    },
+    {
+      "session": "BanhMi::banh-mi250g",
+      "n_views": 4,
+      "gt_g": 255.6,
+      "pred_med_g": 220.3,
+      "err_g": -35.3,
+      "ape_pct": 13.81,
+      "classes": [
+        "Banh mi (Vietnamese baguette sandwich)"
+      ]
+    },
+    {
+      "session": "ComSuonTrung::img_20260927",
+      "n_views": 4,
+      "gt_g": 467.2,
+      "pred_med_g": 403.2,
+      "err_g": -63.9,
+      "ape_pct": 13.69,
+      "classes": [
+        "Com tam (Broken rice)"
+      ]
+    },
+    {
+      "session": "ChaLua::chalua-cachua1",
+      "n_views": 3,
+      "gt_g": 272.0,
+      "pred_med_g": 237.3,
+      "err_g": -34.7,
+      "ape_pct": 12.76,
+      "classes": [
+        "Ca chua (Tomato)",
+        "Cha (Vietnamese pork roll)"
+      ]
+    },
+    {
+      "session": "Hamburger::hamburger",
+      "n_views": 12,
+      "gt_g": 184.5,
+      "pred_med_g": 161.4,
+      "err_g": -23.1,
+      "ape_pct": 12.49,
+      "classes": [
+        "Hamburger"
+      ]
+    },
+    {
+      "session": "Pho::pho1",
+      "n_views": 5,
+      "gt_g": 819.5,
+      "pred_med_g": 719.6,
+      "err_g": -99.9,
+      "ape_pct": 12.19,
+      "classes": [
+        "Pho (Vietnamese noodle soup)"
+      ]
+    },
+    {
+      "session": "BanhXeo::banhxeo-rau-banhtrang1",
+      "n_views": 4,
+      "gt_g": 501.9,
+      "pred_med_g": 441.1,
+      "err_g": -60.8,
+      "ape_pct": 12.11,
+      "classes": [
+        "Banh trang (Rice paper)",
+        "Banh xeo (Vietnamese sizzling pancake)",
+        "Rau (Vegetables)"
+      ]
+    },
+    {
+      "session": "ThitKho::thitkho1",
+      "n_views": 4,
+      "gt_g": 92.0,
+      "pred_med_g": 102.7,
+      "err_g": 10.7,
+      "ape_pct": 11.58,
+      "classes": [
+        "Thit kho (Braised pork)"
+      ]
+    },
+    {
+      "session": "BanhCuon::banhcuon2",
+      "n_views": 5,
+      "gt_g": 315.7,
+      "pred_med_g": 280.3,
+      "err_g": -35.4,
+      "ape_pct": 11.21,
+      "classes": [
+        "Banh cuon (Rolled rice pancake)"
+      ]
+    },
+    {
+      "session": "HuTieu::hutieu1",
+      "n_views": 6,
+      "gt_g": 704.0,
+      "pred_med_g": 774.6,
+      "err_g": 70.6,
+      "ape_pct": 10.03,
+      "classes": [
+        "Hu tieu (Clear rice noodle soup)"
+      ]
+    },
+    {
+      "session": "ChaoLong::chao long",
+      "n_views": 5,
+      "gt_g": 765.4,
+      "pred_med_g": 840.6,
+      "err_g": 75.2,
+      "ape_pct": 9.82,
+      "classes": [
+        "Chao long (Pork organ congee)"
+      ]
+    },
+    {
+      "session": "BunRieu-CanhBun::bun-rieu",
+      "n_views": 3,
+      "gt_g": 908.9,
+      "pred_med_g": 823.7,
+      "err_g": -85.2,
+      "ape_pct": 9.37,
+      "classes": [
+        "Bun rieu (Crab noodle soup)",
+        "Rau (Vegetables)"
+      ]
+    },
+    {
+      "session": "Com::com",
+      "n_views": 3,
+      "gt_g": 252.5,
+      "pred_med_g": 275.1,
+      "err_g": 22.6,
+      "ape_pct": 8.95,
+      "classes": [
+        "Com (Rice)"
+      ]
+    },
+    {
+      "session": "BunRieu-CanhBun::bun-rieu1",
+      "n_views": 4,
+      "gt_g": 838.9,
+      "pred_med_g": 766.4,
+      "err_g": -72.5,
+      "ape_pct": 8.64,
+      "classes": [
+        "Bun rieu (Crab noodle soup)"
+      ]
+    },
+    {
+      "session": "MiQuang::mi quang",
+      "n_views": 5,
+      "gt_g": 793.6,
+      "pred_med_g": 725.2,
+      "err_g": -68.4,
+      "ape_pct": 8.62,
+      "classes": [
+        "Mi Quang (Quang-style noodles)"
+      ]
+    },
+    {
+      "session": "BanhMi::banhmi_trung",
+      "n_views": 4,
+      "gt_g": 320.5,
+      "pred_med_g": 295.4,
+      "err_g": -25.1,
+      "ape_pct": 7.82,
+      "classes": [
+        "Banh mi (Vietnamese baguette sandwich)",
+        "Trung (Egg)"
+      ]
+    },
+    {
+      "session": "BanhCanh::banh canh",
+      "n_views": 8,
+      "gt_g": 842.4,
+      "pred_med_g": 782.9,
+      "err_g": -59.5,
+      "ape_pct": 7.06,
+      "classes": [
+        "Banh canh (Vietnamese thick noodle soup)"
+      ]
+    },
+    {
+      "session": "DuaLeo::dualeo2",
+      "n_views": 3,
+      "gt_g": 35.7,
+      "pred_med_g": 33.4,
+      "err_g": -2.3,
+      "ape_pct": 6.44,
+      "classes": [
+        "Dua leo (Cucumber)"
+      ]
+    },
+    {
+      "session": "Com::homecook4",
+      "n_views": 4,
+      "gt_g": 320.0,
+      "pred_med_g": 339.0,
+      "err_g": 19.0,
+      "ape_pct": 5.92,
+      "classes": [
+        "Com (Rice)",
+        "Thit ga (Chicken)"
+      ]
+    },
+    {
+      "session": "Muc::muc",
+      "n_views": 5,
+      "gt_g": 101.1,
+      "pred_med_g": 95.2,
+      "err_g": -5.9,
+      "ape_pct": 5.84,
+      "classes": [
+        "Muc (Squid)"
+      ]
+    },
+    {
+      "session": "ThitNuong::suon1",
+      "n_views": 3,
+      "gt_g": 70.6,
+      "pred_med_g": 74.4,
+      "err_g": 3.8,
+      "ape_pct": 5.38,
+      "classes": [
+        "Thit nuong (Grilled meat)"
+      ]
+    },
+    {
+      "session": "BunBoHue::bunbohue1",
+      "n_views": 5,
+      "gt_g": 894.5,
+      "pred_med_g": 849.0,
+      "err_g": -45.5,
+      "ape_pct": 5.09,
+      "classes": [
+        "Bun bo Hue (Hue beef noodle soup)",
+        "Rau (Vegetables)"
+      ]
+    },
+    {
+      "session": "Tom::tom1",
+      "n_views": 4,
+      "gt_g": 43.1,
+      "pred_med_g": 41.2,
+      "err_g": -1.9,
+      "ape_pct": 4.29,
+      "classes": [
+        "Tom (Shrimp)"
+      ]
+    },
+    {
+      "session": "BoLaLot::bolalot1",
+      "n_views": 7,
+      "gt_g": 156.7,
+      "pred_med_g": 150.4,
+      "err_g": -6.3,
+      "ape_pct": 4.02,
+      "classes": [
+        "Bo la lot (Grilled beef wrapped in betel leaves)"
+      ]
+    },
+    {
+      "session": "BunRieu-CanhBun::bunrieu2",
+      "n_views": 6,
+      "gt_g": 765.6,
+      "pred_med_g": 781.5,
+      "err_g": 15.9,
+      "ape_pct": 2.07,
+      "classes": [
+        "Bun rieu (Crab noodle soup)",
+        "Rau (Vegetables)"
+      ]
+    },
+    {
+      "session": "BunBo::bun bo",
+      "n_views": 7,
+      "gt_g": 781.8,
+      "pred_med_g": 766.4,
+      "err_g": -15.4,
+      "ape_pct": 1.97,
+      "classes": [
+        "Bun bo Hue (Hue beef noodle soup)"
+      ]
+    },
+    {
+      "session": "BunChaCa::bun cha ca",
+      "n_views": 5,
+      "gt_g": 771.2,
+      "pred_med_g": 766.4,
+      "err_g": -4.8,
+      "ape_pct": 0.62,
+      "classes": [
+        "Bun cha ca (Fish cake noodle soup)"
+      ]
+    },
+    {
+      "session": "ThitBo::homecook14",
+      "n_views": 3,
+      "gt_g": 465.4,
+      "pred_med_g": 463.9,
+      "err_g": -1.5,
+      "ape_pct": 0.32,
+      "classes": [
+        "Cha (Vietnamese pork roll)",
+        "Com (Rice)",
+        "Thit bo (Beef)"
+      ]
+    }
+  ]
+}

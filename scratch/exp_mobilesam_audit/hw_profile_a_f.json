@@ -1,0 +1,62 @@
+{
+  "gpu_name": "CPU (CUDA unavailable or occupied)",
+  "n_timed_images": 20,
+  "configs": {
+    "A": {
+      "p50_ms": 1113.0,
+      "mean_ms": 1186.7,
+      "p95_ms": 1444.2,
+      "peak_vram_mib": 0.0,
+      "mean_cpu_ram_mib": 1073.4,
+      "oom_count": 0
+    },
+    "B": {
+      "p50_ms": 1142.3,
+      "mean_ms": 1467.9,
+      "p95_ms": 2590.3,
+      "peak_vram_mib": 0.0,
+      "mean_cpu_ram_mib": 1133.2,
+      "oom_count": 0
+    },
+    "C": {
+      "p50_ms": 1113.2,
+      "mean_ms": 1131.8,
+      "p95_ms": 1225.7,
+      "peak_vram_mib": 0.0,
+      "mean_cpu_ram_mib": 1132.8,
+      "oom_count": 0
+    },
+    "D0": {
+      "p50_ms": 1110.7,
+      "mean_ms": 1131.1,
+      "p95_ms": 1225.2,
+      "peak_vram_mib": 0.0,
+      "mean_cpu_ram_mib": 1134.8,
+      "oom_count": 0
+    },
+    "D2": {
+      "p50_ms": 1137.8,
+      "mean_ms": 1164.7,
+      "p95_ms": 1288.6,
+      "peak_vram_mib": 0.0,
+      "mean_cpu_ram_mib": 1134.8,
+      "oom_count": 0
+    },
+    "E_all": {
+      "p50_ms": 1121.2,
+      "mean_ms": 1143.8,
+      "p95_ms": 1276.0,
+      "peak_vram_mib": 0.0,
+      "mean_cpu_ram_mib": 1134.3,
+      "oom_count": 0
+    },
+    "E_nonveg": {
+      "p50_ms": 1124.0,
+      "mean_ms": 1136.7,
+      "p95_ms": 1234.7,
+      "peak_vram_mib": 0.0,
+      "mean_cpu_ram_mib": 1134.3,
+      "oom_count": 0
+    }
+  }
+}

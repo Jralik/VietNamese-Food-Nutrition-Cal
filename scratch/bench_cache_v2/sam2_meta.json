@@ -1,0 +1,5854 @@
+{
+  "Banh Canh 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.07,
+      "encode": 318.52,
+      "decode": 19.41,
+      "postprocess": 18.39,
+      "total": 358.39
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4152.1,
+      "oom": false
+    }
+  },
+  "Banh Canh 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.96,
+      "encode": 318.49,
+      "decode": 15.84,
+      "postprocess": 15.7,
+      "total": 351.98
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Canh 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 317.97,
+      "decode": 13.53,
+      "postprocess": 14.69,
+      "total": 347.53
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Canh 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.5,
+      "encode": 318.08,
+      "decode": 14.77,
+      "postprocess": 14.7,
+      "total": 349.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Canh 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 3.42,
+      "encode": 313.36,
+      "decode": 13.69,
+      "postprocess": 16.5,
+      "total": 346.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Canh 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.98,
+      "encode": 317.14,
+      "decode": 12.97,
+      "postprocess": 13.19,
+      "total": 345.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Canh 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.4,
+      "encode": 317.79,
+      "decode": 13.84,
+      "postprocess": 14.59,
+      "total": 347.62
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Canh 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.86,
+      "encode": 315.94,
+      "decode": 13.19,
+      "postprocess": 14.35,
+      "total": 345.34
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Trang 1_Loai_3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.71,
+      "encode": 313.83,
+      "decode": 13.21,
+      "postprocess": 15.61,
+      "total": 344.36
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.3,
+      "oom": false
+    }
+  },
+  "Banh Trang 2_Loai_3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.89,
+      "encode": 314.34,
+      "decode": 12.94,
+      "postprocess": 16.16,
+      "total": 345.33
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4162.0,
+      "oom": false
+    }
+  },
+  "Banh beo 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.81,
+      "encode": 315.61,
+      "decode": 13.8,
+      "postprocess": 16.01,
+      "total": 347.23
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh beo 10.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.4,
+      "encode": 314.9,
+      "decode": 12.72,
+      "postprocess": 14.86,
+      "total": 343.89
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh beo 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 316.0,
+      "decode": 13.02,
+      "postprocess": 14.77,
+      "total": 345.25
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4162.0,
+      "oom": false
+    }
+  },
+  "Banh beo 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 316.44,
+      "decode": 14.24,
+      "postprocess": 14.99,
+      "total": 347.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh beo 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.53,
+      "encode": 315.56,
+      "decode": 12.94,
+      "postprocess": 14.41,
+      "total": 344.43
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh beo 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.72,
+      "encode": 317.22,
+      "decode": 13.75,
+      "postprocess": 15.03,
+      "total": 347.72
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh beo 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.23,
+      "encode": 327.11,
+      "decode": 16.0,
+      "postprocess": 17.0,
+      "total": 362.34
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh beo 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.65,
+      "encode": 319.26,
+      "decode": 12.79,
+      "postprocess": 13.05,
+      "total": 346.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh beo 9.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.24,
+      "encode": 323.4,
+      "decode": 15.35,
+      "postprocess": 12.86,
+      "total": 353.85
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "Banh trang 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 322.18,
+      "decode": 15.51,
+      "postprocess": 17.24,
+      "total": 356.55
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4171.4,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.98,
+      "encode": 320.02,
+      "decode": 16.29,
+      "postprocess": 24.62,
+      "total": 362.9
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.3,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.58,
+      "encode": 316.38,
+      "decode": 12.1,
+      "postprocess": 15.4,
+      "total": 345.47
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4186.3,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.59,
+      "encode": 321.75,
+      "decode": 13.48,
+      "postprocess": 12.96,
+      "total": 350.79
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4186.3,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.74,
+      "encode": 321.23,
+      "decode": 12.84,
+      "postprocess": 14.7,
+      "total": 350.52
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4186.3,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.5,
+      "encode": 317.55,
+      "decode": 13.25,
+      "postprocess": 13.74,
+      "total": 347.03
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4186.3,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.53,
+      "encode": 316.98,
+      "decode": 12.77,
+      "postprocess": 16.18,
+      "total": 347.46
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4201.1,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (7).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 319.36,
+      "decode": 12.59,
+      "postprocess": 16.69,
+      "total": 350.18
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.3,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (8).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.74,
+      "encode": 322.79,
+      "decode": 14.55,
+      "postprocess": 14.98,
+      "total": 354.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4201.1,
+      "oom": false
+    }
+  },
+  "BanhCuon2 (9).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.58,
+      "encode": 316.76,
+      "decode": 12.67,
+      "postprocess": 14.39,
+      "total": 345.38
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4214.8,
+      "oom": false
+    }
+  },
+  "BanhKhot1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.81,
+      "encode": 313.67,
+      "decode": 12.05,
+      "postprocess": 13.65,
+      "total": 341.18
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhKhot1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.84,
+      "encode": 318.06,
+      "decode": 13.2,
+      "postprocess": 11.61,
+      "total": 345.71
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhKhot1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.7,
+      "encode": 316.75,
+      "decode": 13.68,
+      "postprocess": 13.4,
+      "total": 345.53
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhKhot1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 3.88,
+      "encode": 317.59,
+      "decode": 15.32,
+      "postprocess": 18.82,
+      "total": 355.6
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhKhot1(5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.05,
+      "encode": 315.41,
+      "decode": 12.64,
+      "postprocess": 14.69,
+      "total": 344.79
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhKhot1(6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.66,
+      "encode": 317.06,
+      "decode": 13.86,
+      "postprocess": 14.38,
+      "total": 346.95
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4201.2,
+      "oom": false
+    }
+  },
+  "BanhKhot1(7).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.49,
+      "encode": 319.83,
+      "decode": 13.91,
+      "postprocess": 16.41,
+      "total": 351.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhMiDucTri (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.25,
+      "encode": 319.12,
+      "decode": 11.65,
+      "postprocess": 14.08,
+      "total": 347.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhMiDucTri (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.96,
+      "encode": 328.56,
+      "decode": 15.6,
+      "postprocess": 16.75,
+      "total": 362.87
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4201.2,
+      "oom": false
+    }
+  },
+  "BanhMiDucTri (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.38,
+      "encode": 313.1,
+      "decode": 12.39,
+      "postprocess": 11.97,
+      "total": 338.84
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.4,
+      "oom": false
+    }
+  },
+  "BanhMi_Trung (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 314.34,
+      "decode": 34.13,
+      "postprocess": 39.41,
+      "total": 389.49
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4242.4,
+      "oom": false
+    }
+  },
+  "BanhMi_Trung (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.27,
+      "encode": 315.1,
+      "decode": 37.05,
+      "postprocess": 46.36,
+      "total": 399.78
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4297.3,
+      "oom": false
+    }
+  },
+  "BanhMi_Trung (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.68,
+      "encode": 314.6,
+      "decode": 36.63,
+      "postprocess": 36.84,
+      "total": 389.76
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4283.6,
+      "oom": false
+    }
+  },
+  "BanhMi_Trung (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 321.86,
+      "decode": 40.81,
+      "postprocess": 51.44,
+      "total": 415.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4297.3,
+      "oom": false
+    }
+  },
+  "BanhTranTron1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.28,
+      "encode": 313.65,
+      "decode": 13.18,
+      "postprocess": 12.38,
+      "total": 340.5
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4228.7,
+      "oom": false
+    }
+  },
+  "BanhTrangTron1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.5,
+      "encode": 320.21,
+      "decode": 12.01,
+      "postprocess": 14.99,
+      "total": 348.71
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.5,
+      "oom": false
+    }
+  },
+  "BanhTrangTron1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.24,
+      "encode": 314.87,
+      "decode": 11.56,
+      "postprocess": 12.61,
+      "total": 340.29
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.6,
+      "oom": false
+    }
+  },
+  "BanhTrangTron1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 316.25,
+      "decode": 11.87,
+      "postprocess": 11.41,
+      "total": 341.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.6,
+      "oom": false
+    }
+  },
+  "BanhTrangTron2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.45,
+      "encode": 316.21,
+      "decode": 11.78,
+      "postprocess": 11.81,
+      "total": 341.25
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.6,
+      "oom": false
+    }
+  },
+  "BanhTrangTron2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.98,
+      "encode": 319.65,
+      "decode": 16.06,
+      "postprocess": 16.72,
+      "total": 354.41
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.6,
+      "oom": false
+    }
+  },
+  "BanhTrangTron2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 3.6,
+      "encode": 319.95,
+      "decode": 13.74,
+      "postprocess": 16.32,
+      "total": 353.62
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.6,
+      "oom": false
+    }
+  },
+  "BanhTrangTron2(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.98,
+      "encode": 319.3,
+      "decode": 14.12,
+      "postprocess": 15.15,
+      "total": 351.55
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.6,
+      "oom": false
+    }
+  },
+  "BanhXeo(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.83,
+      "encode": 319.32,
+      "decode": 13.4,
+      "postprocess": 12.42,
+      "total": 346.98
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.7,
+      "oom": false
+    }
+  },
+  "BanhXeo(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 317.66,
+      "decode": 21.47,
+      "postprocess": 50.14,
+      "total": 390.88
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.7,
+      "oom": false
+    }
+  },
+  "BanhXeo(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.9,
+      "encode": 321.85,
+      "decode": 12.8,
+      "postprocess": 14.67,
+      "total": 352.21
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4187.7,
+      "oom": false
+    }
+  },
+  "BanhXeo-BanhTrang1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.68,
+      "encode": 320.05,
+      "decode": 25.9,
+      "postprocess": 30.34,
+      "total": 377.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4216.1,
+      "oom": false
+    }
+  },
+  "BanhXeo-Rau-BanhTrang1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.69,
+      "encode": 323.76,
+      "decode": 39.09,
+      "postprocess": 71.16,
+      "total": 435.69
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4271.4,
+      "oom": false
+    }
+  },
+  "BanhXeo-Rau-BanhTrang1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.94,
+      "encode": 317.11,
+      "decode": 38.48,
+      "postprocess": 44.99,
+      "total": 402.53
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4298.9,
+      "oom": false
+    }
+  },
+  "BanhXeo-Rau-BanhTrang1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.99,
+      "encode": 321.62,
+      "decode": 45.4,
+      "postprocess": 44.47,
+      "total": 413.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4298.9,
+      "oom": false
+    }
+  },
+  "BanhXeo-Rau-BanhTrang1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.8,
+      "encode": 323.1,
+      "decode": 41.73,
+      "postprocess": 47.55,
+      "total": 414.18
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4298.9,
+      "oom": false
+    }
+  },
+  "BanhXeo1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.23,
+      "encode": 319.86,
+      "decode": 13.08,
+      "postprocess": 14.7,
+      "total": 348.87
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4244.1,
+      "oom": false
+    }
+  },
+  "BanhXeo1(2)(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.63,
+      "encode": 319.45,
+      "decode": 15.31,
+      "postprocess": 14.96,
+      "total": 351.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.1,
+      "oom": false
+    }
+  },
+  "BanhXeo1(2)(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 3.25,
+      "encode": 319.88,
+      "decode": 13.73,
+      "postprocess": 15.93,
+      "total": 352.8
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.1,
+      "oom": false
+    }
+  },
+  "BanhXeo1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.33,
+      "encode": 318.16,
+      "decode": 13.85,
+      "postprocess": 14.99,
+      "total": 348.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.1,
+      "oom": false
+    }
+  },
+  "BanhXeo2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 3.04,
+      "encode": 319.79,
+      "decode": 14.06,
+      "postprocess": 12.16,
+      "total": 349.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.1,
+      "oom": false
+    }
+  },
+  "BanhXeo2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 322.83,
+      "decode": 14.38,
+      "postprocess": 15.76,
+      "total": 354.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.2,
+      "oom": false
+    }
+  },
+  "BanhXeo2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.51,
+      "encode": 323.69,
+      "decode": 13.16,
+      "postprocess": 12.32,
+      "total": 350.67
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.2,
+      "oom": false
+    }
+  },
+  "BanhXeo2(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.74,
+      "encode": 321.39,
+      "decode": 13.66,
+      "postprocess": 14.87,
+      "total": 351.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.2,
+      "oom": false
+    }
+  },
+  "BanhXeo2(5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.64,
+      "encode": 316.67,
+      "decode": 15.21,
+      "postprocess": 15.27,
+      "total": 348.79
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4202.9,
+      "oom": false
+    }
+  },
+  "BoKho1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.87,
+      "encode": 322.56,
+      "decode": 39.04,
+      "postprocess": 41.12,
+      "total": 404.59
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4257.9,
+      "oom": false
+    }
+  },
+  "BoKho1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.64,
+      "encode": 319.98,
+      "decode": 40.2,
+      "postprocess": 42.3,
+      "total": 404.12
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4299.1,
+      "oom": false
+    }
+  },
+  "BoKho1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.9,
+      "encode": 645.57,
+      "decode": 39.29,
+      "postprocess": 44.48,
+      "total": 735.23
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4299.1,
+      "oom": false
+    }
+  },
+  "BoKho1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.11,
+      "encode": 320.95,
+      "decode": 39.42,
+      "postprocess": 50.61,
+      "total": 413.09
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4299.1,
+      "oom": false
+    }
+  },
+  "BoKho2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 320.77,
+      "decode": 29.3,
+      "postprocess": 34.17,
+      "total": 385.83
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4271.7,
+      "oom": false
+    }
+  },
+  "BoKho2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.52,
+      "encode": 329.54,
+      "decode": 28.54,
+      "postprocess": 35.42,
+      "total": 395.02
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4244.2,
+      "oom": false
+    }
+  },
+  "BoKho2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.37,
+      "encode": 316.95,
+      "decode": 39.83,
+      "postprocess": 47.49,
+      "total": 406.64
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4271.7,
+      "oom": false
+    }
+  },
+  "BoKho2(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.28,
+      "encode": 324.83,
+      "decode": 41.61,
+      "postprocess": 47.0,
+      "total": 414.72
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4299.3,
+      "oom": false
+    }
+  },
+  "BoLaLot(8).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.2,
+      "encode": 321.08,
+      "decode": 12.35,
+      "postprocess": 12.78,
+      "total": 347.41
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4258.1,
+      "oom": false
+    }
+  },
+  "BoLaLot-BanhKhot1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.22,
+      "encode": 319.94,
+      "decode": 25.78,
+      "postprocess": 33.8,
+      "total": 380.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4216.9,
+      "oom": false
+    }
+  },
+  "BoLaLot-BanhKhot1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.19,
+      "encode": 335.1,
+      "decode": 40.7,
+      "postprocess": 37.29,
+      "total": 415.29
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4244.4,
+      "oom": false
+    }
+  },
+  "BoLaLot1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.29,
+      "encode": 317.44,
+      "decode": 27.32,
+      "postprocess": 15.77,
+      "total": 361.82
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4216.9,
+      "oom": false
+    }
+  },
+  "BoLaLot1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.23,
+      "encode": 318.46,
+      "decode": 24.86,
+      "postprocess": 32.51,
+      "total": 377.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4216.9,
+      "oom": false
+    }
+  },
+  "BoLaLot1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.31,
+      "encode": 322.95,
+      "decode": 12.05,
+      "postprocess": 14.93,
+      "total": 351.24
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4203.2,
+      "oom": false
+    }
+  },
+  "BoLaLot1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.26,
+      "encode": 318.69,
+      "decode": 12.27,
+      "postprocess": 12.72,
+      "total": 344.94
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.5,
+      "oom": false
+    }
+  },
+  "BoLaLot1(5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 320.51,
+      "decode": 17.12,
+      "postprocess": 17.63,
+      "total": 356.73
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.5,
+      "oom": false
+    }
+  },
+  "BoLaLot1(7).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 320.64,
+      "decode": 12.04,
+      "postprocess": 11.25,
+      "total": 345.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.6,
+      "oom": false
+    }
+  },
+  "BolaLot1(6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.36,
+      "encode": 319.3,
+      "decode": 11.93,
+      "postprocess": 12.16,
+      "total": 344.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.6,
+      "oom": false
+    }
+  },
+  "BongCai(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.36,
+      "encode": 318.64,
+      "decode": 11.91,
+      "postprocess": 12.9,
+      "total": 344.82
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.6,
+      "oom": false
+    }
+  },
+  "BongCai(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.45,
+      "encode": 319.43,
+      "decode": 11.94,
+      "postprocess": 13.11,
+      "total": 345.94
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4175.8,
+      "oom": false
+    }
+  },
+  "BongCai(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.31,
+      "encode": 316.31,
+      "decode": 11.73,
+      "postprocess": 11.33,
+      "total": 340.68
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4175.8,
+      "oom": false
+    }
+  },
+  "BongCai(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 320.33,
+      "decode": 94.34,
+      "postprocess": 78.43,
+      "total": 494.43
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.6,
+      "oom": false
+    }
+  },
+  "Bun 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.73,
+      "encode": 566.76,
+      "decode": 14.12,
+      "postprocess": 13.47,
+      "total": 596.09
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4174.5,
+      "oom": false
+    }
+  },
+  "Bun 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 320.18,
+      "decode": 12.65,
+      "postprocess": 12.76,
+      "total": 346.92
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.28,
+      "encode": 318.57,
+      "decode": 12.58,
+      "postprocess": 12.0,
+      "total": 344.43
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 320.91,
+      "decode": 12.74,
+      "postprocess": 12.74,
+      "total": 348.0
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.58,
+      "encode": 320.6,
+      "decode": 16.17,
+      "postprocess": 14.81,
+      "total": 353.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 320.02,
+      "decode": 12.59,
+      "postprocess": 12.98,
+      "total": 346.96
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun Cha Ca 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.48,
+      "encode": 321.77,
+      "decode": 13.05,
+      "postprocess": 14.05,
+      "total": 350.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun Cha Ca 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 320.9,
+      "decode": 15.6,
+      "postprocess": 17.0,
+      "total": 354.89
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun Cha Ca 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 320.69,
+      "decode": 12.86,
+      "postprocess": 13.77,
+      "total": 348.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun Cha Ca 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 321.91,
+      "decode": 13.44,
+      "postprocess": 14.05,
+      "total": 350.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.8,
+      "oom": false
+    }
+  },
+  "Bun Cha Ca 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.31,
+      "encode": 322.69,
+      "decode": 80.22,
+      "postprocess": 91.46,
+      "total": 495.68
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4165.9,
+      "oom": false
+    }
+  },
+  "Bun Dau 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.04,
+      "encode": 594.16,
+      "decode": 40.77,
+      "postprocess": 40.69,
+      "total": 677.66
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4210.3,
+      "oom": false
+    }
+  },
+  "Bun Dau 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.18,
+      "encode": 326.4,
+      "decode": 56.48,
+      "postprocess": 49.35,
+      "total": 434.41
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4248.3,
+      "oom": false
+    }
+  },
+  "Bun Dau 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.26,
+      "encode": 322.49,
+      "decode": 42.11,
+      "postprocess": 41.1,
+      "total": 406.96
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4248.3,
+      "oom": false
+    }
+  },
+  "Bun Dau 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.97,
+      "encode": 328.91,
+      "decode": 38.75,
+      "postprocess": 42.49,
+      "total": 412.12
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4257.7,
+      "oom": false
+    }
+  },
+  "Bun Dau 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 324.09,
+      "decode": 39.61,
+      "postprocess": 40.88,
+      "total": 406.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4248.3,
+      "oom": false
+    }
+  },
+  "Bun Dau 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 322.5,
+      "decode": 38.66,
+      "postprocess": 40.96,
+      "total": 403.46
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4238.9,
+      "oom": false
+    }
+  },
+  "Bun bo 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.5,
+      "encode": 493.4,
+      "decode": 15.05,
+      "postprocess": 18.54,
+      "total": 528.49
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.8,
+      "oom": false
+    }
+  },
+  "Bun bo 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.58,
+      "encode": 327.96,
+      "decode": 16.33,
+      "postprocess": 15.12,
+      "total": 360.99
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.4,
+      "oom": false
+    }
+  },
+  "Bun bo 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 322.36,
+      "decode": 12.55,
+      "postprocess": 12.16,
+      "total": 348.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.4,
+      "oom": false
+    }
+  },
+  "Bun bo 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.45,
+      "encode": 321.01,
+      "decode": 13.01,
+      "postprocess": 14.19,
+      "total": 349.66
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.4,
+      "oom": false
+    }
+  },
+  "Bun bo 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 321.33,
+      "decode": 12.54,
+      "postprocess": 12.12,
+      "total": 347.33
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.4,
+      "oom": false
+    }
+  },
+  "Bun bo 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.65,
+      "encode": 320.97,
+      "decode": 13.74,
+      "postprocess": 14.28,
+      "total": 350.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.4,
+      "oom": false
+    }
+  },
+  "Bun bo 9.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 11.26,
+      "encode": 701.5,
+      "decode": 119.15,
+      "postprocess": 112.89,
+      "total": 944.8
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.4,
+      "oom": false
+    }
+  },
+  "BunBoHue1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 321.25,
+      "decode": 23.24,
+      "postprocess": 28.78,
+      "total": 374.62
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4210.0,
+      "oom": false
+    }
+  },
+  "BunBoHue1 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.59,
+      "encode": 318.75,
+      "decode": 27.11,
+      "postprocess": 31.63,
+      "total": 379.08
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.2,
+      "oom": false
+    }
+  },
+  "BunBoHue1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.19,
+      "encode": 319.91,
+      "decode": 23.83,
+      "postprocess": 23.54,
+      "total": 368.47
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4259.9,
+      "oom": false
+    }
+  },
+  "BunBoHue1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.45,
+      "encode": 321.48,
+      "decode": 26.35,
+      "postprocess": 30.92,
+      "total": 380.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4259.9,
+      "oom": false
+    }
+  },
+  "BunBoHue1 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.94,
+      "encode": 371.65,
+      "decode": 267.55,
+      "postprocess": 208.5,
+      "total": 853.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4273.6,
+      "oom": false
+    }
+  },
+  "BunCha1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.23,
+      "encode": 552.34,
+      "decode": 23.02,
+      "postprocess": 31.63,
+      "total": 608.21
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.2,
+      "oom": false
+    }
+  },
+  "BunCha2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.27,
+      "encode": 315.08,
+      "decode": 35.15,
+      "postprocess": 38.21,
+      "total": 389.7
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4273.7,
+      "oom": false
+    }
+  },
+  "BunCha2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 321.48,
+      "decode": 38.04,
+      "postprocess": 38.76,
+      "total": 399.83
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4301.1,
+      "oom": false
+    }
+  },
+  "BunCha2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 318.92,
+      "decode": 35.04,
+      "postprocess": 37.42,
+      "total": 392.8
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4301.1,
+      "oom": false
+    }
+  },
+  "BunMam(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.2,
+      "encode": 492.32,
+      "decode": 32.91,
+      "postprocess": 24.24,
+      "total": 550.66
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4273.7,
+      "oom": false
+    }
+  },
+  "BunMam(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.43,
+      "encode": 319.18,
+      "decode": 23.4,
+      "postprocess": 22.99,
+      "total": 366.99
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.5,
+      "oom": false
+    }
+  },
+  "BunMam(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.28,
+      "encode": 318.79,
+      "decode": 23.64,
+      "postprocess": 24.15,
+      "total": 367.87
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "BunMam(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.14,
+      "encode": 317.71,
+      "decode": 23.54,
+      "postprocess": 23.51,
+      "total": 365.9
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "BunMam(5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.53,
+      "encode": 319.26,
+      "decode": 12.29,
+      "postprocess": 11.92,
+      "total": 345.0
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "BunMam(6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.57,
+      "encode": 494.51,
+      "decode": 23.46,
+      "postprocess": 25.22,
+      "total": 544.76
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "BunMam(7).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 318.91,
+      "decode": 23.59,
+      "postprocess": 24.43,
+      "total": 368.39
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4260.1,
+      "oom": false
+    }
+  },
+  "BunRieu2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.22,
+      "encode": 318.45,
+      "decode": 23.11,
+      "postprocess": 23.73,
+      "total": 366.51
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.4,
+      "oom": false
+    }
+  },
+  "BunRieu2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.5,
+      "encode": 318.45,
+      "decode": 60.0,
+      "postprocess": 45.11,
+      "total": 425.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "BunRieu2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.23,
+      "encode": 320.08,
+      "decode": 25.97,
+      "postprocess": 38.62,
+      "total": 385.91
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "BunRieu2(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.31,
+      "encode": 321.06,
+      "decode": 29.14,
+      "postprocess": 28.8,
+      "total": 380.31
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "BunRieu2(5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 8.24,
+      "encode": 393.35,
+      "decode": 175.8,
+      "postprocess": 219.5,
+      "total": 796.89
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.4,
+      "oom": false
+    }
+  },
+  "BunRieu2(6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.27,
+      "encode": 522.23,
+      "decode": 25.08,
+      "postprocess": 26.82,
+      "total": 575.4
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.6,
+      "oom": false
+    }
+  },
+  "CaChua1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.68,
+      "encode": 317.5,
+      "decode": 23.15,
+      "postprocess": 27.71,
+      "total": 370.04
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.7,
+      "oom": false
+    }
+  },
+  "CaChua1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 321.45,
+      "decode": 12.13,
+      "postprocess": 13.52,
+      "total": 348.56
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4232.7,
+      "oom": false
+    }
+  },
+  "CaChua1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 319.93,
+      "decode": 12.07,
+      "postprocess": 11.95,
+      "total": 345.38
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4218.9,
+      "oom": false
+    }
+  },
+  "CaChua2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.51,
+      "encode": 321.26,
+      "decode": 11.89,
+      "postprocess": 12.79,
+      "total": 347.45
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.2,
+      "oom": false
+    }
+  },
+  "CaChua2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 537.46,
+      "decode": 12.69,
+      "postprocess": 13.55,
+      "total": 565.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.2,
+      "oom": false
+    }
+  },
+  "CaChua2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 317.91,
+      "decode": 11.97,
+      "postprocess": 12.77,
+      "total": 344.25
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.5,
+      "oom": false
+    }
+  },
+  "CaChua3(1)-weight_58,8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 318.82,
+      "decode": 12.02,
+      "postprocess": 12.94,
+      "total": 345.08
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.2,
+      "oom": false
+    }
+  },
+  "CaChua3(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 320.38,
+      "decode": 12.06,
+      "postprocess": 12.26,
+      "total": 346.06
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.2,
+      "oom": false
+    }
+  },
+  "CaChua3(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.21,
+      "encode": 319.87,
+      "decode": 12.44,
+      "postprocess": 12.64,
+      "total": 346.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.2,
+      "oom": false
+    }
+  },
+  "CaChua3(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.93,
+      "encode": 412.56,
+      "decode": 139.85,
+      "postprocess": 117.41,
+      "total": 675.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.0,
+      "oom": false
+    }
+  },
+  "Cha Gio 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.38,
+      "encode": 534.09,
+      "decode": 13.15,
+      "postprocess": 12.7,
+      "total": 561.32
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4202.8,
+      "oom": false
+    }
+  },
+  "Cha Gio 10.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.51,
+      "encode": 320.02,
+      "decode": 12.7,
+      "postprocess": 12.89,
+      "total": 347.12
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.7,
+      "oom": false
+    }
+  },
+  "Cha Gio 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 318.91,
+      "decode": 12.51,
+      "postprocess": 12.95,
+      "total": 345.81
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.7,
+      "oom": false
+    }
+  },
+  "Cha Gio 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.52,
+      "encode": 325.42,
+      "decode": 12.66,
+      "postprocess": 13.37,
+      "total": 352.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.7,
+      "oom": false
+    }
+  },
+  "Cha Gio 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.4,
+      "encode": 322.25,
+      "decode": 12.79,
+      "postprocess": 14.4,
+      "total": 350.84
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.7,
+      "oom": false
+    }
+  },
+  "Cha Gio 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 321.55,
+      "decode": 13.2,
+      "postprocess": 13.04,
+      "total": 349.09
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.7,
+      "oom": false
+    }
+  },
+  "Cha Gio 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 8.83,
+      "encode": 492.08,
+      "decode": 78.13,
+      "postprocess": 93.65,
+      "total": 672.68
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.7,
+      "oom": false
+    }
+  },
+  "Cha Gio 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.65,
+      "encode": 319.28,
+      "decode": 25.42,
+      "postprocess": 25.77,
+      "total": 372.13
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.4,
+      "oom": false
+    }
+  },
+  "Cha Gio 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 340.54,
+      "decode": 13.13,
+      "postprocess": 14.62,
+      "total": 369.91
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4177.1,
+      "oom": false
+    }
+  },
+  "Cha Gio 9.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.49,
+      "encode": 320.02,
+      "decode": 13.41,
+      "postprocess": 18.11,
+      "total": 353.04
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.8,
+      "oom": false
+    }
+  },
+  "Chao Long 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 324.62,
+      "decode": 14.36,
+      "postprocess": 15.21,
+      "total": 355.81
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.8,
+      "oom": false
+    }
+  },
+  "Chao Long 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 7.68,
+      "encode": 370.19,
+      "decode": 74.77,
+      "postprocess": 99.53,
+      "total": 552.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.8,
+      "oom": false
+    }
+  },
+  "Chao Long 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 8.85,
+      "encode": 559.44,
+      "decode": 83.17,
+      "postprocess": 101.66,
+      "total": 753.12
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.8,
+      "oom": false
+    }
+  },
+  "Chao Long 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.48,
+      "encode": 325.01,
+      "decode": 14.66,
+      "postprocess": 19.45,
+      "total": 360.61
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.8,
+      "oom": false
+    }
+  },
+  "Chao Long 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.48,
+      "encode": 324.88,
+      "decode": 12.76,
+      "postprocess": 15.04,
+      "total": 354.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.8,
+      "oom": false
+    }
+  },
+  "Chao Long 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.46,
+      "encode": 328.26,
+      "decode": 25.95,
+      "postprocess": 25.2,
+      "total": 381.86
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4189.5,
+      "oom": false
+    }
+  },
+  "Chao Long 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.52,
+      "encode": 325.87,
+      "decode": 26.02,
+      "postprocess": 26.8,
+      "total": 380.22
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4208.2,
+      "oom": false
+    }
+  },
+  "Chao Long 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 9.77,
+      "encode": 514.98,
+      "decode": 29.85,
+      "postprocess": 29.57,
+      "total": 584.17
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4208.2,
+      "oom": false
+    }
+  },
+  "Com(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.06,
+      "encode": 321.31,
+      "decode": 13.58,
+      "postprocess": 16.02,
+      "total": 351.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4204.2,
+      "oom": false
+    }
+  },
+  "Com(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 321.29,
+      "decode": 12.49,
+      "postprocess": 18.3,
+      "total": 353.39
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "Com(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 325.74,
+      "decode": 11.88,
+      "postprocess": 13.78,
+      "total": 352.7
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.66,
+      "encode": 323.21,
+      "decode": 13.35,
+      "postprocess": 19.57,
+      "total": 357.79
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.38,
+      "encode": 324.56,
+      "decode": 76.34,
+      "postprocess": 102.06,
+      "total": 504.34
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 6.47,
+      "encode": 538.56,
+      "decode": 92.86,
+      "postprocess": 102.56,
+      "total": 740.45
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 319.68,
+      "decode": 18.47,
+      "postprocess": 20.69,
+      "total": 360.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.56,
+      "encode": 319.93,
+      "decode": 17.96,
+      "postprocess": 15.81,
+      "total": 355.26
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 321.32,
+      "decode": 12.07,
+      "postprocess": 13.1,
+      "total": 347.86
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (7).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.86,
+      "encode": 325.08,
+      "decode": 13.08,
+      "postprocess": 13.75,
+      "total": 353.78
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa1 (8).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 321.24,
+      "decode": 13.01,
+      "postprocess": 11.65,
+      "total": 347.22
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "ComGa2 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 320.69,
+      "decode": 151.34,
+      "postprocess": 170.18,
+      "total": 643.56
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.1,
+      "oom": false
+    }
+  },
+  "ComGa2 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 4.9,
+      "encode": 562.22,
+      "decode": 27.48,
+      "postprocess": 29.16,
+      "total": 623.76
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.6,
+      "oom": false
+    }
+  },
+  "ComGa2 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 320.29,
+      "decode": 23.75,
+      "postprocess": 26.08,
+      "total": 371.47
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.6,
+      "oom": false
+    }
+  },
+  "ComThitNuong2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 319.78,
+      "decode": 23.68,
+      "postprocess": 23.91,
+      "total": 368.91
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.6,
+      "oom": false
+    }
+  },
+  "ComThitNuong2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.29,
+      "encode": 320.92,
+      "decode": 24.58,
+      "postprocess": 29.78,
+      "total": 376.56
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.6,
+      "oom": false
+    }
+  },
+  "ComThitNuong2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.22,
+      "encode": 321.71,
+      "decode": 25.11,
+      "postprocess": 31.49,
+      "total": 379.53
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.6,
+      "oom": false
+    }
+  },
+  "DauHu(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 485.21,
+      "decode": 11.96,
+      "postprocess": 12.95,
+      "total": 511.59
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.1,
+      "oom": false
+    }
+  },
+  "DauHu(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 322.32,
+      "decode": 12.86,
+      "postprocess": 14.13,
+      "total": 350.6
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.6,
+      "oom": false
+    }
+  },
+  "DauHu(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.24,
+      "encode": 318.88,
+      "decode": 11.9,
+      "postprocess": 12.72,
+      "total": 344.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.7,
+      "oom": false
+    }
+  },
+  "DauHu(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 320.66,
+      "decode": 12.6,
+      "postprocess": 12.83,
+      "total": 347.44
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.7,
+      "oom": false
+    }
+  },
+  "DoChua1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 426.45,
+      "decode": 66.38,
+      "postprocess": 24.1,
+      "total": 518.37
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.7,
+      "oom": false
+    }
+  },
+  "DoChua1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 323.97,
+      "decode": 21.69,
+      "postprocess": 28.59,
+      "total": 375.59
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.4,
+      "oom": false
+    }
+  },
+  "DuaLeo1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 323.35,
+      "decode": 12.65,
+      "postprocess": 14.23,
+      "total": 351.78
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.6,
+      "oom": false
+    }
+  },
+  "DuaLeo1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 83.79,
+      "encode": 680.68,
+      "decode": 234.13,
+      "postprocess": 560.93,
+      "total": 1559.53
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.8,
+      "oom": false
+    }
+  },
+  "DuaLeo1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 319.6,
+      "decode": 12.18,
+      "postprocess": 14.08,
+      "total": 347.42
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4191.8,
+      "oom": false
+    }
+  },
+  "DuaLeo2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.79,
+      "encode": 316.15,
+      "decode": 27.2,
+      "postprocess": 25.55,
+      "total": 370.69
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.3,
+      "oom": false
+    }
+  },
+  "DuaLeo2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.22,
+      "encode": 320.45,
+      "decode": 48.0,
+      "postprocess": 46.27,
+      "total": 415.94
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4233.0,
+      "oom": false
+    }
+  },
+  "DuaLeo2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.09,
+      "encode": 327.87,
+      "decode": 45.44,
+      "postprocess": 38.95,
+      "total": 414.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4233.0,
+      "oom": false
+    }
+  },
+  "Goi Cuon 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 322.83,
+      "decode": 12.88,
+      "postprocess": 13.15,
+      "total": 350.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4190.5,
+      "oom": false
+    }
+  },
+  "Goi cuon 10.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 7.92,
+      "encode": 565.82,
+      "decode": 132.85,
+      "postprocess": 134.42,
+      "total": 841.0
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.0,
+      "oom": false
+    }
+  },
+  "Goi cuon 11.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.81,
+      "encode": 559.75,
+      "decode": 14.41,
+      "postprocess": 14.82,
+      "total": 590.79
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.0,
+      "oom": false
+    }
+  },
+  "Goi cuon 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.48,
+      "encode": 319.47,
+      "decode": 12.82,
+      "postprocess": 13.44,
+      "total": 347.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.0,
+      "oom": false
+    }
+  },
+  "Goi cuon 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.72,
+      "encode": 331.69,
+      "decode": 13.02,
+      "postprocess": 13.9,
+      "total": 360.33
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4158.7,
+      "oom": false
+    }
+  },
+  "Goi cuon 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 322.83,
+      "decode": 12.73,
+      "postprocess": 14.37,
+      "total": 351.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.1,
+      "oom": false
+    }
+  },
+  "Goi cuon 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 321.14,
+      "decode": 12.51,
+      "postprocess": 13.11,
+      "total": 348.13
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.1,
+      "oom": false
+    }
+  },
+  "Goi cuon 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 319.93,
+      "decode": 12.82,
+      "postprocess": 12.87,
+      "total": 347.08
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Goi cuon 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 322.33,
+      "decode": 12.71,
+      "postprocess": 12.68,
+      "total": 349.06
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Goi cuon 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 7.73,
+      "encode": 525.67,
+      "decode": 99.66,
+      "postprocess": 87.58,
+      "total": 720.64
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Goi cuon 9.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 7.79,
+      "encode": 553.28,
+      "decode": 13.73,
+      "postprocess": 13.11,
+      "total": 587.9
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.33,
+      "encode": 320.61,
+      "decode": 12.57,
+      "postprocess": 13.5,
+      "total": 348.02
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 10.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 320.84,
+      "decode": 12.91,
+      "postprocess": 13.68,
+      "total": 348.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 11.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 321.19,
+      "decode": 13.15,
+      "postprocess": 12.13,
+      "total": 348.06
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 12.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 324.05,
+      "decode": 12.79,
+      "postprocess": 13.11,
+      "total": 351.56
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.48,
+      "encode": 325.65,
+      "decode": 12.74,
+      "postprocess": 12.83,
+      "total": 352.7
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.69,
+      "encode": 323.18,
+      "decode": 77.74,
+      "postprocess": 95.94,
+      "total": 498.55
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 10.39,
+      "encode": 589.79,
+      "decode": 159.3,
+      "postprocess": 215.16,
+      "total": 974.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.43,
+      "encode": 321.85,
+      "decode": 12.56,
+      "postprocess": 11.98,
+      "total": 347.82
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 323.33,
+      "decode": 12.7,
+      "postprocess": 13.35,
+      "total": 350.84
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.63,
+      "encode": 322.9,
+      "decode": 12.93,
+      "postprocess": 13.07,
+      "total": 350.53
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.07,
+      "encode": 323.92,
+      "decode": 12.56,
+      "postprocess": 12.73,
+      "total": 350.28
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Hamburger 9.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 322.5,
+      "decode": 12.79,
+      "postprocess": 12.55,
+      "total": 349.46
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "HeoQuay1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.14,
+      "encode": 325.31,
+      "decode": 12.19,
+      "postprocess": 12.8,
+      "total": 351.45
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4183.3,
+      "oom": false
+    }
+  },
+  "HomeCook13 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 4.69,
+      "encode": 361.81,
+      "decode": 78.01,
+      "postprocess": 94.91,
+      "total": 539.42
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "HomeCook13 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.18,
+      "encode": 613.79,
+      "decode": 23.28,
+      "postprocess": 24.22,
+      "total": 666.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.5,
+      "oom": false
+    }
+  },
+  "HomeCook13 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 318.16,
+      "decode": 12.22,
+      "postprocess": 13.04,
+      "total": 344.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.7,
+      "oom": false
+    }
+  },
+  "HomeCook14 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.27,
+      "encode": 319.4,
+      "decode": 45.88,
+      "postprocess": 47.54,
+      "total": 414.08
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4275.8,
+      "oom": false
+    }
+  },
+  "HomeCook14 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 321.73,
+      "decode": 35.92,
+      "postprocess": 35.32,
+      "total": 394.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4301.9,
+      "oom": false
+    }
+  },
+  "HomeCook14 (7).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.25,
+      "encode": 610.33,
+      "decode": 35.02,
+      "postprocess": 35.28,
+      "total": 681.89
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4301.9,
+      "oom": false
+    }
+  },
+  "HomeCook14 (8).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.69,
+      "encode": 320.07,
+      "decode": 34.43,
+      "postprocess": 33.91,
+      "total": 390.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4288.1,
+      "oom": false
+    }
+  },
+  "HomeCook4 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.33,
+      "encode": 319.86,
+      "decode": 25.36,
+      "postprocess": 25.89,
+      "total": 372.44
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4260.7,
+      "oom": false
+    }
+  },
+  "HomeCook4 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.83,
+      "encode": 541.36,
+      "decode": 170.25,
+      "postprocess": 41.74,
+      "total": 759.18
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.9,
+      "oom": false
+    }
+  },
+  "HomeCook4 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.11,
+      "encode": 320.38,
+      "decode": 24.01,
+      "postprocess": 23.85,
+      "total": 369.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.9,
+      "oom": false
+    }
+  },
+  "HomeCook4 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.41,
+      "encode": 320.6,
+      "decode": 25.71,
+      "postprocess": 26.86,
+      "total": 374.58
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.9,
+      "oom": false
+    }
+  },
+  "HomeCook4 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.71,
+      "encode": 323.03,
+      "decode": 23.62,
+      "postprocess": 24.19,
+      "total": 372.55
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.9,
+      "oom": false
+    }
+  },
+  "HomeCook6 (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.31,
+      "encode": 320.62,
+      "decode": 46.01,
+      "postprocess": 49.2,
+      "total": 417.14
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4303.3,
+      "oom": false
+    }
+  },
+  "HuTieu1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.77,
+      "encode": 570.59,
+      "decode": 96.78,
+      "postprocess": 82.37,
+      "total": 755.5
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4246.9,
+      "oom": false
+    }
+  },
+  "HuTieu1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 319.16,
+      "decode": 12.51,
+      "postprocess": 12.04,
+      "total": 345.32
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "HuTieu1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.24,
+      "encode": 315.24,
+      "decode": 13.07,
+      "postprocess": 12.42,
+      "total": 341.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "HuTieu1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.27,
+      "encode": 321.92,
+      "decode": 11.99,
+      "postprocess": 11.89,
+      "total": 347.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "HuTieu1(5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.2,
+      "encode": 323.48,
+      "decode": 11.78,
+      "postprocess": 12.54,
+      "total": 349.01
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "HuTieu1(6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.48,
+      "encode": 604.63,
+      "decode": 70.18,
+      "postprocess": 78.56,
+      "total": 758.86
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_133655.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.38,
+      "encode": 320.24,
+      "decode": 12.21,
+      "postprocess": 12.22,
+      "total": 346.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_133702.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 321.32,
+      "decode": 13.1,
+      "postprocess": 12.49,
+      "total": 348.46
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_133705.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.09,
+      "encode": 322.17,
+      "decode": 15.93,
+      "postprocess": 10.96,
+      "total": 350.14
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_133719.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 323.51,
+      "decode": 13.39,
+      "postprocess": 13.89,
+      "total": 352.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4178.3,
+      "oom": false
+    }
+  },
+  "IMG_20260927_133942.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 323.66,
+      "decode": 13.47,
+      "postprocess": 13.2,
+      "total": 351.67
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_134002.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.28,
+      "encode": 324.0,
+      "decode": 24.44,
+      "postprocess": 25.4,
+      "total": 375.12
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.5,
+      "oom": false
+    }
+  },
+  "IMG_20260927_134008.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.59,
+      "encode": 636.07,
+      "decode": 264.58,
+      "postprocess": 240.92,
+      "total": 1147.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4233.2,
+      "oom": false
+    }
+  },
+  "IMG_20260927_134223.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.71,
+      "encode": 327.11,
+      "decode": 12.06,
+      "postprocess": 23.49,
+      "total": 364.38
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4205.7,
+      "oom": false
+    }
+  },
+  "IMG_20260927_134227.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.14,
+      "encode": 322.41,
+      "decode": 23.36,
+      "postprocess": 28.19,
+      "total": 375.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.5,
+      "oom": false
+    }
+  },
+  "IMG_20260927_134235.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.16,
+      "encode": 322.69,
+      "decode": 24.77,
+      "postprocess": 32.87,
+      "total": 381.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4260.7,
+      "oom": false
+    }
+  },
+  "IMG_20260927_134244.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 5.05,
+      "encode": 568.46,
+      "decode": 152.49,
+      "postprocess": 190.33,
+      "total": 916.33
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4233.2,
+      "oom": false
+    }
+  },
+  "IMG_20260927_134916.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.28,
+      "encode": 321.24,
+      "decode": 12.16,
+      "postprocess": 12.08,
+      "total": 346.76
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4219.5,
+      "oom": false
+    }
+  },
+  "IMG_20260927_135647.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 320.46,
+      "decode": 12.02,
+      "postprocess": 13.66,
+      "total": 347.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_135652.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.17,
+      "encode": 321.21,
+      "decode": 11.95,
+      "postprocess": 11.95,
+      "total": 346.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_135709.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.7,
+      "encode": 320.87,
+      "decode": 75.45,
+      "postprocess": 91.45,
+      "total": 489.47
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20260927_135713.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 6.95,
+      "encode": 540.26,
+      "decode": 72.19,
+      "postprocess": 107.01,
+      "total": 726.41
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20261110_082335.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.99,
+      "encode": 341.75,
+      "decode": 13.64,
+      "postprocess": 17.67,
+      "total": 375.06
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "IMG_20261110_082339.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.23,
+      "encode": 326.24,
+      "decode": 12.87,
+      "postprocess": 16.36,
+      "total": 356.7
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.0,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 328.52,
+      "decode": 17.38,
+      "postprocess": 15.45,
+      "total": 362.94
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4177.0,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 325.32,
+      "decode": 16.56,
+      "postprocess": 16.58,
+      "total": 359.84
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.2,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.73,
+      "encode": 331.05,
+      "decode": 14.91,
+      "postprocess": 16.37,
+      "total": 364.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.3,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.7,
+      "encode": 324.58,
+      "decode": 15.33,
+      "postprocess": 14.21,
+      "total": 355.81
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.3,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.51,
+      "encode": 328.5,
+      "decode": 17.69,
+      "postprocess": 18.46,
+      "total": 367.15
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.3,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 11.36,
+      "encode": 431.86,
+      "decode": 177.48,
+      "postprocess": 199.6,
+      "total": 820.3
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.3,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 8.53,
+      "encode": 606.47,
+      "decode": 118.14,
+      "postprocess": 199.28,
+      "total": 932.42
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4168.3,
+      "oom": false
+    }
+  },
+  "Kho Qua Thit 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.83,
+      "encode": 325.68,
+      "decode": 16.69,
+      "postprocess": 14.71,
+      "total": 358.9
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4167.2,
+      "oom": false
+    }
+  },
+  "Khoai Tay Chien 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 3.07,
+      "encode": 327.13,
+      "decode": 27.33,
+      "postprocess": 29.76,
+      "total": 387.3
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4180.6,
+      "oom": false
+    }
+  },
+  "Khoai Tay Chien 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 4.1,
+      "encode": 347.46,
+      "decode": 32.47,
+      "postprocess": 37.4,
+      "total": 421.42
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4199.3,
+      "oom": false
+    }
+  },
+  "Khoai Tay Chien 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.43,
+      "encode": 325.44,
+      "decode": 25.78,
+      "postprocess": 29.41,
+      "total": 382.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4190.0,
+      "oom": false
+    }
+  },
+  "Khoai Tay Chien 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.36,
+      "encode": 325.09,
+      "decode": 25.75,
+      "postprocess": 28.03,
+      "total": 380.23
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4190.7,
+      "oom": false
+    }
+  },
+  "Khoai Tay Chien 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 325.75,
+      "decode": 463.07,
+      "postprocess": 451.23,
+      "total": 1241.68
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4212.4,
+      "oom": false
+    }
+  },
+  "Long Heo 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 8.13,
+      "encode": 668.43,
+      "decode": 117.84,
+      "postprocess": 140.41,
+      "total": 934.81
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4180.3,
+      "oom": false
+    }
+  },
+  "Long Heo 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.36,
+      "encode": 321.84,
+      "decode": 13.67,
+      "postprocess": 15.99,
+      "total": 352.86
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Long Heo 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.21,
+      "encode": 323.19,
+      "decode": 12.75,
+      "postprocess": 13.98,
+      "total": 351.12
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.16,
+      "encode": 322.43,
+      "decode": 13.11,
+      "postprocess": 14.02,
+      "total": 350.72
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 322.27,
+      "decode": 12.72,
+      "postprocess": 13.63,
+      "total": 349.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 12.77,
+      "encode": 404.59,
+      "decode": 98.02,
+      "postprocess": 141.82,
+      "total": 657.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 7.46,
+      "encode": 509.65,
+      "decode": 85.57,
+      "postprocess": 111.16,
+      "total": 713.83
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.57,
+      "encode": 327.33,
+      "decode": 12.51,
+      "postprocess": 13.56,
+      "total": 354.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi Quang 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.43,
+      "encode": 323.3,
+      "decode": 12.53,
+      "postprocess": 12.74,
+      "total": 350.0
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi Quang 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.36,
+      "encode": 323.18,
+      "decode": 13.44,
+      "postprocess": 13.56,
+      "total": 351.54
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi Quang 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 322.85,
+      "decode": 13.12,
+      "postprocess": 14.06,
+      "total": 351.47
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi Quang 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.71,
+      "encode": 332.82,
+      "decode": 14.06,
+      "postprocess": 14.38,
+      "total": 363.96
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Mi Quang 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 323.29,
+      "decode": 15.1,
+      "postprocess": 15.94,
+      "total": 355.7
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Muc 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 330.95,
+      "decode": 12.95,
+      "postprocess": 15.02,
+      "total": 360.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Muc 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.28,
+      "encode": 342.89,
+      "decode": 13.0,
+      "postprocess": 14.79,
+      "total": 371.96
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Muc 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 323.98,
+      "decode": 13.98,
+      "postprocess": 15.85,
+      "total": 355.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Muc 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 336.03,
+      "decode": 14.35,
+      "postprocess": 17.43,
+      "total": 369.18
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4159.7,
+      "oom": false
+    }
+  },
+  "Muc 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 331.45,
+      "decode": 14.39,
+      "postprocess": 21.84,
+      "total": 369.01
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "MucLau(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 326.39,
+      "decode": 25.18,
+      "postprocess": 28.64,
+      "total": 381.57
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4211.7,
+      "oom": false
+    }
+  },
+  "MucLau(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.24,
+      "encode": 322.85,
+      "decode": 12.57,
+      "postprocess": 16.51,
+      "total": 353.17
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.7,
+      "oom": false
+    }
+  },
+  "MucLau(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.36,
+      "encode": 335.19,
+      "decode": 13.06,
+      "postprocess": 15.28,
+      "total": 365.89
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4192.9,
+      "oom": false
+    }
+  },
+  "MucLau(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.45,
+      "encode": 332.13,
+      "decode": 19.59,
+      "postprocess": 18.32,
+      "total": 371.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4179.2,
+      "oom": false
+    }
+  },
+  "Nam 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.57,
+      "encode": 327.57,
+      "decode": 15.82,
+      "postprocess": 19.53,
+      "total": 364.5
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4164.1,
+      "oom": false
+    }
+  },
+  "Nam 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.73,
+      "encode": 330.45,
+      "decode": 13.85,
+      "postprocess": 21.88,
+      "total": 367.91
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Nam 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.07,
+      "encode": 330.44,
+      "decode": 14.82,
+      "postprocess": 15.88,
+      "total": 363.22
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Nui xao bo 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.88,
+      "encode": 326.56,
+      "decode": 13.77,
+      "postprocess": 14.44,
+      "total": 356.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Nui xao bo 10.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 338.54,
+      "decode": 16.64,
+      "postprocess": 19.12,
+      "total": 375.92
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.1,
+      "oom": false
+    }
+  },
+  "Nui xao bo 11.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.82,
+      "encode": 339.96,
+      "decode": 14.23,
+      "postprocess": 14.85,
+      "total": 370.86
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 12.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 339.63,
+      "decode": 13.56,
+      "postprocess": 15.94,
+      "total": 370.46
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.09,
+      "encode": 355.4,
+      "decode": 15.9,
+      "postprocess": 16.01,
+      "total": 389.4
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.67,
+      "encode": 338.49,
+      "decode": 14.46,
+      "postprocess": 15.4,
+      "total": 370.02
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 333.2,
+      "decode": 13.86,
+      "postprocess": 13.84,
+      "total": 362.44
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 354.23,
+      "decode": 14.0,
+      "postprocess": 16.77,
+      "total": 386.55
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.87,
+      "encode": 331.23,
+      "decode": 14.94,
+      "postprocess": 22.01,
+      "total": 370.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 7.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 355.93,
+      "decode": 13.98,
+      "postprocess": 15.53,
+      "total": 387.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 8.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 343.79,
+      "decode": 13.5,
+      "postprocess": 13.86,
+      "total": 372.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Nui xao bo 9.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.1,
+      "encode": 347.27,
+      "decode": 14.01,
+      "postprocess": 14.86,
+      "total": 378.24
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Oc 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.83,
+      "encode": 351.01,
+      "decode": 14.53,
+      "postprocess": 17.68,
+      "total": 385.04
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Oc 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.65,
+      "encode": 341.58,
+      "decode": 15.87,
+      "postprocess": 17.09,
+      "total": 376.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Oc 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 2.08,
+      "encode": 342.43,
+      "decode": 14.31,
+      "postprocess": 13.59,
+      "total": 372.41
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Oc 6.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 342.34,
+      "decode": 14.03,
+      "postprocess": 17.12,
+      "total": 375.04
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.2,
+      "oom": false
+    }
+  },
+  "Pho1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.43,
+      "encode": 326.58,
+      "decode": 13.33,
+      "postprocess": 13.18,
+      "total": 354.52
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4184.3,
+      "oom": false
+    }
+  },
+  "Pho1 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 332.19,
+      "decode": 13.19,
+      "postprocess": 13.02,
+      "total": 359.77
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "Pho1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.53,
+      "encode": 342.41,
+      "decode": 13.29,
+      "postprocess": 15.04,
+      "total": 372.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "Pho1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.52,
+      "encode": 334.37,
+      "decode": 12.87,
+      "postprocess": 13.66,
+      "total": 362.42
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.7,
+      "oom": false
+    }
+  },
+  "Pho1 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 333.95,
+      "decode": 13.96,
+      "postprocess": 18.91,
+      "total": 368.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "Suon1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.03,
+      "encode": 326.91,
+      "decode": 19.99,
+      "postprocess": 18.68,
+      "total": 366.61
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "Suon1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.93,
+      "encode": 341.22,
+      "decode": 13.86,
+      "postprocess": 18.89,
+      "total": 375.89
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4179.3,
+      "oom": false
+    }
+  },
+  "Suon1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.67,
+      "encode": 346.63,
+      "decode": 44.42,
+      "postprocess": 34.68,
+      "total": 427.39
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "SupCua (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.51,
+      "encode": 329.51,
+      "decode": 13.64,
+      "postprocess": 17.26,
+      "total": 361.93
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4179.3,
+      "oom": false
+    }
+  },
+  "SupCua (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.58,
+      "encode": 333.7,
+      "decode": 12.67,
+      "postprocess": 13.23,
+      "total": 361.18
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "SupCua (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 338.54,
+      "decode": 12.84,
+      "postprocess": 13.39,
+      "total": 366.08
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "SupCua (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.57,
+      "encode": 342.26,
+      "decode": 13.44,
+      "postprocess": 13.05,
+      "total": 370.32
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "SupCua (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 340.66,
+      "decode": 13.51,
+      "postprocess": 13.37,
+      "total": 368.87
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "SupCua (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.36,
+      "encode": 324.27,
+      "decode": 13.25,
+      "postprocess": 12.94,
+      "total": 351.82
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "ThitBo(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 352.89,
+      "decode": 13.02,
+      "postprocess": 13.01,
+      "total": 380.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "ThitBo(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 334.26,
+      "decode": 13.53,
+      "postprocess": 15.36,
+      "total": 364.5
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "ThitBo(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.18,
+      "encode": 343.5,
+      "decode": 13.25,
+      "postprocess": 13.78,
+      "total": 371.71
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.0,
+      "oom": false
+    }
+  },
+  "ThitChien1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 334.89,
+      "decode": 13.3,
+      "postprocess": 14.04,
+      "total": 363.62
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitChien2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.33,
+      "encode": 339.27,
+      "decode": 13.2,
+      "postprocess": 13.97,
+      "total": 367.77
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitChien2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 342.27,
+      "decode": 13.45,
+      "postprocess": 13.04,
+      "total": 370.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitChien2(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 335.91,
+      "decode": 18.53,
+      "postprocess": 20.38,
+      "total": 376.36
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 375.03,
+      "decode": 38.64,
+      "postprocess": 38.21,
+      "total": 453.49
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.4,
+      "encode": 343.56,
+      "decode": 13.6,
+      "postprocess": 13.94,
+      "total": 372.49
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.41,
+      "encode": 327.34,
+      "decode": 13.41,
+      "postprocess": 16.08,
+      "total": 358.24
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 345.32,
+      "decode": 15.73,
+      "postprocess": 16.23,
+      "total": 378.87
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.69,
+      "encode": 344.61,
+      "decode": 13.78,
+      "postprocess": 15.1,
+      "total": 375.19
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 349.03,
+      "decode": 14.97,
+      "postprocess": 15.76,
+      "total": 381.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.23,
+      "encode": 335.31,
+      "decode": 14.76,
+      "postprocess": 15.66,
+      "total": 366.96
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa1 (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.63,
+      "encode": 335.41,
+      "decode": 14.88,
+      "postprocess": 14.18,
+      "total": 366.11
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa2 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 348.05,
+      "decode": 13.48,
+      "postprocess": 12.12,
+      "total": 375.19
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4179.4,
+      "oom": false
+    }
+  },
+  "ThitGa2 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.75,
+      "encode": 331.72,
+      "decode": 13.16,
+      "postprocess": 14.11,
+      "total": 360.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa2 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.5,
+      "encode": 342.42,
+      "decode": 13.31,
+      "postprocess": 14.27,
+      "total": 371.51
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitGa2 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.57,
+      "encode": 335.46,
+      "decode": 28.3,
+      "postprocess": 28.03,
+      "total": 393.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4220.6,
+      "oom": false
+    }
+  },
+  "ThitGa2 (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.72,
+      "encode": 335.38,
+      "decode": 13.44,
+      "postprocess": 14.78,
+      "total": 365.32
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.8,
+      "oom": false
+    }
+  },
+  "ThitGaChien (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.33,
+      "encode": 354.24,
+      "decode": 38.78,
+      "postprocess": 42.91,
+      "total": 437.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4248.0,
+      "oom": false
+    }
+  },
+  "ThitGaChien (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.25,
+      "encode": 328.57,
+      "decode": 33.2,
+      "postprocess": 33.19,
+      "total": 396.22
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4261.8,
+      "oom": false
+    }
+  },
+  "ThitGaChien (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.14,
+      "encode": 355.36,
+      "decode": 43.84,
+      "postprocess": 45.07,
+      "total": 445.41
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4261.8,
+      "oom": false
+    }
+  },
+  "ThitGaChien (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 338.77,
+      "decode": 24.9,
+      "postprocess": 27.13,
+      "total": 392.25
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4261.8,
+      "oom": false
+    }
+  },
+  "ThitKho1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.31,
+      "encode": 339.63,
+      "decode": 13.15,
+      "postprocess": 13.0,
+      "total": 367.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.8,
+      "oom": false
+    }
+  },
+  "ThitKho1 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.48,
+      "encode": 354.4,
+      "decode": 28.5,
+      "postprocess": 34.06,
+      "total": 418.44
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4220.6,
+      "oom": false
+    }
+  },
+  "ThitKho1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.67,
+      "encode": 344.8,
+      "decode": 14.23,
+      "postprocess": 14.38,
+      "total": 375.07
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4220.6,
+      "oom": false
+    }
+  },
+  "ThitKho1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 350.86,
+      "decode": 13.28,
+      "postprocess": 13.81,
+      "total": 379.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitKho1 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 356.34,
+      "decode": 13.5,
+      "postprocess": 14.06,
+      "total": 385.24
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitKho1 (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 356.39,
+      "decode": 26.4,
+      "postprocess": 30.6,
+      "total": 414.92
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4220.6,
+      "oom": false
+    }
+  },
+  "ThitKho2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 346.53,
+      "decode": 13.39,
+      "postprocess": 14.09,
+      "total": 375.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.3,
+      "oom": false
+    }
+  },
+  "ThitKho2(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.26,
+      "encode": 353.0,
+      "decode": 13.56,
+      "postprocess": 14.09,
+      "total": 381.91
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitKho2(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 0.95,
+      "encode": 336.19,
+      "decode": 17.51,
+      "postprocess": 14.33,
+      "total": 368.98
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.9,
+      "oom": false
+    }
+  },
+  "ThitNuong1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.61,
+      "encode": 336.19,
+      "decode": 12.98,
+      "postprocess": 13.34,
+      "total": 364.12
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "ThitNuong1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.77,
+      "encode": 336.87,
+      "decode": 13.96,
+      "postprocess": 13.44,
+      "total": 366.05
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.9,
+      "oom": false
+    }
+  },
+  "ThitNuong1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 333.49,
+      "decode": 13.94,
+      "postprocess": 13.99,
+      "total": 362.89
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.9,
+      "oom": false
+    }
+  },
+  "ThitNuong1(5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 342.22,
+      "decode": 13.19,
+      "postprocess": 14.06,
+      "total": 370.86
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.1,
+      "oom": false
+    }
+  },
+  "Trung1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.92,
+      "encode": 343.53,
+      "decode": 14.32,
+      "postprocess": 14.27,
+      "total": 374.04
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.9,
+      "oom": false
+    }
+  },
+  "Trung1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.36,
+      "encode": 354.83,
+      "decode": 13.5,
+      "postprocess": 14.48,
+      "total": 384.17
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Trung1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.51,
+      "encode": 340.1,
+      "decode": 14.28,
+      "postprocess": 15.16,
+      "total": 371.04
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.9,
+      "oom": false
+    }
+  },
+  "TrungChien1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.27,
+      "encode": 336.53,
+      "decode": 14.43,
+      "postprocess": 14.05,
+      "total": 366.29
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.9,
+      "oom": false
+    }
+  },
+  "TrungChien1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.69,
+      "encode": 356.12,
+      "decode": 12.97,
+      "postprocess": 13.09,
+      "total": 383.87
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "TrungChien1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.54,
+      "encode": 334.31,
+      "decode": 13.58,
+      "postprocess": 13.51,
+      "total": 362.94
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Xoi1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 354.66,
+      "decode": 13.46,
+      "postprocess": 12.98,
+      "total": 382.5
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Xoi1 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.34,
+      "encode": 356.45,
+      "decode": 15.55,
+      "postprocess": 13.62,
+      "total": 386.96
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Xoi1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.33,
+      "encode": 355.35,
+      "decode": 13.29,
+      "postprocess": 13.52,
+      "total": 383.5
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Xoi1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 336.63,
+      "decode": 20.98,
+      "postprocess": 17.54,
+      "total": 376.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Xoi1 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 345.0,
+      "decode": 14.27,
+      "postprocess": 17.1,
+      "total": 377.99
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Xoi1 (6).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 356.32,
+      "decode": 13.86,
+      "postprocess": 14.05,
+      "total": 385.85
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "Xoi1 (7).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.25,
+      "encode": 345.95,
+      "decode": 13.19,
+      "postprocess": 14.09,
+      "total": 374.49
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 355.99,
+      "decode": 13.19,
+      "postprocess": 12.97,
+      "total": 383.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 357.12,
+      "decode": 13.6,
+      "postprocess": 15.29,
+      "total": 387.39
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi250g (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.99,
+      "encode": 356.71,
+      "decode": 14.89,
+      "postprocess": 13.63,
+      "total": 387.21
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi250g (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 338.83,
+      "decode": 14.15,
+      "postprocess": 14.33,
+      "total": 368.77
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi250g (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.62,
+      "encode": 348.61,
+      "decode": 14.91,
+      "postprocess": 15.54,
+      "total": 380.68
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi250g (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 357.11,
+      "decode": 13.2,
+      "postprocess": 14.03,
+      "total": 385.78
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.53,
+      "encode": 334.61,
+      "decode": 13.43,
+      "postprocess": 14.64,
+      "total": 364.22
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.55,
+      "encode": 355.4,
+      "decode": 14.12,
+      "postprocess": 14.8,
+      "total": 385.85
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "banh-mi5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.51,
+      "encode": 347.68,
+      "decode": 13.97,
+      "postprocess": 14.15,
+      "total": 377.31
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4206.9,
+      "oom": false
+    }
+  },
+  "bun-rieu (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.13,
+      "encode": 339.26,
+      "decode": 29.19,
+      "postprocess": 29.0,
+      "total": 398.58
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.4,
+      "oom": false
+    }
+  },
+  "bun-rieu (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.2,
+      "encode": 353.14,
+      "decode": 26.59,
+      "postprocess": 30.05,
+      "total": 410.99
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.4,
+      "oom": false
+    }
+  },
+  "bun-rieu (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.6,
+      "encode": 356.42,
+      "decode": 26.08,
+      "postprocess": 27.53,
+      "total": 411.64
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.4,
+      "oom": false
+    }
+  },
+  "bun-rieu1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.27,
+      "encode": 340.66,
+      "decode": 13.52,
+      "postprocess": 13.4,
+      "total": 368.84
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.4,
+      "oom": false
+    }
+  },
+  "bun-rieu1 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 354.99,
+      "decode": 13.05,
+      "postprocess": 12.6,
+      "total": 382.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "bun-rieu1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 346.07,
+      "decode": 13.43,
+      "postprocess": 14.43,
+      "total": 375.35
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "bun-rieu1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.5,
+      "encode": 353.02,
+      "decode": 12.98,
+      "postprocess": 13.23,
+      "total": 380.72
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "bun1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.32,
+      "encode": 354.76,
+      "decode": 14.16,
+      "postprocess": 13.98,
+      "total": 384.22
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "bun1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 354.51,
+      "decode": 13.08,
+      "postprocess": 13.39,
+      "total": 382.45
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "ca1(0).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.35,
+      "encode": 331.91,
+      "decode": 13.25,
+      "postprocess": 13.97,
+      "total": 360.48
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "ca1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.17,
+      "encode": 353.2,
+      "decode": 13.18,
+      "postprocess": 13.63,
+      "total": 381.19
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "ca1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.53,
+      "encode": 335.04,
+      "decode": 13.22,
+      "postprocess": 13.19,
+      "total": 362.97
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4207.0,
+      "oom": false
+    }
+  },
+  "ca1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.44,
+      "encode": 342.16,
+      "decode": 13.06,
+      "postprocess": 13.62,
+      "total": 370.27
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "chalua-cachua1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 346.82,
+      "decode": 39.51,
+      "postprocess": 42.08,
+      "total": 429.82
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4248.2,
+      "oom": false
+    }
+  },
+  "chalua-cachua1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.43,
+      "encode": 340.44,
+      "decode": 25.64,
+      "postprocess": 27.98,
+      "total": 395.49
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4248.2,
+      "oom": false
+    }
+  },
+  "chalua-cachua1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.38,
+      "encode": 352.59,
+      "decode": 28.58,
+      "postprocess": 28.87,
+      "total": 411.42
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.4,
+      "oom": false
+    }
+  },
+  "chalua1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 339.72,
+      "decode": 13.22,
+      "postprocess": 14.32,
+      "total": 368.65
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4207.0,
+      "oom": false
+    }
+  },
+  "chalua1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.49,
+      "encode": 356.76,
+      "decode": 12.95,
+      "postprocess": 13.54,
+      "total": 384.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "chalua2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.57,
+      "encode": 336.11,
+      "decode": 14.6,
+      "postprocess": 14.14,
+      "total": 366.43
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "chalua2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.37,
+      "encode": 355.26,
+      "decode": 13.09,
+      "postprocess": 13.5,
+      "total": 383.22
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.2,
+      "oom": false
+    }
+  },
+  "com chien 1.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.52,
+      "encode": 356.98,
+      "decode": 14.08,
+      "postprocess": 15.52,
+      "total": 388.09
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4178.1,
+      "oom": false
+    }
+  },
+  "com chien 2.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 355.4,
+      "decode": 14.18,
+      "postprocess": 14.39,
+      "total": 385.44
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.4,
+      "oom": false
+    }
+  },
+  "com chien 3.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 358.95,
+      "decode": 13.89,
+      "postprocess": 14.84,
+      "total": 389.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.4,
+      "oom": false
+    }
+  },
+  "com chien 4.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.49,
+      "encode": 355.6,
+      "decode": 13.8,
+      "postprocess": 15.05,
+      "total": 385.94
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.4,
+      "oom": false
+    }
+  },
+  "com chien 5.jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.48,
+      "encode": 356.55,
+      "decode": 13.91,
+      "postprocess": 14.23,
+      "total": 386.17
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4169.5,
+      "oom": false
+    }
+  },
+  "com-suon1 (1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 335.66,
+      "decode": 13.09,
+      "postprocess": 16.1,
+      "total": 366.16
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4184.5,
+      "oom": false
+    }
+  },
+  "com-suon1 (2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.42,
+      "encode": 347.43,
+      "decode": 26.24,
+      "postprocess": 26.65,
+      "total": 401.74
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4220.7,
+      "oom": false
+    }
+  },
+  "com-suon1 (3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.26,
+      "encode": 352.94,
+      "decode": 39.93,
+      "postprocess": 40.62,
+      "total": 434.75
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4275.7,
+      "oom": false
+    }
+  },
+  "com-suon1 (4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.11,
+      "encode": 327.74,
+      "decode": 13.58,
+      "postprocess": 13.53,
+      "total": 355.96
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.5,
+      "oom": false
+    }
+  },
+  "com-suon1 (5).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.46,
+      "encode": 356.11,
+      "decode": 26.35,
+      "postprocess": 27.92,
+      "total": 411.85
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4234.5,
+      "oom": false
+    }
+  },
+  "thitNuong1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.47,
+      "encode": 332.34,
+      "decode": 14.58,
+      "postprocess": 14.16,
+      "total": 362.54
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4220.7,
+      "oom": false
+    }
+  },
+  "tom1(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.39,
+      "encode": 358.12,
+      "decode": 16.58,
+      "postprocess": 14.97,
+      "total": 391.06
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4207.0,
+      "oom": false
+    }
+  },
+  "tom1(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.38,
+      "encode": 350.53,
+      "decode": 12.93,
+      "postprocess": 13.44,
+      "total": 378.28
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.3,
+      "oom": false
+    }
+  },
+  "tom1(3).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.4,
+      "encode": 328.83,
+      "decode": 15.32,
+      "postprocess": 13.12,
+      "total": 358.66
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.3,
+      "oom": false
+    }
+  },
+  "tom1(4).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.3,
+      "encode": 349.54,
+      "decode": 13.32,
+      "postprocess": 13.94,
+      "total": 378.1
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.3,
+      "oom": false
+    }
+  },
+  "tom2(1).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.74,
+      "encode": 358.1,
+      "decode": 13.28,
+      "postprocess": 13.33,
+      "total": 386.46
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.3,
+      "oom": false
+    }
+  },
+  "tom2(2).jpg": {
+    "oracle_timing_ms": {
+      "preprocess": 1.04,
+      "encode": 355.92,
+      "decode": 13.0,
+      "postprocess": 14.24,
+      "total": 384.2
+    },
+    "oracle_hardware": {
+      "peak_vram_mib": 623.4,
+      "cpu_ram_mib": 4193.3,
+      "oom": false
+    }
+  }
+}

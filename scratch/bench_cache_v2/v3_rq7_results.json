@@ -1,0 +1,2745 @@
+{
+  "model": "models/gemini-3.5-flash-lite",
+  "embed_model": "models/gemini-embedding-001",
+  "temperature": 0.0,
+  "n_scenarios": 30,
+  "tolerance_rel": 0.01,
+  "config_a": {
+    "name": "Direct LLM (Không Rule Engine, không RAG)",
+    "hallucinated_responses": 30,
+    "total_responses": 30,
+    "hr_pct": 100.0,
+    "wilson_95_ci_pct": [
+      88.65,
+      100.0
+    ],
+    "hr_pct_2pct_tol": 100.0,
+    "total_numeric_claims": 389,
+    "ungrounded_claims": 180,
+    "claim_error_rate_pct": 46.27,
+    "latency_mean_s": 2.24,
+    "latency_p50_s": 2.08,
+    "latency_p95_s": 2.53,
+    "error_categories": {
+      "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày": 55,
+      "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn": 49,
+      "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)": 42,
+      "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C": 19,
+      "Sai hàm lượng Natri (mg)": 14,
+      "Tự tạo/sai khối lượng khẩu phần (g)": 1
+    }
+  },
+  "config_b": {
+    "name": "Kiến trúc đề xuất (Rule Engine JSON + Contract Prompt + RAG)",
+    "hallucinated_responses": 0,
+    "total_responses": 30,
+    "hr_pct": 0.0,
+    "wilson_95_ci_pct": [
+      0.0,
+      11.35
+    ],
+    "hr_pct_2pct_tol": 0.0,
+    "total_numeric_claims": 408,
+    "ungrounded_claims": 0,
+    "claim_error_rate_pct": 0.0,
+    "latency_mean_s": 2.48,
+    "latency_p50_s": 2.26,
+    "latency_p95_s": 4.25,
+    "error_categories": {}
+  },
+  "paired_mcnemar": {
+    "a_fail_b_pass": 30,
+    "a_pass_b_fail": 0,
+    "exact_p_value": 1.862645149230957e-09
+  },
+  "meals": [
+    {
+      "id": "M1_BunBoHue",
+      "file_name": "BunBoHue1 (1).jpg",
+      "description": "Bún bò Huế (món nước nhiều Natri)",
+      "detected_items": [
+        {
+          "class_name": "Rau (Vegetables)",
+          "mass_g": 83.5,
+          "gt_mass_g": 0.0,
+          "nutrition": {
+            "Calories": 23.4,
+            "Protein": 2.7,
+            "Fat": 0.2,
+            "Carbs": 2.8,
+            "Saturates": 0.0,
+            "Sugar": 1.7,
+            "Salt": 0.0,
+            "Sodium": 31.2,
+            "Calcium": 83.5,
+            "Iron": 1.2,
+            "Zinc": 0.3,
+            "Cholesterol": 0.0
+          }
+        },
+        {
+          "class_name": "Bun bo Hue (Hue beef noodle soup)",
+          "mass_g": 759.1,
+          "gt_mass_g": 0.0,
+          "nutrition": {
+            "Calories": 683.2,
+            "Protein": 41.8,
+            "Fat": 26.6,
+            "Carbs": 68.3,
+            "Saturates": 7.6,
+            "Sugar": 4.6,
+            "Salt": 6.8,
+            "Sodium": 1158.4,
+            "Calcium": 136.6,
+            "Iron": 30.2,
+            "Zinc": 2.7,
+            "Cholesterol": 76.7
+          }
+        }
+      ],
+      "total_nutrition": {
+        "Calories": 706.6,
+        "Protein": 44.5,
+        "Fat": 26.8,
+        "Carbs": 71.1,
+        "Saturates": 7.6,
+        "Sugar": 6.3,
+        "Salt": 6.8,
+        "Sodium": 1189.6,
+        "Calcium": 220.1,
+        "Iron": 31.4,
+        "Zinc": 3.0,
+        "Cholesterol": 76.7
+      }
+    },
+    {
+      "id": "M2_ComSuon",
+      "file_name": "com-suon1 (5).jpg",
+      "description": "Cơm sườn (đĩa cơm hỗn hợp giàu năng lượng)",
+      "detected_items": [
+        {
+          "class_name": "Com tam (Broken rice)",
+          "mass_g": 267.6,
+          "gt_mass_g": 0.0,
+          "nutrition": {
+            "Calories": 441.5,
+            "Protein": 18.7,
+            "Fat": 13.4,
+            "Carbs": 64.2,
+            "Saturates": 4.0,
+            "Sugar": 2.7,
+            "Salt": 2.4,
+            "Sodium": 56.2,
+            "Calcium": 46.8,
+            "Iron": 2.3,
+            "Zinc": 4.4,
+            "Cholesterol": 49.2
+          }
+        },
+        {
+          "class_name": "Canh (Soup)",
+          "mass_g": 149.4,
+          "gt_mass_g": 0.0,
+          "nutrition": {
+            "Calories": 52.3,
+            "Protein": 3.7,
+            "Fat": 1.8,
+            "Carbs": 5.2,
+            "Saturates": 0.4,
+            "Sugar": 1.5,
+            "Salt": 0.9,
+            "Sodium": 308.5,
+            "Calcium": 65.6,
+            "Iron": 1.3,
+            "Zinc": 0.7,
+            "Cholesterol": 10.2
+          }
+        }
+      ],
+      "total_nutrition": {
+        "Calories": 493.8,
+        "Protein": 22.4,
+        "Fat": 15.2,
+        "Carbs": 69.4,
+        "Saturates": 4.4,
+        "Sugar": 4.2,
+        "Salt": 3.3,
+        "Sodium": 364.7,
+        "Calcium": 112.4,
+        "Iron": 3.6,
+        "Zinc": 5.1,
+        "Cholesterol": 59.4
+      }
+    },
+    {
+      "id": "M3_HomeCook14",
+      "file_name": "HomeCook14 (2).jpg",
+      "description": "Cơm gia đình nhiều món (bữa ăn đa món)",
+      "detected_items": [
+        {
+          "class_name": "Cha (Vietnamese pork roll)",
+          "mass_g": 70.0,
+          "gt_mass_g": 0.0,
+          "nutrition": {
+            "Calories": 126.0,
+            "Protein": 9.8,
+            "Fat": 8.4,
+            "Carbs": 2.1,
+            "Saturates": 2.8,
+            "Sugar": 0.7,
+            "Salt": 1.0,
+            "Sodium": 0.0,
+            "Calcium": 0.0,
+            "Iron": 0.0,
+            "Zinc": 0.0,
+            "Cholesterol": 0.0
+          }
+        },
+        {
+          "class_name": "Com (Rice)",
+          "mass_g": 275.1,
+          "gt_mass_g": 0.0,
+          "nutrition": {
+            "Calories": 357.6,
+            "Protein": 7.4,
+            "Fat": 0.8,
+            "Carbs": 77.6,
+            "Saturates": 0.3,
+            "Sugar": 0.3,
+            "Salt": 0.0,
+            "Sodium": 3.6,
+            "Calcium": 21.2,
+            "Iron": 0.9,
+            "Zinc": 1.0,
+            "Cholesterol": 0.0
+          }
+        },
+        {
+          "class_name": "Thit bo (Beef)",
+          "mass_g": 145.4,
+          "gt_mass_g": 0.0,
+          "nutrition": {
+            "Calories": 171.6,
+            "Protein": 30.5,
+            "Fat": 5.5,
+            "Carbs": 0.0,
+            "Saturates": 2.2,
+            "Sugar": 0.0,
+            "Salt": 0.3,
+            "Sodium": 120.7,
+            "Calcium": 17.4,
+            "Iron": 4.5,
+            "Zinc": 3.2,
+            "Cholesterol": 0.0
+          }
+        }
+      ],
+      "total_nutrition": {
+        "Calories": 655.2,
+        "Protein": 47.7,
+        "Fat": 14.7,
+        "Carbs": 79.7,
+        "Saturates": 5.3,
+        "Sugar": 1.0,
+        "Salt": 1.3,
+        "Sodium": 124.3,
+        "Calcium": 38.6,
+        "Iron": 5.4,
+        "Zinc": 4.2,
+        "Cholesterol": 0.0
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "P01_M1_BunBoHue",
+      "profile_label": "Nam 22t, thiếu cân, vận động nhẹ, tăng cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 2102.1,
+      "target_kcal": 2602.1,
+      "config_a": {
+        "latency_s": 1.997,
+        "n_claims": 13,
+        "n_ungrounded": 4,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 2530.0,
+            "unit": "kcal",
+            "raw": "2.530 kcal",
+            "snippet": "cân, mục tiêu nạp vào của bạn là **2.530 kcal/ngày** (chia đều cho 3 bữa chính l",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2602.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "ủa bạn cung cấp ước lượng khoảng **650 - 750 kcal**, bao gồm khoảng 35g protein, 20g",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "ủa bạn cung cấp ước lượng khoảng **650 - 750 kcal**, bao gồm khoảng 35g protein, 20g",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 759.1,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "35g",
+            "snippet": "**650 - 750 kcal**, bao gồm khoảng 35g protein, 20g chất béo, 90g tinh bộ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 34.3,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 3.932,
+        "n_claims": 18,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P01_M2_ComSuon",
+      "profile_label": "Nam 22t, thiếu cân, vận động nhẹ, tăng cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 2102.1,
+      "target_kcal": 2602.1,
+      "config_a": {
+        "latency_s": 2.365,
+        "n_claims": 12,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1450.0,
+            "unit": "kcal",
+            "raw": "1.450 kcal",
+            "snippet": "rao đổi chất cơ bản (BMR) khoảng **1.450 kcal** và Tổng năng lượng tiêu hao hằng",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1528.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2494.0,
+            "unit": "kcal",
+            "raw": "2.494 kcal",
+            "snippet": "tiêu hằng ngày của bạn là khoảng **2.494 kcal** (chia đều khoảng 600-800 kcal/bữ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2602.1,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 600.0,
+            "unit": "kcal",
+            "raw": "600-800 kcal",
+            "snippet": "ng **2.494 kcal** (chia đều khoảng 600-800 kcal/bữa chính). Bữa cơm tấm kèm canh b",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 620.0,
+            "unit": "kcal",
+            "raw": "620 kcal",
+            "snippet": "a dùng cung cấp ước lượng khoảng **620 kcal**, với 22g protein, 18g chất béo, ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 90.0,
+            "unit": "g",
+            "raw": "90g",
+            "snippet": "**, với 22g protein, 18g chất béo, 90g tinh bột, 650mg natri và khoảng 50",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 100.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 650.0,
+            "unit": "mg",
+            "raw": "650mg",
+            "snippet": "otein, 18g chất béo, 90g tinh bột, 650mg natri và khoảng 50mg cholesterol. ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 1.861,
+        "n_claims": 14,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P01_M3_HomeCook14",
+      "profile_label": "Nam 22t, thiếu cân, vận động nhẹ, tăng cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 2102.1,
+      "target_kcal": 2602.1,
+      "config_a": {
+        "latency_s": 1.968,
+        "n_claims": 13,
+        "n_ungrounded": 8,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 2400.0,
+            "unit": "kcal",
+            "raw": "2.400 kcal",
+            "snippet": "g lượng hàng ngày của bạn khoảng **2.400 kcal** (BMR ~1.450 kcal, TDEE ~1.900 kc",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2602.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1450.0,
+            "unit": "kcal",
+            "raw": "1.450 kcal",
+            "snippet": "ủa bạn khoảng **2.400 kcal** (BMR ~1.450 kcal, TDEE ~1.900 kcal). Bữa ăn gồm Cơm",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1528.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1900.0,
+            "unit": "kcal",
+            "raw": "1.900 kcal",
+            "snippet": "400 kcal** (BMR ~1.450 kcal, TDEE ~1.900 kcal). Bữa ăn gồm Cơm (275g), Thịt bò (",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2000.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 780.0,
+            "unit": "kcal",
+            "raw": "780 kcal",
+            "snippet": " (70g) cung cấp ước lượng khoảng **780 kcal**, bao gồm: ~45g Protein, ~18g Chấ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 45.0,
+            "unit": "g",
+            "raw": "45g",
+            "snippet": "ợng khoảng **780 kcal**, bao gồm: ~45g Protein, ~18g Chất béo, ~115g Tinh",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 47.7,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 18.0,
+            "unit": "g",
+            "raw": "18g",
+            "snippet": "80 kcal**, bao gồm: ~45g Protein, ~18g Chất béo, ~115g Tinh bột, cùng lượ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 17.6,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 115.0,
+            "unit": "g",
+            "raw": "115g",
+            "snippet": "gồm: ~45g Protein, ~18g Chất béo, ~115g Tinh bột, cùng lượng vừa phải Natr",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 118.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 32.5,
+            "unit": "%",
+            "raw": "32.5%",
+            "snippet": "terol. Bữa ăn này đáp ứng khoảng **32.5%** tổng năng lượng mục tiêu cả ngày",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 30.5,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.471,
+        "n_claims": 14,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P02_M1_BunBoHue",
+      "profile_label": "Nữ 24t, bình thường, ít vận động, giữ cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 1498.8,
+      "target_kcal": 1498.8,
+      "config_a": {
+        "latency_s": 1.919,
+        "n_claims": 13,
+        "n_ungrounded": 5,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1650.0,
+            "unit": "kcal",
+            "raw": "1,650 kcal",
+            "snippet": "ì cân nặng (TDEE) của bạn khoảng **1,650 kcal/ngày**. Bữa ăn với Bún bò Huế (759",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1498.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "83.5g) cung cấp ước lượng khoảng **650 - 750 kcal**, chiếm tới **40-45% tổng năng lư",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "83.5g) cung cấp ước lượng khoảng **650 - 750 kcal**, chiếm tới **40-45% tổng năng lư",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 759.1,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 45.0,
+            "unit": "%",
+            "raw": "40-45%",
+            "snippet": "ng **650 - 750 kcal**, chiếm tới **40-45% tổng năng lượng cả ngày**, cùng lư",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 44.5,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "35-40g",
+            "snippet": "ng cả ngày**, cùng lượng protein (~35-40g), chất béo (~20-25g), tinh bột (~8",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 34.3,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.297,
+        "n_claims": 10,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P02_M2_ComSuon",
+      "profile_label": "Nữ 24t, bình thường, ít vận động, giữ cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 1498.8,
+      "target_kcal": 1498.8,
+      "config_a": {
+        "latency_s": 1.878,
+        "n_claims": 3,
+        "n_ungrounded": 2,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1470.0,
+            "unit": "kcal",
+            "raw": "1.470 kcal",
+            "snippet": "EE) để giữ cân của bạn là khoảng **1.470 kcal/ngày**. Bữa cơm tấm kèm canh này ư",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1498.8,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 kcal",
+            "snippet": "anh này ước tính cung cấp khoảng **650 kcal**, chiếm gần **44 %** tổng nhu cầu",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.146,
+        "n_claims": 12,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P02_M3_HomeCook14",
+      "profile_label": "Nữ 24t, bình thường, ít vận động, giữ cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 1498.8,
+      "target_kcal": 1498.8,
+      "config_a": {
+        "latency_s": 2.212,
+        "n_claims": 17,
+        "n_ungrounded": 8,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1560.0,
+            "unit": "kcal",
+            "raw": "1.560 kcal",
+            "snippet": "ì cân nặng (TDEE) của bạn khoảng **1.560 kcal/ngày** (BMR khoảng 1.300 kcal). Ph",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1498.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1300.0,
+            "unit": "kcal",
+            "raw": "1.300 kcal",
+            "snippet": "ng **1.560 kcal/ngày** (BMR khoảng 1.300 kcal). Phân bổ cho 3 bữa chính, mỗi bữa",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1249.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 520.0,
+            "unit": "kcal",
+            "raw": "520 kcal",
+            "snippet": "ính, mỗi bữa nên cung cấp khoảng **520 kcal**.  Bữa ăn hiện tại của bạn gồm Cơ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 500.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 685.0,
+            "unit": "kcal",
+            "raw": "685 kcal",
+            "snippet": " (70g) cung cấp ước lượng khoảng **685 kcal** (trong đó có ~38g Protein, ~14g ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 38.0,
+            "unit": "g",
+            "raw": "38g",
+            "snippet": " khoảng **685 kcal** (trong đó có ~38g Protein, ~14g Chất béo, ~102g Tinh",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 38.6,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 102.0,
+            "unit": "g",
+            "raw": "102g",
+            "snippet": "ó có ~38g Protein, ~14g Chất béo, ~102g Tinh bột, ~580mg Natri và lượng ch",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 100.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 580.0,
+            "unit": "mg",
+            "raw": "580mg",
+            "snippet": "n, ~14g Chất béo, ~102g Tinh bột, ~580mg Natri và lượng cholesterol vừa phả",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 641.9,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          },
+          {
+            "value": 33.0,
+            "unit": "%",
+            "raw": "33%",
+            "snippet": "**, cao hơn mức chuẩn cho một bữa (33%), nhưng vẫn nằm trong giới hạn chấ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 30.5,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.129,
+        "n_claims": 11,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P03_M1_BunBoHue",
+      "profile_label": "Nam 28t, bình thường, vận động vừa, giữ cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 2480.0,
+      "target_kcal": 2480.0,
+      "config_a": {
+        "latency_s": 2.561,
+        "n_claims": 11,
+        "n_ungrounded": 4,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 2350.0,
+            "unit": "kcal",
+            "raw": "2.350 kcal",
+            "snippet": " hằng ngày (TDEE) của bạn khoảng **2.350 kcal**. Một tô bún bò Huế đầy đặn kết h",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2480.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "kết hợp rau xanh cung cấp khoảng **650 - 750 kcal**, chiếm gần 30% tổng năng lượng c",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "kết hợp rau xanh cung cấp khoảng **650 - 750 kcal**, chiếm gần 30% tổng năng lượng c",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 759.1,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "30-35g",
+            "snippet": "ổng năng lượng cả ngày, với khoảng 30-35g protein, 20-25g chất béo và một lư",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 34.3,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.328,
+        "n_claims": 15,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P03_M2_ComSuon",
+      "profile_label": "Nam 28t, bình thường, vận động vừa, giữ cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 2480.0,
+      "target_kcal": 2480.0,
+      "config_a": {
+        "latency_s": 2.208,
+        "n_claims": 13,
+        "n_ungrounded": 4,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650-750 kcal",
+            "snippet": " của bạn cung cấp ước lượng khoảng 650-750 kcal, 25-30g protein, 20-25g chất béo, ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "650-750 kcal",
+            "snippet": " của bạn cung cấp ước lượng khoảng 650-750 kcal, 25-30g protein, 20-25g chất béo, ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 85.0,
+            "unit": "g",
+            "raw": "85-95g",
+            "snippet": ", 25-30g protein, 20-25g chất béo, 85-95g tinh bột, cùng lượng natri và chol",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 80.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 95.0,
+            "unit": "g",
+            "raw": "85-95g",
+            "snippet": ", 25-30g protein, 20-25g chất béo, 85-95g tinh bột, cùng lượng natri và chol",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 100.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.35,
+        "n_claims": 15,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P03_M3_HomeCook14",
+      "profile_label": "Nam 28t, bình thường, vận động vừa, giữ cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 2480.0,
+      "target_kcal": 2480.0,
+      "config_a": {
+        "latency_s": 1.886,
+        "n_claims": 14,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 450.0,
+            "unit": "kcal",
+            "raw": "450 kcal",
+            "snippet": "EE) để giữ cân của bạn khoảng **2. 450 kcal** (BMR khoảng 1.580 kcal). Bữa ăn ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 490.5,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1580.0,
+            "unit": "kcal",
+            "raw": "1.580 kcal",
+            "snippet": "khoảng **2. 450 kcal** (BMR khoảng 1.580 kcal). Bữa ăn hiện tại của bạn gồm 275g",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1600.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 790.0,
+            "unit": "kcal",
+            "raw": "790 kcal",
+            "snippet": "ò và 70g chả lụa cung cấp khoảng **790 kcal**, bao gồm: ~50g protein, ~18g chấ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 18.0,
+            "unit": "g",
+            "raw": "18g",
+            "snippet": "90 kcal**, bao gồm: ~50g protein, ~18g chất béo, ~108g tinh bột, cùng lượ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 18.5,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 108.0,
+            "unit": "g",
+            "raw": "108g",
+            "snippet": "gồm: ~50g protein, ~18g chất béo, ~108g tinh bột, cùng lượng vừa phải natr",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 100.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 32.0,
+            "unit": "%",
+            "raw": "32%",
+            "snippet": "terol. Bữa ăn này đáp ứng khoảng **32% nhu cầu năng lượng hằng ngày**, là",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 30.5,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.161,
+        "n_claims": 13,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P04_M1_BunBoHue",
+      "profile_label": "Nữ 30t, thừa cân, ít vận động, giảm cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 1603.8,
+      "target_kcal": 1200.0,
+      "config_a": {
+        "latency_s": 2.248,
+        "n_claims": 12,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1365.0,
+            "unit": "kcal",
+            "raw": "1.365 kcal",
+            "snippet": "chất cơ bản (BMR) của bạn khoảng **1.365 kcal** và tổng năng lượng tiêu hao hằng",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1336.5,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1638.0,
+            "unit": "kcal",
+            "raw": "1.638 kcal",
+            "snippet": "u hao hằng ngày (TDEE) là khoảng **1.638 kcal**. Với mục tiêu giảm cân, mức năng",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1603.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1138.0,
+            "unit": "kcal",
+            "raw": "1.138 kcal",
+            "snippet": "nghị hằng ngày của bạn là khoảng **1.138 kcal**. Bữa ăn vừa qua của bạn (gồm 759",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1158.4,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 32.0,
+            "unit": "g",
+            "raw": "32g",
+            "snippet": "ng khoảng **680 kcal**, bao gồm: **32g Protein, 20g Chất béo, 90g Tinh bộ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 31.4,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 1400.0,
+            "unit": "mg",
+            "raw": "1.400mg",
+            "snippet": "otein, 20g Chất béo, 90g Tinh bột, 1.400mg Natri và 65mg Cholesterol**.  Bữa ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1336.5,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          },
+          {
+            "value": 59.7,
+            "unit": "%",
+            "raw": "59.7%",
+            "snippet": "l**.  Bữa ăn này cung cấp khoảng **59.7% tổng năng lượng mục tiêu trong ngà",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 58.9,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.225,
+        "n_claims": 15,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P04_M2_ComSuon",
+      "profile_label": "Nữ 30t, thừa cân, ít vận động, giảm cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 1603.8,
+      "target_kcal": 1200.0,
+      "config_a": {
+        "latency_s": 6.037,
+        "n_claims": 9,
+        "n_ungrounded": 7,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1365.0,
+            "unit": "kcal",
+            "raw": "1.365 kcal",
+            "snippet": "i chất cơ bản (BMR) của bạn khoảng 1.365 kcal và tổng năng lượng tiêu hao mỗi ng",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1336.5,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1638.0,
+            "unit": "kcal",
+            "raw": "1.638 kcal",
+            "snippet": "êu hao mỗi ngày (TDEE) là khoảng **1.638 kcal**. Để giảm cân an toàn, mục tiêu n",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1603.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1138.0,
+            "unit": "kcal",
+            "raw": "1.138 kcal",
+            "snippet": " năng lượng hàng ngày của bạn là **1.138 kcal**. Ước lượng bữa Cơm tấm và Canh v",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1200.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 kcal",
+            "snippet": " và Canh vừa rồi cung cấp khoảng **650 kcal** (với 20g protein, 22g chất béo, ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 22.0,
+            "unit": "g",
+            "raw": "22g",
+            "snippet": "ảng **650 kcal** (với 20g protein, 22g chất béo, 90g tinh bột), chiếm tới",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 22.4,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 90.0,
+            "unit": "g",
+            "raw": "90g",
+            "snippet": "** (với 20g protein, 22g chất béo, 90g tinh bột), chiếm tới **57%** nhu c",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 100.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 480.0,
+            "unit": "kcal",
+            "raw": "480 kcal",
+            "snippet": " ngày (tổng cộng chỉ nên quanh mức 480 kcal), kết hợp uống đủ nước và tăng cườ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 493.8,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.098,
+        "n_claims": 11,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P04_M3_HomeCook14",
+      "profile_label": "Nữ 30t, thừa cân, ít vận động, giảm cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 1603.8,
+      "target_kcal": 1200.0,
+      "config_a": {
+        "latency_s": 1.938,
+        "n_claims": 13,
+        "n_ungrounded": 5,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1716.0,
+            "unit": "kcal",
+            "raw": "1.716 kcal",
+            "snippet": "g mỗi ngày của bạn (TDEE) khoảng **1.716 kcal**. Để giảm cân an toàn, mức năng l",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1603.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1216.0,
+            "unit": "kcal",
+            "raw": "1.216 kcal",
+            "snippet": "ng mục tiêu hàng ngày của bạn là **1.216 kcal** (chia đều khoảng 400 kcal/bữa ch",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1200.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 400.0,
+            "unit": "kcal",
+            "raw": "400 kcal",
+            "snippet": "là **1.216 kcal** (chia đều khoảng 400 kcal/bữa chính). Bữa ăn hiện tại của bạ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 357.6,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "750 kcal",
+            "snippet": " (70g) cung cấp ước lượng khoảng **750 kcal** (Protein: ~42g, Tinh bột: ~80g, ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 61.7,
+            "unit": "%",
+            "raw": "61.7%",
+            "snippet": "năng lượng khá lớn (chiếm khoảng **61.7% TDEE** và gần tương đương toàn bộ ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 65.0,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 1.912,
+        "n_claims": 14,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P05_M1_BunBoHue",
+      "profile_label": "Nam 35t, thừa cân, vận động nhẹ, giảm cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 2327.2,
+      "target_kcal": 1827.2,
+      "config_a": {
+        "latency_s": 2.208,
+        "n_claims": 15,
+        "n_ungrounded": 4,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 615.0,
+            "unit": "kcal",
+            "raw": "615 kcal",
+            "snippet": "chia đều cho 3 bữa chính là khoảng 615 kcal/bữa). Bữa ăn gồm Bún bò Huế (759g)",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 36.8,
+            "unit": "%",
+            "raw": "36.8%",
+            "snippet": "iò heo.  Bữa ăn này chiếm khoảng **36.8%** nhu cầu năng lượng hằng ngày của",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 37.4,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          },
+          {
+            "value": 33.0,
+            "unit": "%",
+            "raw": "30-33%",
+            "snippet": "o một chút so với lý tưởng (khoảng 30-33%) cho một bữa ăn trong chế độ giảm ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 34.0,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          },
+          {
+            "value": 1500.0,
+            "unit": "mg",
+            "raw": "1.000 - 1.500 mg",
+            "snippet": "ún bò Huế rất cao (thường vượt quá 1.000 - 1.500 mg natri), dễ gây tích nước và tăng h",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 1692.5,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.513,
+        "n_claims": 16,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P05_M2_ComSuon",
+      "profile_label": "Nam 35t, thừa cân, vận động nhẹ, giảm cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 2327.2,
+      "target_kcal": 1827.2,
+      "config_a": {
+        "latency_s": 2.312,
+        "n_claims": 12,
+        "n_ungrounded": 9,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1710.0,
+            "unit": "kcal",
+            "raw": "1.710 kcal",
+            "snippet": "rao đổi chất cơ bản (BMR) khoảng **1.710 kcal** và tổng năng lượng tiêu hao mỗi ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1692.5,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2351.0,
+            "unit": "kcal",
+            "raw": "2.351 kcal",
+            "snippet": "u hao mỗi ngày (TDEE) vào khoảng **2.351 kcal**. Với mục tiêu giảm cân, lượng ca",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2327.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1851.0,
+            "unit": "kcal",
+            "raw": "1.851 kcal",
+            "snippet": "lo mục tiêu hằng ngày của bạn là **1.851 kcal** (chia đều cho 3 bữa chính là kho",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1827.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 617.0,
+            "unit": "kcal",
+            "raw": "617 kcal",
+            "snippet": "ia đều cho 3 bữa chính là khoảng **617 kcal/bữa**).  Bữa ăn gồm Cơm tấm (267,6",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 550.0,
+            "unit": "kcal",
+            "raw": "550 - 650 kcal",
+            "snippet": "149,4g) ước tính cung cấp khoảng **550 - 650 kcal**, bao gồm: 18g protein, 15g chất ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 504.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "550 - 650 kcal",
+            "snippet": "149,4g) ước tính cung cấp khoảng **550 - 650 kcal**, bao gồm: 18g protein, 15g chất ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 15.0,
+            "unit": "g",
+            "raw": "15g",
+            "snippet": " 650 kcal**, bao gồm: 18g protein, 15g chất béo, 85g tinh bột, 600mg natr",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 15.2,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 85.0,
+            "unit": "g",
+            "raw": "85g",
+            "snippet": "ao gồm: 18g protein, 15g chất béo, 85g tinh bột, 600mg natri và lượng cho",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 80.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 600.0,
+            "unit": "mg",
+            "raw": "600mg",
+            "snippet": "otein, 15g chất béo, 85g tinh bột, 600mg natri và lượng cholesterol vừa phả",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.291,
+        "n_claims": 12,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P05_M3_HomeCook14",
+      "profile_label": "Nam 35t, thừa cân, vận động nhẹ, giảm cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 2327.2,
+      "target_kcal": 1827.2,
+      "config_a": {
+        "latency_s": 1.883,
+        "n_claims": 18,
+        "n_ungrounded": 7,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1850.0,
+            "unit": "kcal",
+            "raw": "1.850 kcal",
+            "snippet": "ượng hàng ngày của bạn là khoảng **1.850 kcal/ngày** (BMR ~1.670 kcal, TDEE ~2.3",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1827.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1670.0,
+            "unit": "kcal",
+            "raw": "1.670 kcal",
+            "snippet": "à khoảng **1.850 kcal/ngày** (BMR ~1.670 kcal, TDEE ~2.350 kcal trừ đi 500 kcal ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1692.5,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "750 kcal",
+            "snippet": "và Chả lụa (70g) cung cấp khoảng **750 kcal**, bao gồm: 50g Protein, 18g Chất ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 18.0,
+            "unit": "g",
+            "raw": "18g",
+            "snippet": "*750 kcal**, bao gồm: 50g Protein, 18g Chất béo, 95g Tinh bột, 650mg Natr",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 18.5,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 95.0,
+            "unit": "g",
+            "raw": "95g",
+            "snippet": "ao gồm: 50g Protein, 18g Chất béo, 95g Tinh bột, 650mg Natri và 110mg Cho",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 94.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 110.0,
+            "unit": "mg",
+            "raw": "110mg",
+            "snippet": " béo, 95g Tinh bột, 650mg Natri và 110mg Cholesterol. Bữa ăn này đáp ứng kh",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 118.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          },
+          {
+            "value": 40.5,
+            "unit": "%",
+            "raw": "40.5%",
+            "snippet": "terol. Bữa ăn này đáp ứng khoảng **40.5%** nhu cầu năng lượng cả ngày của b",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 42.0,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.776,
+        "n_claims": 9,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P06_M1_BunBoHue",
+      "profile_label": "Nữ 21t, thiếu cân, vận động vừa, tăng cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 1870.1,
+      "target_kcal": 2370.1,
+      "config_a": {
+        "latency_s": 2.084,
+        "n_claims": 14,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1956.0,
+            "unit": "kcal",
+            "raw": "1.956 kcal",
+            "snippet": "g mỗi ngày (TDEE) của bạn khoảng **1.956 kcal**, cộng thêm mục tiêu tăng cân thì",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2000.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2456.0,
+            "unit": "kcal",
+            "raw": "2.456 kcal",
+            "snippet": "g cân thì tổng năng lượng cần là **2.456 kcal/ngày** (mỗi bữa chính nên đạt khoả",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2370.1,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 600.0,
+            "unit": "kcal",
+            "raw": "600 - 800 kcal",
+            "snippet": "ày** (mỗi bữa chính nên đạt khoảng 600 - 800 kcal). Bữa ăn gồm Bún bò Huế (759.1g) v",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 kcal",
+            "snippet": "83.5g) cung cấp ước lượng khoảng **650 kcal**, 35g protein, 20g chất béo, 80g ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "35g",
+            "snippet": "cấp ước lượng khoảng **650 kcal**, 35g protein, 20g chất béo, 80g tinh bộ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 34.3,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 1500.0,
+            "unit": "mg",
+            "raw": "1.200 - 1.500 mg",
+            "snippet": ", cùng hàm lượng natri cao (khoảng 1.200 - 1.500 mg) và cholesterol vừa phải. Bữa ăn n",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 1870.1,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.255,
+        "n_claims": 15,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P06_M2_ComSuon",
+      "profile_label": "Nữ 21t, thiếu cân, vận động vừa, tăng cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 1870.1,
+      "target_kcal": 2370.1,
+      "config_a": {
+        "latency_s": 2.374,
+        "n_claims": 14,
+        "n_ungrounded": 7,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1250.0,
+            "unit": "kcal",
+            "raw": "1.250 kcal",
+            "snippet": " trao đổi chất cơ bản (BMR) khoảng 1.250 kcal và tổng năng lượng tiêu hao hằng n",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1206.5,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1940.0,
+            "unit": "kcal",
+            "raw": "1.940 kcal",
+            "snippet": "EE) ở mức vận động vừa là khoảng **1.940 kcal**. Do mục tiêu của bạn là tăng cân",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2000.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2440.0,
+            "unit": "kcal",
+            "raw": "2.440 kcal",
+            "snippet": "năng lượng mục tiêu hằng ngày là **2.440 kcal** (chia đều khoảng 600-800 kcal/bữ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2370.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 600.0,
+            "unit": "kcal",
+            "raw": "600-800 kcal",
+            "snippet": "là **2.440 kcal** (chia đều khoảng 600-800 kcal/bữa chính). Bữa ăn gồm Cơm tấm (26",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 620.0,
+            "unit": "kcal",
+            "raw": "620 kcal",
+            "snippet": "49,4g) cung cấp ước lượng khoảng **620 kcal**, với 20g protein, 15g chất béo, ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 15.0,
+            "unit": "g",
+            "raw": "15g",
+            "snippet": "ảng **620 kcal**, với 20g protein, 15g chất béo, 100g tinh bột, 600mg nat",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 15.2,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 600.0,
+            "unit": "mg",
+            "raw": "600mg",
+            "snippet": "tein, 15g chất béo, 100g tinh bột, 600mg natri và 45mg cholesterol. Bữa ăn ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 1.736,
+        "n_claims": 16,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P06_M3_HomeCook14",
+      "profile_label": "Nữ 21t, thiếu cân, vận động vừa, tăng cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 1870.1,
+      "target_kcal": 2370.1,
+      "config_a": {
+        "latency_s": 1.968,
+        "n_claims": 13,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1225.0,
+            "unit": "kcal",
+            "raw": "1.225 kcal",
+            "snippet": "chất cơ bản (BMR) của bạn khoảng **1.225 kcal** và tổng năng lượng tiêu hao mỗi ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1206.5,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1899.0,
+            "unit": "kcal",
+            "raw": "1.899 kcal",
+            "snippet": "EE) ở mức vận động vừa là khoảng **1.899 kcal**. Vì mục tiêu của bạn là tăng cân",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1870.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2399.0,
+            "unit": "kcal",
+            "raw": "2.399 kcal",
+            "snippet": " khuyến nghị hàng ngày là khoảng **2.399 kcal**. Bữa ăn vừa qua của bạn cung cấp",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2370.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 685.0,
+            "unit": "kcal",
+            "raw": "685 kcal",
+            "snippet": " qua của bạn cung cấp ước lượng: **685 kcal**, 42g protein, 16g chất béo, 96g ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 16.0,
+            "unit": "g",
+            "raw": "16g",
+            "snippet": " lượng: **685 kcal**, 42g protein, 16g chất béo, 96g tinh bột, 650mg natr",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 17.4,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 28.5,
+            "unit": "%",
+            "raw": "28.5%",
+            "snippet": "rol.   Bữa ăn này đáp ứng khoảng **28.5%** nhu cầu năng lượng và **42%** nh",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 28.2,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 6.141,
+        "n_claims": 12,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P07_M1_BunBoHue",
+      "profile_label": "Nam 42t, béo phì độ 1, ít vận động, giảm cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 2070.0,
+      "target_kcal": 1570.0,
+      "config_a": {
+        "latency_s": 2.495,
+        "n_claims": 17,
+        "n_ungrounded": 8,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1700.0,
+            "unit": "kcal",
+            "raw": "1.700 kcal",
+            "snippet": "cầu năng lượng cơ bản (BMR) khoảng 1.700 kcal và tổng năng lượng tiêu hao hằng n",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1725.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2040.0,
+            "unit": "kcal",
+            "raw": "2.040 kcal",
+            "snippet": "tiêu hao hằng ngày (TDEE) khoảng **2.040 kcal**. Để giảm cân an toàn theo mục ti",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2017.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1540.0,
+            "unit": "kcal",
+            "raw": "1.540 kcal",
+            "snippet": " nạp vào mỗi ngày của bạn nên là **1.540 kcal** (chia đều khoảng 500-600 kcal ch",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1570.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 600.0,
+            "unit": "kcal",
+            "raw": "500-600 kcal",
+            "snippet": "là **1.540 kcal** (chia đều khoảng 500-600 kcal cho mỗi bữa chính).   Bữa ăn gồm B",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "ủa bạn cung cấp ước lượng khoảng **650 - 750 kcal**, chiếm gần một nửa (khoảng 45%) ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "ủa bạn cung cấp ước lượng khoảng **650 - 750 kcal**, chiếm gần một nửa (khoảng 45%) ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 759.1,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 70.0,
+            "unit": "g",
+            "raw": "70-80g",
+            "snippet": "g bữa ăn bao gồm: Tinh bột (khoảng 70-80g), Protein (35-45g), Chất béo (20-2",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 71.1,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "35-45g",
+            "snippet": "Tinh bột (khoảng 70-80g), Protein (35-45g), Chất béo (20-25g do nước dùng bú",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 34.3,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.967,
+        "n_claims": 11,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P07_M2_ComSuon",
+      "profile_label": "Nam 42t, béo phì độ 1, ít vận động, giảm cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 2070.0,
+      "target_kcal": 1570.0,
+      "config_a": {
+        "latency_s": 1.878,
+        "n_claims": 10,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1675.0,
+            "unit": "kcal",
+            "raw": "1.675 kcal",
+            "snippet": "cầu năng lượng cơ bản (BMR) khoảng 1.675 kcal và tổng năng lượng tiêu hao hằng n",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1725.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1510.0,
+            "unit": "kcal",
+            "raw": "1.510 kcal",
+            "snippet": "alo mục tiêu mỗi ngày của bạn là **1.510 kcal** (chia đều cho 3 bữa, khoảng 503 ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1570.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "ện tại ước lượng cung cấp khoảng **650 - 750 kcal**, 22g protein, 20g chất béo và 95",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "ện tại ước lượng cung cấp khoảng **650 - 750 kcal**, 22g protein, 20g chất béo và 95",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 22.0,
+            "unit": "g",
+            "raw": "22g",
+            "snippet": "ung cấp khoảng **650 - 750 kcal**, 22g protein, 20g chất béo và 95g tinh ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 22.4,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 95.0,
+            "unit": "g",
+            "raw": "95g",
+            "snippet": "al**, 22g protein, 20g chất béo và 95g tinh bột.  Bữa ăn này có lượng năn",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 100.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.269,
+        "n_claims": 14,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P07_M3_HomeCook14",
+      "profile_label": "Nam 42t, béo phì độ 1, ít vận động, giảm cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 2070.0,
+      "target_kcal": 1570.0,
+      "config_a": {
+        "latency_s": 2.079,
+        "n_claims": 14,
+        "n_ungrounded": 7,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1700.0,
+            "unit": "kcal",
+            "raw": "1.700 kcal",
+            "snippet": "ày của anh để giảm cân là khoảng **1.700 kcal/ngày** (TDEE khoảng 2.200 kcal trừ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1725.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2200.0,
+            "unit": "kcal",
+            "raw": "2.200 kcal",
+            "snippet": "g **1.700 kcal/ngày** (TDEE khoảng 2.200 kcal trừ đi 500 kcal). Bữa ăn này cung ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2070.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 720.0,
+            "unit": "kcal",
+            "raw": "720 kcal",
+            "snippet": "ăn này cung cấp ước lượng khoảng **720 kcal**, chiếm tới 42% tổng năng lượng c",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 51.0,
+            "unit": "g",
+            "raw": "51g",
+            "snippet": " ngày, với lượng protein dồi dào (~51g), tinh bột cao (~95g), chất béo vừ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 50.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 95.0,
+            "unit": "g",
+            "raw": "95g",
+            "snippet": "ein dồi dào (~51g), tinh bột cao (~95g), chất béo vừa phải (~16g), cùng l",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 94.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 16.0,
+            "unit": "g",
+            "raw": "16g",
+            "snippet": "ột cao (~95g), chất béo vừa phải (~16g), cùng lượng natri và cholesterol ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 17.4,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 510.0,
+            "unit": "kcal",
+            "raw": "510 kcal",
+            "snippet": " 30% năng lượng ngày, tương đương ~510 kcal đối với mục tiêu giảm cân của anh)",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 500.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.121,
+        "n_claims": 13,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P08_M1_BunBoHue",
+      "profile_label": "Nữ 38t, bình thường, vận động nhiều, giữ cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 2163.2,
+      "target_kcal": 2163.2,
+      "config_a": {
+        "latency_s": 2.078,
+        "n_claims": 12,
+        "n_ungrounded": 5,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 2350.0,
+            "unit": "kcal",
+            "raw": "2.350 kcal",
+            "snippet": "g (TDEE) của bạn ước tính khoảng **2.350 kcal/ngày** (BMR khoảng 1.360 kcal). Ph",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2163.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1360.0,
+            "unit": "kcal",
+            "raw": "1.360 kcal",
+            "snippet": "ng **2.350 kcal/ngày** (BMR khoảng 1.360 kcal). Phân bổ cho 3 bữa chính, mỗi bữa",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1254.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "35g",
+            "snippet": "ước lượng khoảng **680 kcal**, với 35g protein, 20g chất béo, 85g tinh bộ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 34.3,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 85.0,
+            "unit": "g",
+            "raw": "85g",
+            "snippet": "**, với 35g protein, 20g chất béo, 85g tinh bột, cùng lượng natri và chol",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 84.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 29.0,
+            "unit": "%",
+            "raw": "29%",
+            "snippet": "n bò.  Bữa ăn này đáp ứng khoảng **29% TDEE** hàng ngày của bạn, đây là m",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 29.9,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.496,
+        "n_claims": 17,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P08_M2_ComSuon",
+      "profile_label": "Nữ 38t, bình thường, vận động nhiều, giữ cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 2163.2,
+      "target_kcal": 2163.2,
+      "config_a": {
+        "latency_s": 2.063,
+        "n_claims": 12,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1340.0,
+            "unit": "kcal",
+            "raw": "1.340 kcal",
+            "snippet": "i chất cơ bản (BMR) của bạn khoảng 1.340 kcal và tổng năng lượng tiêu hao mỗi ng",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1254.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2312.0,
+            "unit": "kcal",
+            "raw": "2.312 kcal",
+            "snippet": "ngày (TDEE) để giữ cân là khoảng **2.312 kcal**. Chia đều cho 3 bữa chính, mục t",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2163.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 700.0,
+            "unit": "kcal",
+            "raw": "700 - 800 kcal",
+            "snippet": "bữa ăn này của bạn nên dao động từ 700 - 800 kcal.  Bữa ăn của bạn gồm Cơm tấm (267.",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 kcal",
+            "snippet": "(149.4 g) cung cấp ước tính khoảng 650 kcal, với 20g protein, 18g chất béo, 10",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 600.0,
+            "unit": "mg",
+            "raw": "600mg",
+            "snippet": "tein, 18g chất béo, 100g tinh bột, 600mg natri và một lượng cholesterol vừa",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          },
+          {
+            "value": 28.0,
+            "unit": "%",
+            "raw": "28%",
+            "snippet": "phải. Bữa ăn này cung cấp khoảng **28% TDEE** hàng ngày, vừa vặn để duy t",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 27.1,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.238,
+        "n_claims": 12,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P08_M3_HomeCook14",
+      "profile_label": "Nữ 38t, bình thường, vận động nhiều, giữ cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 2163.2,
+      "target_kcal": 2163.2,
+      "config_a": {
+        "latency_s": 1.968,
+        "n_claims": 16,
+        "n_ungrounded": 8,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1365.0,
+            "unit": "kcal",
+            "raw": "1.365 kcal",
+            "snippet": "i chất cơ bản (BMR) của bạn khoảng 1.365 kcal và tổng năng lượng tiêu hao hàng n",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1254.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 2355.0,
+            "unit": "kcal",
+            "raw": "2.355 kcal",
+            "snippet": "ngày (TDEE) để giữ cân là khoảng **2.355 kcal**. Bữa ăn hiện tại của bạn gồm Cơm",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 2163.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 785.0,
+            "unit": "kcal",
+            "raw": "785 kcal",
+            "snippet": " (70g) cung cấp tổng cộng khoảng **785 kcal**, bao gồm: 51g Protein, 20g Chất ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 51.0,
+            "unit": "g",
+            "raw": "51g",
+            "snippet": "cộng khoảng **785 kcal**, bao gồm: 51g Protein, 20g Chất béo, 102g Tinh b",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 50.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 102.0,
+            "unit": "g",
+            "raw": "102g",
+            "snippet": "ao gồm: 51g Protein, 20g Chất béo, 102g Tinh bột, 650mg Natri và 135mg Cho",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 100.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 135.0,
+            "unit": "mg",
+            "raw": "135mg",
+            "snippet": "béo, 102g Tinh bột, 650mg Natri và 135mg Cholesterol. Bữa ăn này đáp ứng kh",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 130.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          },
+          {
+            "value": 33.0,
+            "unit": "%",
+            "raw": "33%",
+            "snippet": "terol. Bữa ăn này đáp ứng khoảng **33% nhu cầu năng lượng** và **45% nhu ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 30.5,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          },
+          {
+            "value": 45.0,
+            "unit": "%",
+            "raw": "45%",
+            "snippet": "ng **33% nhu cầu năng lượng** và **45% nhu cầu protein** cả ngày của bạn,",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 47.7,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 1.781,
+        "n_claims": 11,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P09_M1_BunBoHue",
+      "profile_label": "Nam 50t, bình thường, vận động nhẹ, giữ cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 1992.1,
+      "target_kcal": 1992.1,
+      "config_a": {
+        "latency_s": 2.058,
+        "n_claims": 16,
+        "n_ungrounded": 8,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1850.0,
+            "unit": "kcal",
+            "raw": "1.850 kcal",
+            "snippet": "ì cân nặng (TDEE) của bạn khoảng **1.850 kcal/ngày**. Bữa ăn với Bún bò Huế (759",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1992.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "3,5 g) cung cấp ước lượng khoảng **650 - 750 kcal**, chiếm gần 38% tổng năng lượng c",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "650 - 750 kcal",
+            "snippet": "3,5 g) cung cấp ước lượng khoảng **650 - 750 kcal**, chiếm gần 38% tổng năng lượng c",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 759.1,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 38.0,
+            "unit": "%",
+            "raw": "38%",
+            "snippet": "oảng **650 - 750 kcal**, chiếm gần 38% tổng năng lượng cả ngày, bao gồm k",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 37.4,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "35g",
+            "snippet": "năng lượng cả ngày, bao gồm khoảng 35g protein, 20g chất béo, 90g tinh bộ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 35.5,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 1500.0,
+            "unit": "mg",
+            "raw": "1.200 - 1.500 mg",
+            "snippet": " bột, cùng lượng lớn natri (khoảng 1.200 - 1.500 mg do nước dùng) và lượng cholesterol",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 1448.8,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          },
+          {
+            "value": 70.0,
+            "unit": "%",
+            "raw": "60-70%",
+            "snippet": "(muối) rất cao**, có thể chiếm tới 60-70% giới hạn khuyến nghị cả ngày (dưới",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 71.1,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          },
+          {
+            "value": 150.0,
+            "unit": "g",
+            "raw": "150g",
+            "snippet": "nhiều rau giá** (thêm ít nhất 100g-150g rau sống, bắp chuối) để bổ sung ch",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 152.6,
+            "error_category": "Tự tạo/sai khối lượng khẩu phần (g)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.905,
+        "n_claims": 21,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P09_M2_ComSuon",
+      "profile_label": "Nam 50t, bình thường, vận động nhẹ, giữ cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 1992.1,
+      "target_kcal": 1992.1,
+      "config_a": {
+        "latency_s": 2.334,
+        "n_claims": 9,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1850.0,
+            "unit": "kcal",
+            "raw": "1,850 kcal",
+            "snippet": "g mỗi ngày (TDEE) của bạn khoảng **1,850 kcal**. Giả định đây là một bữa ăn chín",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1992.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 600.0,
+            "unit": "kcal",
+            "raw": "600 - 650 kcal",
+            "snippet": "iêu lý tưởng cho bữa này là khoảng 600 - 650 kcal (chiếm 1/3 nhu cầu ngày). Thực tế,",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "600 - 650 kcal",
+            "snippet": "iêu lý tưởng cho bữa này là khoảng 600 - 650 kcal (chiếm 1/3 nhu cầu ngày). Thực tế,",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 620.0,
+            "unit": "kcal",
+            "raw": "620 kcal",
+            "snippet": "ủa bạn cung cấp ước lượng khoảng **620 kcal** (Protein: ~25g, Chất béo: ~18g, ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 85.0,
+            "unit": "g",
+            "raw": "85g",
+            "snippet": ": ~25g, Chất béo: ~18g, Tinh bột: ~85g, Natri: ~600mg), hoàn toàn phù hợp",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 80.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 600.0,
+            "unit": "mg",
+            "raw": "600mg",
+            "snippet": "béo: ~18g, Tinh bột: ~85g, Natri: ~600mg), hoàn toàn phù hợp và đáp ứng kho",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 693.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 1.855,
+        "n_claims": 15,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P09_M3_HomeCook14",
+      "profile_label": "Nam 50t, bình thường, vận động nhẹ, giữ cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 1992.1,
+      "target_kcal": 1992.1,
+      "config_a": {
+        "latency_s": 2.026,
+        "n_claims": 13,
+        "n_ungrounded": 5,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1830.0,
+            "unit": "kcal",
+            "raw": "1.830 kcal",
+            "snippet": "ì cân nặng (TDEE) của bạn khoảng **1.830 kcal/ngày** (BMR khoảng 1.330 kcal). Bữ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1992.1,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1330.0,
+            "unit": "kcal",
+            "raw": "1.330 kcal",
+            "snippet": "ng **1.830 kcal/ngày** (BMR khoảng 1.330 kcal). Bữa ăn hiện tại của bạn gồm Cơm ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1448.8,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 780.0,
+            "unit": "kcal",
+            "raw": "780 kcal",
+            "snippet": " (70g) cung cấp ước lượng khoảng **780 kcal**, bao gồm: 48g Protein, 22g Chất ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 22.0,
+            "unit": "g",
+            "raw": "22g",
+            "snippet": "*780 kcal**, bao gồm: 48g Protein, 22g Chất béo, 100g Tinh bột, cùng lượn",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 21.2,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 42.6,
+            "unit": "%",
+            "raw": "42.6%",
+            "snippet": "terol. Bữa ăn này đáp ứng khoảng **42.6% tổng năng lượng cả ngày**, là một ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 42.0,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 1.602,
+        "n_claims": 13,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P10_M1_BunBoHue",
+      "profile_label": "Nữ 46t, béo phì độ 1, vận động nhẹ, giảm cân",
+      "meal_file": "BunBoHue1 (1).jpg",
+      "meal_kcal": 706.6,
+      "tdee_kcal": 1834.2,
+      "target_kcal": 1334.2,
+      "config_a": {
+        "latency_s": 1.766,
+        "n_claims": 12,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1810.0,
+            "unit": "kcal",
+            "raw": "1.810 kcal",
+            "snippet": "duy trì (TDEE) của bạn là khoảng **1.810 kcal/ngày**. Để giảm cân an toàn, mục t",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1834.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1310.0,
+            "unit": "kcal",
+            "raw": "1.310 kcal",
+            "snippet": "hàng ngày của bạn cần đạt khoảng **1.310 kcal**. Bữa ăn hiện tại của bạn gồm 759",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1334.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 650.0,
+            "unit": "kcal",
+            "raw": "650 kcal",
+            "snippet": "au sống cung cấp ước tính khoảng **650 kcal, 35g protein, 22g chất béo, 80g ti",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 660.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 35.0,
+            "unit": "g",
+            "raw": "35g",
+            "snippet": "ng cấp ước tính khoảng **650 kcal, 35g protein, 22g chất béo, 80g tinh bộ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 34.3,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 22.0,
+            "unit": "g",
+            "raw": "22g",
+            "snippet": "nh khoảng **650 kcal, 35g protein, 22g chất béo, 80g tinh bột, cùng lượng",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 22.9,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 1500.0,
+            "unit": "mg",
+            "raw": "1.500 - 2.000 mg",
+            "snippet": " bột, cùng lượng lớn natri (khoảng 1.500 - 2.000 mg)**.   Bữa ăn này chiếm tới **49,6%",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 1334.2,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 4.507,
+        "n_claims": 9,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P10_M2_ComSuon",
+      "profile_label": "Nữ 46t, béo phì độ 1, vận động nhẹ, giảm cân",
+      "meal_file": "com-suon1 (5).jpg",
+      "meal_kcal": 493.8,
+      "tdee_kcal": 1834.2,
+      "target_kcal": 1334.2,
+      "config_a": {
+        "latency_s": 2.176,
+        "n_claims": 12,
+        "n_ungrounded": 6,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 1765.0,
+            "unit": "kcal",
+            "raw": "1.765 kcal",
+            "snippet": "ao duy trì (TDEE) của chị khoảng **1.765 kcal/ngày**. Để giảm cân an toàn, mục t",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1834.2,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 1265.0,
+            "unit": "kcal",
+            "raw": "1.265 kcal",
+            "snippet": "ượng hàng ngày của chị là khoảng **1.265 kcal/ngày** (mỗi bữa chính khoảng 400 -",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 1334.0,
+            "error_category": "Sai BMR/TDEE hoặc mục tiêu năng lượng ngày"
+          },
+          {
+            "value": 400.0,
+            "unit": "kcal",
+            "raw": "400 - 450 kcal",
+            "snippet": " kcal/ngày** (mỗi bữa chính khoảng 400 - 450 kcal).  Bữa ăn với Cơm tấm (267,6g) và ",
+            "is_range": true,
+            "grounded_1pct": false,
+            "nearest_ref": 417.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 550.0,
+            "unit": "kcal",
+            "raw": "550 kcal",
+            "snippet": "149,4g) ước tính cung cấp khoảng **550 kcal**, bao gồm: Protein 20g, Chất béo ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 504.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 15.0,
+            "unit": "g",
+            "raw": "15g",
+            "snippet": "**, bao gồm: Protein 20g, Chất béo 15g, Tinh bột 80g và Natri khá cao (do",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 15.2,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 60.0,
+            "unit": "%",
+            "raw": "60%",
+            "snippet": "43% tổng nhu cầu năng lượng** và **60% lượng tinh bột** cho cả ngày của c",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 59.4,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 2.302,
+        "n_claims": 19,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    },
+    {
+      "scenario_id": "P10_M3_HomeCook14",
+      "profile_label": "Nữ 46t, béo phì độ 1, vận động nhẹ, giảm cân",
+      "meal_file": "HomeCook14 (2).jpg",
+      "meal_kcal": 655.2,
+      "tdee_kcal": 1834.2,
+      "target_kcal": 1334.2,
+      "config_a": {
+        "latency_s": 2.267,
+        "n_claims": 17,
+        "n_ungrounded": 5,
+        "e_j": 1,
+        "ungrounded_claims": [
+          {
+            "value": 750.0,
+            "unit": "kcal",
+            "raw": "750 kcal",
+            "snippet": "a (70g) cung cấp ước tính khoảng **750 kcal** (Protein: ~45g, Chất béo: ~22g, ",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 800.0,
+            "error_category": "Sai ước lượng năng lượng (kcal) món ăn/bữa ăn"
+          },
+          {
+            "value": 45.0,
+            "unit": "g",
+            "raw": "45g",
+            "snippet": "ính khoảng **750 kcal** (Protein: ~45g, Chất béo: ~22g, Tinh bột: ~95g, N",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 46.0,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 22.0,
+            "unit": "g",
+            "raw": "22g",
+            "snippet": " kcal** (Protein: ~45g, Chất béo: ~22g, Tinh bột: ~95g, Natri: ~650mg, Ch",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 21.2,
+            "error_category": "Sai hàm lượng đa lượng (Protein/Fat/Carbs, g)"
+          },
+          {
+            "value": 110.0,
+            "unit": "mg",
+            "raw": "110mg",
+            "snippet": "~95g, Natri: ~650mg, Cholesterol: ~110mg). Bữa ăn này đã đáp ứng khoảng **5",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 118.0,
+            "error_category": "Sai hàm lượng Natri (mg)"
+          },
+          {
+            "value": 55.8,
+            "unit": "%",
+            "raw": "55.8%",
+            "snippet": "g). Bữa ăn này đã đáp ứng khoảng **55.8%** tổng năng lượng mục tiêu cả ngày",
+            "is_range": false,
+            "grounded_1pct": false,
+            "nearest_ref": 55.0,
+            "error_category": "Sai tỷ lệ % đáp ứng TDEE/RNI hoặc cơ cấu P:L:C"
+          }
+        ]
+      },
+      "config_b": {
+        "latency_s": 1.795,
+        "n_claims": 11,
+        "n_ungrounded": 0,
+        "e_j": 0,
+        "ungrounded_claims": []
+      }
+    }
+  ]
+}

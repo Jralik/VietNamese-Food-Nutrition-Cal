@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-11-29T00:00:42",
+  "gpu_daemon_smoke": {
+    "pass": true,
+    "daemon_pid": 17356,
+    "daemon_boot_s": 21.58,
+    "loaded_mobilesam_cuda": true,
+    "loaded_depth_cuda": true,
+    "no_640x640_resize": true,
+    "stderr_log": "D:\\Document\\Year4_Semester1\\KhoaLuanTotNghiep\\FoodDetector-2 - V3\\scratch\\verify_mobilesam_config_c\\daemon_gpu_stderr.log",
+    "jobs": {
+      "portrait_20_9": {
+        "file_name": "Pho1 (1).jpg",
+        "explicit_backend_arg": "<default>",
+        "worker_mode": "daemon",
+        "worker_pid": 17356,
+        "worker_elapsed_s": 6.454,
+        "roundtrip_ms": 6463.7,
+        "seg_backend_used": "MobileSAMSegmenter",
+        "seg_emergency_fallback_count": 0,
+        "seg_emergency_fallback_reasons": [],
+        "overlay_size": [
+          900,
+          2000
+        ],
+        "scale_source": "aruco_marker",
+        "mm_per_pixel": 0.33286,
+        "estimations": [
+          {
+            "class_name": "Pho (Vietnamese noodle soup)",
+            "volume_cm3": 824.08,
+            "mass_g": 782.9
+          }
+        ]
+      },
+      "landscape_20_9": {
+        "file_name": "BanhCuon2 (3).jpg",
+        "explicit_backend_arg": "mobilesam",
+        "worker_mode": "daemon",
+        "worker_pid": 17356,
+        "worker_elapsed_s": 2.053,
+        "roundtrip_ms": 2058.5,
+        "seg_backend_used": "MobileSAMSegmenter",
+        "seg_emergency_fallback_count": 0,
+        "seg_emergency_fallback_reasons": [],
+        "overlay_size": [
+          2000,
+          900
+        ],
+        "scale_source": "aruco_marker",
+        "mm_per_pixel": 0.23101,
+        "estimations": [
+          {
+            "class_name": "Banh cuon (Rolled rice pancake)",
+            "volume_cm3": 195.95,
+            "mass_g": 176.4
+          }
+        ]
+      },
+      "ratio_4_3": {
+        "file_name": "Banh beo 1.jpg",
+        "explicit_backend_arg": "mobilesam",
+        "worker_mode": "daemon",
+        "worker_pid": 17356,
+        "worker_elapsed_s": 1.858,
+        "roundtrip_ms": 1871.6,
+        "seg_backend_used": "MobileSAMSegmenter",
+        "seg_emergency_fallback_count": 0,
+        "seg_emergency_fallback_reasons": [],
+        "overlay_size": [
+          1500,
+          2000
+        ],
+        "scale_source": "aruco_marker",
+        "mm_per_pixel": 0.23361,
+        "estimations": [
+          {
+            "class_name": "Banh beo (Vietnamese savory steamed rice cake)",
+            "volume_cm3": 301.08,
+            "mass_g": 277.0
+          }
+        ]
+      }
+    }
+  },
+  "e2e_emergency_fallback_propagation": {
+    "pass": true,
+    "tested_image": "Pho1 (1).jpg",
+    "seg_backend_used": "MobileSAMSegmenter",
+    "seg_emergency_fallback_count": 1,
+    "seg_emergency_fallback_reasons": [
+      "Pho (Vietnamese noodle soup):model_unavailable"
+    ],
+    "estimation_warnings": [
+      "MobileSAM emergency fallback (model_unavailable)"
+    ],
+    "estimations_returned": 1
+  }
+}

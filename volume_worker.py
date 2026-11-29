@@ -79,21 +79,28 @@ def process_job(job: dict, pipeline) -> dict:
 
     image = Image.open(job["image_path"]).convert("RGB")
     img_array = np.asarray(image)
-    seg_image = cv2.resize(img_array, (640, 640))
-    w, h = image.size
-    seg_dets = [
-        {
-            "bbox": (
-                int(d["bbox"][0] * 640.0 / w),
-                int(d["bbox"][1] * 640.0 / h),
-                int(d["bbox"][2] * 640.0 / w),
-                int(d["bbox"][3] * 640.0 / h),
-            ),
-            "class_name": d["class_name"],
-            "confidence": d["confidence"],
-        }
-        for d in job["detections"]
-    ]
+    use_full_res = getattr(pipeline.segmenter, "prefers_full_res", False)
+    if use_full_res:
+        # MobileSAM / FoodSAM preserve the aspect ratio of volume_source_image directly
+        # without 640x640 stretch distortion or INTER_NEAREST mask upscaling.
+        seg_image = None
+        seg_dets = None
+    else:
+        seg_image = cv2.resize(img_array, (640, 640))
+        w, h = image.size
+        seg_dets = [
+            {
+                "bbox": (
+                    int(d["bbox"][0] * 640.0 / w),
+                    int(d["bbox"][1] * 640.0 / h),
+                    int(d["bbox"][2] * 640.0 / w),
+                    int(d["bbox"][3] * 640.0 / h),
+                ),
+                "class_name": d["class_name"],
+                "confidence": d["confidence"],
+            }
+            for d in job["detections"]
+        ]
 
     result = pipeline.analyze(
         image_rgb=img_array,
@@ -138,6 +145,8 @@ def process_job(job: dict, pipeline) -> dict:
         "total_nutrition_std": result.total_nutrition_std,
         "seg_backend_used": type(seg).__name__ if seg is not None else None,
         "seg_fallback_used": bool(getattr(seg, "fallback_used", False)),
+        "seg_emergency_fallback_count": int(getattr(seg, "last_emergency_fallback_count", 0)),
+        "seg_emergency_fallback_reasons": list(getattr(seg, "last_emergency_fallback_reasons", [])),
         "seg_error": getattr(seg, "last_error", None),
         "suppressed_dishes": getattr(
             getattr(seg, "last_info", {}) or {}, "suppressed_dishes", []
@@ -184,8 +193,9 @@ def run_daemon():
     from food_volume_pipeline import FoodVolumePipeline
     import pipeline_config
 
-    # Default warm preload: SAM2 box-prompted + Depth Anything V2 (VRAM peak ~623 MiB)
-    pipeline_config.SEGMENTATION_BACKEND = "sam2"
+    # Default warm preload: follow pipeline_config.SEGMENTATION_BACKEND (e.g. mobilesam)
+    default_backend = getattr(pipeline_config, "SEGMENTATION_BACKEND", "mobilesam")
+    logger.info(f"Daemon pre-warming segmentation backend='{default_backend}' + Depth Anything V2...")
     pipeline = FoodVolumePipeline()
     seg = pipeline.segmenter
     if hasattr(seg, "_load_model"):

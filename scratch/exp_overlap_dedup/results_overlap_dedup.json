@@ -1,0 +1,1655 @@
+{
+  "timestamp": "2026-11-29T00:45:17",
+  "total_images": 418,
+  "dev_images": 131,
+  "test_images": 287,
+  "overlap_audit": {
+    "e2e_images_with_diff_iom_ge_050": 15,
+    "e2e_images_with_same_iom_ge_050": 10,
+    "e2e_images_with_any_iom_ge_050": 23,
+    "e2e_images_with_diff_iom_ge_030": 16,
+    "oracle_images_with_any_iom_ge_050": 6,
+    "oracle_images_with_diff_iom_ge_050": 1
+  },
+  "e2e_full_meal": {
+    "dev": {
+      "C_base": {
+        "n": 130,
+        "mae_g": 98.42,
+        "rmse_g": 129.25,
+        "mape_pct": 35.17,
+        "bias_g": -43.64
+      },
+      "B1_diff_050": {
+        "n": 130,
+        "mae_g": 96.84,
+        "rmse_g": 126.16,
+        "mape_pct": 34.83,
+        "bias_g": -48.47
+      },
+      "B1_all_050": {
+        "n": 130,
+        "mae_g": 94.85,
+        "rmse_g": 124.9,
+        "mape_pct": 34.0,
+        "bias_g": -50.75
+      },
+      "B1_diff_030": {
+        "n": 130,
+        "mae_g": 96.84,
+        "rmse_g": 126.16,
+        "mape_pct": 34.83,
+        "bias_g": -48.47
+      },
+      "B2_drop_child_050": {
+        "n": 130,
+        "mae_g": 97.09,
+        "rmse_g": 126.86,
+        "mape_pct": 34.86,
+        "bias_g": -50.58
+      },
+      "B2_drop_parent_050": {
+        "n": 130,
+        "mae_g": 95.99,
+        "rmse_g": 125.57,
+        "mape_pct": 34.66,
+        "bias_g": -49.3
+      }
+    },
+    "test": {
+      "C_base": {
+        "n": 279,
+        "mae_g": 86.32,
+        "rmse_g": 121.98,
+        "mape_pct": 42.79,
+        "bias_g": -28.03
+      },
+      "B1_diff_050": {
+        "n": 279,
+        "mae_g": 85.13,
+        "rmse_g": 120.5,
+        "mape_pct": 42.08,
+        "bias_g": -30.53
+      },
+      "B1_all_050": {
+        "n": 279,
+        "mae_g": 85.1,
+        "rmse_g": 120.29,
+        "mape_pct": 41.61,
+        "bias_g": -31.4
+      },
+      "B1_diff_030": {
+        "n": 279,
+        "mae_g": 85.14,
+        "rmse_g": 120.5,
+        "mape_pct": 42.08,
+        "bias_g": -30.54
+      },
+      "B2_drop_child_050": {
+        "n": 279,
+        "mae_g": 85.7,
+        "rmse_g": 121.05,
+        "mape_pct": 42.15,
+        "bias_g": -31.3
+      },
+      "B2_drop_parent_050": {
+        "n": 279,
+        "mae_g": 86.01,
+        "rmse_g": 121.86,
+        "mape_pct": 42.08,
+        "bias_g": -31.68
+      }
+    },
+    "all": {
+      "C_base": {
+        "n": 409,
+        "mae_g": 90.17,
+        "rmse_g": 124.34,
+        "mape_pct": 40.37,
+        "bias_g": -32.99
+      },
+      "B1_diff_050": {
+        "n": 409,
+        "mae_g": 88.85,
+        "rmse_g": 122.33,
+        "mape_pct": 39.77,
+        "bias_g": -36.23
+      },
+      "B1_all_050": {
+        "n": 409,
+        "mae_g": 88.2,
+        "rmse_g": 121.78,
+        "mape_pct": 39.19,
+        "bias_g": -37.55
+      },
+      "B1_diff_030": {
+        "n": 409,
+        "mae_g": 88.86,
+        "rmse_g": 122.33,
+        "mape_pct": 39.77,
+        "bias_g": -36.24
+      },
+      "B2_drop_child_050": {
+        "n": 409,
+        "mae_g": 89.32,
+        "rmse_g": 122.93,
+        "mape_pct": 39.84,
+        "bias_g": -37.43
+      },
+      "B2_drop_parent_050": {
+        "n": 409,
+        "mae_g": 89.19,
+        "rmse_g": 123.05,
+        "mape_pct": 39.72,
+        "bias_g": -37.28
+      }
+    }
+  },
+  "e2e_full_meal_overlap_diff050": {
+    "dev": {
+      "C_base": {
+        "n": 7,
+        "mae_g": 198.77,
+        "rmse_g": 245.14,
+        "mape_pct": 29.19,
+        "bias_g": -45.29
+      },
+      "B1_diff_050": {
+        "n": 7,
+        "mae_g": 169.49,
+        "rmse_g": 213.14,
+        "mape_pct": 22.84,
+        "bias_g": -134.89
+      },
+      "B1_all_050": {
+        "n": 7,
+        "mae_g": 169.49,
+        "rmse_g": 213.14,
+        "mape_pct": 22.84,
+        "bias_g": -134.89
+      },
+      "B1_diff_030": {
+        "n": 7,
+        "mae_g": 169.49,
+        "rmse_g": 213.14,
+        "mape_pct": 22.84,
+        "bias_g": -134.89
+      },
+      "B2_drop_child_050": {
+        "n": 7,
+        "mae_g": 174.11,
+        "rmse_g": 220.72,
+        "mape_pct": 23.43,
+        "bias_g": -174.11
+      },
+      "B2_drop_parent_050": {
+        "n": 7,
+        "mae_g": 153.69,
+        "rmse_g": 206.61,
+        "mape_pct": 19.67,
+        "bias_g": -150.26
+      }
+    },
+    "test": {
+      "C_base": {
+        "n": 5,
+        "mae_g": 145.2,
+        "rmse_g": 166.12,
+        "mape_pct": 76.8,
+        "bias_g": 145.2
+      },
+      "B1_diff_050": {
+        "n": 5,
+        "mae_g": 78.58,
+        "rmse_g": 86.98,
+        "mape_pct": 37.2,
+        "bias_g": 5.78
+      },
+      "B1_all_050": {
+        "n": 5,
+        "mae_g": 78.58,
+        "rmse_g": 86.98,
+        "mape_pct": 37.2,
+        "bias_g": 5.78
+      },
+      "B1_diff_030": {
+        "n": 5,
+        "mae_g": 78.58,
+        "rmse_g": 86.98,
+        "mape_pct": 37.2,
+        "bias_g": 5.78
+      },
+      "B2_drop_child_050": {
+        "n": 5,
+        "mae_g": 110.3,
+        "rmse_g": 122.26,
+        "mape_pct": 41.34,
+        "bias_g": -37.38
+      },
+      "B2_drop_parent_050": {
+        "n": 5,
+        "mae_g": 127.96,
+        "rmse_g": 160.84,
+        "mape_pct": 37.12,
+        "bias_g": -58.28
+      }
+    },
+    "all": {
+      "C_base": {
+        "n": 12,
+        "mae_g": 176.45,
+        "rmse_g": 215.76,
+        "mape_pct": 49.03,
+        "bias_g": 34.08
+      },
+      "B1_diff_050": {
+        "n": 12,
+        "mae_g": 131.61,
+        "rmse_g": 172.2,
+        "mape_pct": 28.82,
+        "bias_g": -76.28
+      },
+      "B1_all_050": {
+        "n": 12,
+        "mae_g": 131.61,
+        "rmse_g": 172.2,
+        "mape_pct": 28.82,
+        "bias_g": -76.28
+      },
+      "B1_diff_030": {
+        "n": 12,
+        "mae_g": 131.61,
+        "rmse_g": 172.2,
+        "mape_pct": 28.82,
+        "bias_g": -76.28
+      },
+      "B2_drop_child_050": {
+        "n": 12,
+        "mae_g": 147.53,
+        "rmse_g": 186.14,
+        "mape_pct": 30.89,
+        "bias_g": -117.14
+      },
+      "B2_drop_parent_050": {
+        "n": 12,
+        "mae_g": 142.97,
+        "rmse_g": 188.89,
+        "mape_pct": 26.94,
+        "bias_g": -111.93
+      }
+    }
+  },
+  "e2e_full_meal_overlap_any050": {
+    "dev": {
+      "C_base": {
+        "n": 9,
+        "mae_g": 186.21,
+        "rmse_g": 226.57,
+        "mape_pct": 35.73,
+        "bias_g": -3.61
+      },
+      "B1_diff_050": {
+        "n": 9,
+        "mae_g": 163.43,
+        "rmse_g": 199.82,
+        "mape_pct": 30.79,
+        "bias_g": -73.3
+      },
+      "B1_all_050": {
+        "n": 9,
+        "mae_g": 134.64,
+        "rmse_g": 188.08,
+        "mape_pct": 18.92,
+        "bias_g": -106.22
+      },
+      "B1_diff_030": {
+        "n": 9,
+        "mae_g": 163.43,
+        "rmse_g": 199.82,
+        "mape_pct": 30.79,
+        "bias_g": -73.3
+      },
+      "B2_drop_child_050": {
+        "n": 9,
+        "mae_g": 167.03,
+        "rmse_g": 206.12,
+        "mape_pct": 31.25,
+        "bias_g": -103.81
+      },
+      "B2_drop_parent_050": {
+        "n": 9,
+        "mae_g": 151.14,
+        "rmse_g": 194.41,
+        "mape_pct": 28.33,
+        "bias_g": -85.26
+      }
+    },
+    "test": {
+      "C_base": {
+        "n": 9,
+        "mae_g": 111.98,
+        "rmse_g": 139.16,
+        "mape_pct": 82.17,
+        "bias_g": 101.73
+      },
+      "B1_diff_050": {
+        "n": 9,
+        "mae_g": 74.97,
+        "rmse_g": 90.77,
+        "mape_pct": 60.17,
+        "bias_g": 24.28
+      },
+      "B1_all_050": {
+        "n": 9,
+        "mae_g": 74.02,
+        "rmse_g": 81.55,
+        "mape_pct": 45.56,
+        "bias_g": -2.73
+      },
+      "B1_diff_030": {
+        "n": 9,
+        "mae_g": 74.97,
+        "rmse_g": 90.77,
+        "mape_pct": 60.17,
+        "bias_g": 24.28
+      },
+      "B2_drop_child_050": {
+        "n": 9,
+        "mae_g": 92.59,
+        "rmse_g": 111.09,
+        "mape_pct": 62.47,
+        "bias_g": 0.3
+      },
+      "B2_drop_parent_050": {
+        "n": 9,
+        "mae_g": 102.4,
+        "rmse_g": 135.68,
+        "mape_pct": 60.12,
+        "bias_g": -11.31
+      }
+    },
+    "all": {
+      "C_base": {
+        "n": 18,
+        "mae_g": 149.09,
+        "rmse_g": 188.01,
+        "mape_pct": 58.95,
+        "bias_g": 49.06
+      },
+      "B1_diff_050": {
+        "n": 18,
+        "mae_g": 119.2,
+        "rmse_g": 155.19,
+        "mape_pct": 45.48,
+        "bias_g": -24.51
+      },
+      "B1_all_050": {
+        "n": 18,
+        "mae_g": 104.33,
+        "rmse_g": 144.96,
+        "mape_pct": 32.24,
+        "bias_g": -54.48
+      },
+      "B1_diff_030": {
+        "n": 18,
+        "mae_g": 119.2,
+        "rmse_g": 155.19,
+        "mape_pct": 45.48,
+        "bias_g": -24.51
+      },
+      "B2_drop_child_050": {
+        "n": 18,
+        "mae_g": 129.81,
+        "rmse_g": 165.57,
+        "mape_pct": 46.86,
+        "bias_g": -51.76
+      },
+      "B2_drop_parent_050": {
+        "n": 18,
+        "mae_g": 126.77,
+        "rmse_g": 167.64,
+        "mape_pct": 44.23,
+        "bias_g": -48.28
+      }
+    }
+  },
+  "e2e_group": {
+    "dev": {
+      "C_base": {
+        "n": 146,
+        "mae_g": 77.21,
+        "rmse_g": 100.81,
+        "mape_pct": 32.52,
+        "bias_g": -32.84
+      },
+      "B1_diff_050": {
+        "n": 146,
+        "mae_g": 76.79,
+        "rmse_g": 100.58,
+        "mape_pct": 32.45,
+        "bias_g": -33.94
+      },
+      "B1_all_050": {
+        "n": 146,
+        "mae_g": 76.2,
+        "rmse_g": 100.11,
+        "mape_pct": 32.21,
+        "bias_g": -35.97
+      },
+      "B1_diff_030": {
+        "n": 146,
+        "mae_g": 76.79,
+        "rmse_g": 100.58,
+        "mape_pct": 32.45,
+        "bias_g": -33.94
+      },
+      "B2_drop_child_050": {
+        "n": 146,
+        "mae_g": 80.99,
+        "rmse_g": 105.97,
+        "mape_pct": 35.04,
+        "bias_g": -38.81
+      },
+      "B2_drop_parent_050": {
+        "n": 146,
+        "mae_g": 77.21,
+        "rmse_g": 100.81,
+        "mape_pct": 32.52,
+        "bias_g": -32.84
+      }
+    },
+    "test": {
+      "C_base": {
+        "n": 291,
+        "mae_g": 74.4,
+        "rmse_g": 106.71,
+        "mape_pct": 37.55,
+        "bias_g": -25.13
+      },
+      "B1_diff_050": {
+        "n": 291,
+        "mae_g": 75.04,
+        "rmse_g": 107.59,
+        "mape_pct": 37.7,
+        "bias_g": -25.77
+      },
+      "B1_all_050": {
+        "n": 291,
+        "mae_g": 75.58,
+        "rmse_g": 108.28,
+        "mape_pct": 37.86,
+        "bias_g": -26.3
+      },
+      "B1_diff_030": {
+        "n": 291,
+        "mae_g": 75.03,
+        "rmse_g": 107.59,
+        "mape_pct": 37.7,
+        "bias_g": -25.77
+      },
+      "B2_drop_child_050": {
+        "n": 291,
+        "mae_g": 76.15,
+        "rmse_g": 109.22,
+        "mape_pct": 38.3,
+        "bias_g": -27.03
+      },
+      "B2_drop_parent_050": {
+        "n": 291,
+        "mae_g": 75.63,
+        "rmse_g": 109.38,
+        "mape_pct": 37.85,
+        "bias_g": -26.36
+      }
+    },
+    "all": {
+      "C_base": {
+        "n": 437,
+        "mae_g": 75.34,
+        "rmse_g": 104.77,
+        "mape_pct": 35.87,
+        "bias_g": -27.7
+      },
+      "B1_diff_050": {
+        "n": 437,
+        "mae_g": 75.62,
+        "rmse_g": 105.3,
+        "mape_pct": 35.95,
+        "bias_g": -28.5
+      },
+      "B1_all_050": {
+        "n": 437,
+        "mae_g": 75.79,
+        "rmse_g": 105.62,
+        "mape_pct": 35.97,
+        "bias_g": -29.53
+      },
+      "B1_diff_030": {
+        "n": 437,
+        "mae_g": 75.62,
+        "rmse_g": 105.3,
+        "mape_pct": 35.94,
+        "bias_g": -28.5
+      },
+      "B2_drop_child_050": {
+        "n": 437,
+        "mae_g": 77.76,
+        "rmse_g": 108.15,
+        "mape_pct": 37.21,
+        "bias_g": -30.97
+      },
+      "B2_drop_parent_050": {
+        "n": 437,
+        "mae_g": 76.16,
+        "rmse_g": 106.59,
+        "mape_pct": 36.07,
+        "bias_g": -28.52
+      }
+    }
+  },
+  "oracle_full_meal": {
+    "dev": {
+      "C_base": {
+        "n": 130,
+        "mae_g": 78.65,
+        "rmse_g": 112.0,
+        "mape_pct": 24.42,
+        "bias_g": -34.99
+      },
+      "B1_diff_050": {
+        "n": 130,
+        "mae_g": 78.65,
+        "rmse_g": 112.0,
+        "mape_pct": 24.42,
+        "bias_g": -34.99
+      },
+      "B1_all_050": {
+        "n": 130,
+        "mae_g": 78.46,
+        "rmse_g": 111.97,
+        "mape_pct": 24.3,
+        "bias_g": -35.19
+      },
+      "B1_diff_030": {
+        "n": 130,
+        "mae_g": 78.65,
+        "rmse_g": 112.0,
+        "mape_pct": 24.42,
+        "bias_g": -34.99
+      },
+      "B2_drop_child_050": {
+        "n": 130,
+        "mae_g": 78.65,
+        "rmse_g": 112.0,
+        "mape_pct": 24.42,
+        "bias_g": -34.99
+      },
+      "B2_drop_parent_050": {
+        "n": 130,
+        "mae_g": 78.65,
+        "rmse_g": 112.0,
+        "mape_pct": 24.42,
+        "bias_g": -34.99
+      }
+    },
+    "test": {
+      "C_base": {
+        "n": 279,
+        "mae_g": 72.99,
+        "rmse_g": 104.65,
+        "mape_pct": 31.21,
+        "bias_g": -32.43
+      },
+      "B1_diff_050": {
+        "n": 279,
+        "mae_g": 73.43,
+        "rmse_g": 105.41,
+        "mape_pct": 31.28,
+        "bias_g": -32.87
+      },
+      "B1_all_050": {
+        "n": 279,
+        "mae_g": 72.95,
+        "rmse_g": 104.98,
+        "mape_pct": 31.15,
+        "bias_g": -32.38
+      },
+      "B1_diff_030": {
+        "n": 279,
+        "mae_g": 73.43,
+        "rmse_g": 105.41,
+        "mape_pct": 31.28,
+        "bias_g": -32.87
+      },
+      "B2_drop_child_050": {
+        "n": 279,
+        "mae_g": 73.98,
+        "rmse_g": 107.04,
+        "mape_pct": 31.36,
+        "bias_g": -33.41
+      },
+      "B2_drop_parent_050": {
+        "n": 279,
+        "mae_g": 72.99,
+        "rmse_g": 104.65,
+        "mape_pct": 31.21,
+        "bias_g": -32.43
+      }
+    },
+    "all": {
+      "C_base": {
+        "n": 409,
+        "mae_g": 74.79,
+        "rmse_g": 107.04,
+        "mape_pct": 29.06,
+        "bias_g": -33.24
+      },
+      "B1_diff_050": {
+        "n": 409,
+        "mae_g": 75.09,
+        "rmse_g": 107.55,
+        "mape_pct": 29.1,
+        "bias_g": -33.54
+      },
+      "B1_all_050": {
+        "n": 409,
+        "mae_g": 74.7,
+        "rmse_g": 107.25,
+        "mape_pct": 28.97,
+        "bias_g": -33.28
+      },
+      "B1_diff_030": {
+        "n": 409,
+        "mae_g": 75.09,
+        "rmse_g": 107.55,
+        "mape_pct": 29.1,
+        "bias_g": -33.54
+      },
+      "B2_drop_child_050": {
+        "n": 409,
+        "mae_g": 75.46,
+        "rmse_g": 108.64,
+        "mape_pct": 29.15,
+        "bias_g": -33.91
+      },
+      "B2_drop_parent_050": {
+        "n": 409,
+        "mae_g": 74.79,
+        "rmse_g": 107.04,
+        "mape_pct": 29.06,
+        "bias_g": -33.24
+      }
+    }
+  },
+  "oracle_group": {
+    "dev": {
+      "C_base": {
+        "n": 170,
+        "mae_g": 64.54,
+        "rmse_g": 90.45,
+        "mape_pct": 27.35,
+        "bias_g": -26.39
+      },
+      "B1_diff_050": {
+        "n": 170,
+        "mae_g": 64.54,
+        "rmse_g": 90.45,
+        "mape_pct": 27.35,
+        "bias_g": -26.39
+      },
+      "B1_all_050": {
+        "n": 170,
+        "mae_g": 64.39,
+        "rmse_g": 90.42,
+        "mape_pct": 27.25,
+        "bias_g": -26.54
+      },
+      "B1_diff_030": {
+        "n": 170,
+        "mae_g": 64.54,
+        "rmse_g": 90.45,
+        "mape_pct": 27.35,
+        "bias_g": -26.39
+      },
+      "B2_drop_child_050": {
+        "n": 170,
+        "mae_g": 64.54,
+        "rmse_g": 90.45,
+        "mape_pct": 27.35,
+        "bias_g": -26.39
+      },
+      "B2_drop_parent_050": {
+        "n": 170,
+        "mae_g": 64.54,
+        "rmse_g": 90.45,
+        "mape_pct": 27.35,
+        "bias_g": -26.39
+      }
+    },
+    "test": {
+      "C_base": {
+        "n": 330,
+        "mae_g": 64.64,
+        "rmse_g": 95.96,
+        "mape_pct": 32.44,
+        "bias_g": -28.37
+      },
+      "B1_diff_050": {
+        "n": 330,
+        "mae_g": 65.01,
+        "rmse_g": 96.59,
+        "mape_pct": 32.53,
+        "bias_g": -28.74
+      },
+      "B1_all_050": {
+        "n": 330,
+        "mae_g": 64.61,
+        "rmse_g": 96.19,
+        "mape_pct": 32.42,
+        "bias_g": -28.33
+      },
+      "B1_diff_030": {
+        "n": 330,
+        "mae_g": 65.01,
+        "rmse_g": 96.59,
+        "mape_pct": 32.53,
+        "bias_g": -28.74
+      },
+      "B2_drop_child_050": {
+        "n": 330,
+        "mae_g": 65.48,
+        "rmse_g": 97.3,
+        "mape_pct": 32.72,
+        "bias_g": -29.2
+      },
+      "B2_drop_parent_050": {
+        "n": 330,
+        "mae_g": 64.64,
+        "rmse_g": 95.96,
+        "mape_pct": 32.44,
+        "bias_g": -28.37
+      }
+    },
+    "all": {
+      "C_base": {
+        "n": 500,
+        "mae_g": 64.61,
+        "rmse_g": 94.12,
+        "mape_pct": 30.71,
+        "bias_g": -27.7
+      },
+      "B1_diff_050": {
+        "n": 500,
+        "mae_g": 64.85,
+        "rmse_g": 94.54,
+        "mape_pct": 30.77,
+        "bias_g": -27.94
+      },
+      "B1_all_050": {
+        "n": 500,
+        "mae_g": 64.53,
+        "rmse_g": 94.27,
+        "mape_pct": 30.66,
+        "bias_g": -27.72
+      },
+      "B1_diff_030": {
+        "n": 500,
+        "mae_g": 64.85,
+        "rmse_g": 94.54,
+        "mape_pct": 30.77,
+        "bias_g": -27.94
+      },
+      "B2_drop_child_050": {
+        "n": 500,
+        "mae_g": 65.16,
+        "rmse_g": 95.03,
+        "mape_pct": 30.9,
+        "bias_g": -28.25
+      },
+      "B2_drop_parent_050": {
+        "n": 500,
+        "mae_g": 64.61,
+        "rmse_g": 94.12,
+        "mape_pct": 30.71,
+        "bias_g": -27.7
+      }
+    }
+  },
+  "affected_cases_e2e": [
+    {
+      "file_name": "BanhCuon2 (5).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Banh cuon"
+      ],
+      "yolo_classes": [
+        "Banh cuon",
+        "Banh cuon"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 315.7,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Banh cuon in Banh cuon (IoM=0.66, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 272.2,
+        "B1_diff_050": 272.2,
+        "B1_all_050": 248.0,
+        "B1_diff_030": 272.2,
+        "B2_drop_child_050": 272.2,
+        "B2_drop_parent_050": 272.2
+      }
+    },
+    {
+      "file_name": "BanhCuon2 (7).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Banh cuon"
+      ],
+      "yolo_classes": [
+        "Banh cuon",
+        "Com chien duong chau"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 315.7,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Banh cuon in Com chien duong chau (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 390.4,
+        "B1_diff_050": 233.5,
+        "B1_all_050": 233.5,
+        "B1_diff_030": 233.5,
+        "B2_drop_child_050": 268.4,
+        "B2_drop_parent_050": 122.0
+      }
+    },
+    {
+      "file_name": "BanhCuon2 (8).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Banh cuon"
+      ],
+      "yolo_classes": [
+        "Banh cuon",
+        "Banh cuon",
+        "Banh cuon"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 315.7,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Banh cuon in Banh cuon (IoM=0.73, same=True)",
+        "Banh cuon in Banh cuon (IoM=1.00, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 375.9,
+        "B1_diff_050": 375.9,
+        "B1_all_050": 220.0,
+        "B1_diff_030": 375.9,
+        "B2_drop_child_050": 375.9,
+        "B2_drop_parent_050": 375.9
+      }
+    },
+    {
+      "file_name": "BanhMiDucTri (1).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Banh mi"
+      ],
+      "yolo_classes": [
+        "Banh mi",
+        "Banh mi"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 210.0,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Banh mi in Banh mi (IoM=1.00, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 207.4,
+        "B1_diff_050": 207.4,
+        "B1_all_050": 231.4,
+        "B1_diff_030": 207.4,
+        "B2_drop_child_050": 207.4,
+        "B2_drop_parent_050": 207.4
+      }
+    },
+    {
+      "file_name": "BoKho2(4).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Banh mi",
+        "Rau",
+        "BoKho"
+      ],
+      "yolo_classes": [
+        "Banh mi",
+        "Bo kho",
+        "Chanh",
+        "Rau"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 554.2,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Chanh in Rau (IoM=0.99, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 684.2,
+        "B1_diff_050": 684.2,
+        "B1_all_050": 684.2,
+        "B1_diff_030": 684.2,
+        "B2_drop_child_050": 680.7,
+        "B2_drop_parent_050": 684.2
+      }
+    },
+    {
+      "file_name": "Bun Dau 1.jpg",
+      "split": "test",
+      "gt_classes": [
+        "Bun",
+        "BunDau",
+        "BunDau"
+      ],
+      "yolo_classes": [
+        "Bun",
+        "Bun dau",
+        "Bun dau"
+      ],
+      "mapping_statuses": [
+        "meal_total_only"
+      ],
+      "meal_gt_g": null,
+      "has_full_meal_gt": false,
+      "pairs_ge_030": [
+        "Bun dau in Bun dau (IoM=0.83, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 516.2,
+        "B1_diff_050": 516.2,
+        "B1_all_050": 522.7,
+        "B1_diff_030": 516.2,
+        "B2_drop_child_050": 516.2,
+        "B2_drop_parent_050": 516.2
+      }
+    },
+    {
+      "file_name": "Bun Dau 2.jpg",
+      "split": "test",
+      "gt_classes": [
+        "Bun",
+        "BunDau",
+        "BunDau"
+      ],
+      "yolo_classes": [
+        "Bun",
+        "Bun dau",
+        "Bun dau"
+      ],
+      "mapping_statuses": [
+        "meal_total_only"
+      ],
+      "meal_gt_g": null,
+      "has_full_meal_gt": false,
+      "pairs_ge_030": [
+        "Bun dau in Bun dau (IoM=0.99, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 691.3,
+        "B1_diff_050": 691.3,
+        "B1_all_050": 561.0,
+        "B1_diff_030": 691.3,
+        "B2_drop_child_050": 691.3,
+        "B2_drop_parent_050": 691.3
+      }
+    },
+    {
+      "file_name": "Bun Dau 3.jpg",
+      "split": "test",
+      "gt_classes": [
+        "Bun",
+        "BunDau",
+        "BunDau"
+      ],
+      "yolo_classes": [
+        "Bun",
+        "Bun dau",
+        "Bun dau",
+        "Bun dau"
+      ],
+      "mapping_statuses": [
+        "meal_total_only"
+      ],
+      "meal_gt_g": null,
+      "has_full_meal_gt": false,
+      "pairs_ge_030": [
+        "Bun in Bun dau (IoM=0.87, same=False)",
+        "Bun dau in Bun dau (IoM=1.00, same=True)",
+        "Bun dau in Bun dau (IoM=0.77, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 488.9,
+        "B1_diff_050": 413.4,
+        "B1_all_050": 310.6,
+        "B1_diff_030": 413.4,
+        "B2_drop_child_050": 374.1,
+        "B2_drop_parent_050": 488.9
+      }
+    },
+    {
+      "file_name": "Bun Dau 4.jpg",
+      "split": "test",
+      "gt_classes": [
+        "BunDau",
+        "Bun",
+        "BunDau"
+      ],
+      "yolo_classes": [
+        "Bun",
+        "Bun dau",
+        "Bun dau"
+      ],
+      "mapping_statuses": [
+        "meal_total_only"
+      ],
+      "meal_gt_g": null,
+      "has_full_meal_gt": false,
+      "pairs_ge_030": [
+        "Bun in Bun dau (IoM=0.67, same=False)",
+        "Bun dau in Bun dau (IoM=1.00, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 479.5,
+        "B1_diff_050": 452.9,
+        "B1_all_050": 348.9,
+        "B1_diff_030": 452.9,
+        "B2_drop_child_050": 370.5,
+        "B2_drop_parent_050": 479.5
+      }
+    },
+    {
+      "file_name": "Bun Dau 6.jpg",
+      "split": "test",
+      "gt_classes": [
+        "BunDau",
+        "BunDau",
+        "Bun"
+      ],
+      "yolo_classes": [
+        "Bun",
+        "Bun dau",
+        "Dau hu"
+      ],
+      "mapping_statuses": [
+        "meal_total_only"
+      ],
+      "meal_gt_g": null,
+      "has_full_meal_gt": false,
+      "pairs_ge_030": [
+        "Bun in Bun dau (IoM=0.33, same=False)",
+        "Dau hu in Bun dau (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 496.4,
+        "B1_diff_050": 460.6,
+        "B1_all_050": 460.6,
+        "B1_diff_030": 482.3,
+        "B2_drop_child_050": 369.7,
+        "B2_drop_parent_050": 496.4
+      }
+    },
+    {
+      "file_name": "BunBoHue1 (2).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Rau",
+        "Bun bo Hue"
+      ],
+      "yolo_classes": [
+        "Bun bo Hue",
+        "Chanh",
+        "Rau"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 894.5,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Chanh in Rau (IoM=0.44, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 866.1,
+        "B1_diff_050": 866.1,
+        "B1_all_050": 866.1,
+        "B1_diff_030": 863.8,
+        "B2_drop_child_050": 866.1,
+        "B2_drop_parent_050": 866.1
+      }
+    },
+    {
+      "file_name": "BunMam(4).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "BunMam",
+        "Rau"
+      ],
+      "yolo_classes": [
+        "Bun mam",
+        "Heo quay",
+        "Rau"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 987.0,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Heo quay in Bun mam (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 671.0,
+        "B1_diff_050": 664.7,
+        "B1_all_050": 664.7,
+        "B1_diff_030": 664.7,
+        "B2_drop_child_050": 657.1,
+        "B2_drop_parent_050": 671.0
+      }
+    },
+    {
+      "file_name": "BunMam(6).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "BunMam",
+        "Rau"
+      ],
+      "yolo_classes": [
+        "Bun mam",
+        "Heo quay",
+        "Rau"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 987.0,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Heo quay in Bun mam (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 581.7,
+        "B1_diff_050": 577.4,
+        "B1_all_050": 577.4,
+        "B1_diff_030": 577.4,
+        "B2_drop_child_050": 570.8,
+        "B2_drop_parent_050": 581.7
+      }
+    },
+    {
+      "file_name": "HomeCook14 (2).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "Cha",
+        "Com",
+        "Thit bo"
+      ],
+      "yolo_classes": [
+        "Com",
+        "Com tam",
+        "Thit nuong"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 465.4,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Com in Com tam (IoM=0.99, same=False)",
+        "Thit nuong in Com tam (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 797.0,
+        "B1_diff_050": 403.3,
+        "B1_all_050": 403.3,
+        "B1_diff_030": 403.3,
+        "B2_drop_child_050": 393.7,
+        "B2_drop_parent_050": 403.3
+      }
+    },
+    {
+      "file_name": "HomeCook14 (7).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "Cha",
+        "Thit bo",
+        "Com"
+      ],
+      "yolo_classes": [
+        "Cha",
+        "Com tam"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 465.4,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Cha in Com tam (IoM=0.95, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 477.4,
+        "B1_diff_050": 412.0,
+        "B1_all_050": 412.0,
+        "B1_diff_030": 412.0,
+        "B2_drop_child_050": 438.8,
+        "B2_drop_parent_050": 477.4
+      }
+    },
+    {
+      "file_name": "HomeCook14 (8).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "Thit bo",
+        "Com",
+        "Cha"
+      ],
+      "yolo_classes": [
+        "Cha",
+        "Xoi"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 465.4,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Cha in Xoi (IoM=0.96, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 406.2,
+        "B1_diff_050": 331.7,
+        "B1_all_050": 331.7,
+        "B1_diff_030": 331.7,
+        "B2_drop_child_050": 358.0,
+        "B2_drop_parent_050": 406.2
+      }
+    },
+    {
+      "file_name": "HomeCook6 (6).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "Thit bo",
+        "Thit ga",
+        "Com",
+        "Trung"
+      ],
+      "yolo_classes": [
+        "Com",
+        "Xoi"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 529.1,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Com in Xoi (IoM=0.98, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 722.7,
+        "B1_diff_050": 650.2,
+        "B1_all_050": 650.2,
+        "B1_diff_030": 650.2,
+        "B2_drop_child_050": 341.1,
+        "B2_drop_parent_050": 381.6
+      }
+    },
+    {
+      "file_name": "IMG_20260927_134227.jpg",
+      "split": "test",
+      "gt_classes": [
+        "Com",
+        "ThitNuong"
+      ],
+      "yolo_classes": [
+        "Com",
+        "Com tam",
+        "Thit ga"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 413.5,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Com in Com tam (IoM=1.00, same=False)",
+        "Thit ga in Com tam (IoM=0.96, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 712.9,
+        "B1_diff_050": 432.3,
+        "B1_all_050": 432.3,
+        "B1_diff_030": 432.3,
+        "B2_drop_child_050": 280.6,
+        "B2_drop_parent_050": 432.3
+      }
+    },
+    {
+      "file_name": "IMG_20260927_134244.jpg",
+      "split": "test",
+      "gt_classes": [
+        "ThitNuong",
+        "Com tam"
+      ],
+      "yolo_classes": [
+        "Com",
+        "Com tam"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 547.0,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Com in Com tam (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 633.1,
+        "B1_diff_050": 447.2,
+        "B1_all_050": 447.2,
+        "B1_diff_030": 447.2,
+        "B2_drop_child_050": 358.0,
+        "B2_drop_parent_050": 275.1
+      }
+    },
+    {
+      "file_name": "ThitGaChien (1).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Ca",
+        "Ca",
+        "Ca"
+      ],
+      "yolo_classes": [
+        "Thit nuong",
+        "Thit nuong"
+      ],
+      "mapping_statuses": [
+        "grouped_multi_instance"
+      ],
+      "meal_gt_g": 54.6,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Thit nuong in Thit nuong (IoM=1.00, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 230.1,
+        "B1_diff_050": 230.1,
+        "B1_all_050": 143.1,
+        "B1_diff_030": 230.1,
+        "B2_drop_child_050": 230.1,
+        "B2_drop_parent_050": 230.1
+      }
+    },
+    {
+      "file_name": "ThitGaChien (3).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Ca",
+        "Ca",
+        "Ca"
+      ],
+      "yolo_classes": [
+        "Com tam",
+        "Thit nuong"
+      ],
+      "mapping_statuses": [
+        "grouped_multi_instance"
+      ],
+      "meal_gt_g": 54.6,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Thit nuong in Com tam (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 190.4,
+        "B1_diff_050": 116.7,
+        "B1_all_050": 116.7,
+        "B1_diff_030": 116.7,
+        "B2_drop_child_050": 110.4,
+        "B2_drop_parent_050": 80.0
+      }
+    },
+    {
+      "file_name": "banh-mi4.jpg",
+      "split": "dev",
+      "gt_classes": [
+        "Banh mi"
+      ],
+      "yolo_classes": [
+        "Banh mi",
+        "Banh mi"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 242.6,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Banh mi in Banh mi (IoM=0.97, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 363.9,
+        "B1_diff_050": 363.9,
+        "B1_all_050": 249.4,
+        "B1_diff_030": 363.9,
+        "B2_drop_child_050": 363.9,
+        "B2_drop_parent_050": 363.9
+      }
+    },
+    {
+      "file_name": "banh-mi5.jpg",
+      "split": "dev",
+      "gt_classes": [
+        "Banh mi"
+      ],
+      "yolo_classes": [
+        "Banh mi",
+        "Banh mi"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 242.6,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Banh mi in Banh mi (IoM=1.00, same=True)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 405.8,
+        "B1_diff_050": 405.8,
+        "B1_all_050": 224.0,
+        "B1_diff_030": 405.8,
+        "B2_drop_child_050": 405.8,
+        "B2_drop_parent_050": 405.8
+      }
+    },
+    {
+      "file_name": "bun-rieu (3).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "Rau",
+        "Bun rieu"
+      ],
+      "yolo_classes": [
+        "Bun bo Hue",
+        "Chanh",
+        "Rau"
+      ],
+      "mapping_statuses": [
+        "exact_1to1"
+      ],
+      "meal_gt_g": 908.9,
+      "has_full_meal_gt": true,
+      "pairs_ge_030": [
+        "Chanh in Rau (IoM=1.00, same=False)"
+      ],
+      "pred_meal_by_variant": {
+        "C_base": 835.2,
+        "B1_diff_050": 824.7,
+        "B1_all_050": 824.7,
+        "B1_diff_030": 824.7,
+        "B2_drop_child_050": 829.9,
+        "B2_drop_parent_050": 835.2
+      }
+    }
+  ],
+  "overlap_audit_oracle": [
+    {
+      "file_name": "BoLaLot1(2).jpg",
+      "split": "dev",
+      "gt_classes": [
+        "BoLaLot",
+        "BoLaLot"
+      ],
+      "pairs_iom_ge_050": [
+        {
+          "small_idx": 0,
+          "large_idx": 1,
+          "small_cls": "BoLaLot",
+          "large_cls": "BoLaLot",
+          "small_area": 33216,
+          "large_area": 258848,
+          "inter_px": 32791,
+          "iom": 0.9872,
+          "iou": 0.1265,
+          "same_class": true
+        }
+      ]
+    },
+    {
+      "file_name": "DuaLeo2(1).jpg",
+      "split": "test",
+      "gt_classes": [
+        "DuaLeo",
+        "DuaLeo"
+      ],
+      "pairs_iom_ge_050": [
+        {
+          "small_idx": 1,
+          "large_idx": 0,
+          "small_cls": "DuaLeo",
+          "large_cls": "DuaLeo",
+          "small_area": 20657,
+          "large_area": 193411,
+          "inter_px": 19716,
+          "iom": 0.9544,
+          "iou": 0.1014,
+          "same_class": true
+        }
+      ]
+    },
+    {
+      "file_name": "DuaLeo2(2).jpg",
+      "split": "test",
+      "gt_classes": [
+        "DuaLeo",
+        "DuaLeo"
+      ],
+      "pairs_iom_ge_050": [
+        {
+          "small_idx": 1,
+          "large_idx": 0,
+          "small_cls": "DuaLeo",
+          "large_cls": "DuaLeo",
+          "small_area": 19085,
+          "large_area": 183435,
+          "inter_px": 18274,
+          "iom": 0.9575,
+          "iou": 0.0992,
+          "same_class": true
+        }
+      ]
+    },
+    {
+      "file_name": "DuaLeo2(3).jpg",
+      "split": "test",
+      "gt_classes": [
+        "DuaLeo",
+        "DuaLeo"
+      ],
+      "pairs_iom_ge_050": [
+        {
+          "small_idx": 1,
+          "large_idx": 0,
+          "small_cls": "DuaLeo",
+          "large_cls": "DuaLeo",
+          "small_area": 21126,
+          "large_area": 192916,
+          "inter_px": 17270,
+          "iom": 0.8175,
+          "iou": 0.0878,
+          "same_class": true
+        }
+      ]
+    },
+    {
+      "file_name": "HomeCook13 (3).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Com tam",
+        "Com"
+      ],
+      "pairs_iom_ge_050": [
+        {
+          "small_idx": 1,
+          "large_idx": 0,
+          "small_cls": "Com",
+          "large_cls": "Com tam",
+          "small_area": 136206,
+          "large_area": 306017,
+          "inter_px": 135716,
+          "iom": 0.9964,
+          "iou": 0.4428,
+          "same_class": false
+        }
+      ]
+    },
+    {
+      "file_name": "ThitGa2 (5).jpg",
+      "split": "test",
+      "gt_classes": [
+        "Thit ga",
+        "Thit ga"
+      ],
+      "pairs_iom_ge_050": [
+        {
+          "small_idx": 0,
+          "large_idx": 1,
+          "small_cls": "Thit ga",
+          "large_cls": "Thit ga",
+          "small_area": 28169,
+          "large_area": 371775,
+          "inter_px": 27925,
+          "iom": 0.9913,
+          "iou": 0.0751,
+          "same_class": true
+        }
+      ]
+    }
+  ]
+}

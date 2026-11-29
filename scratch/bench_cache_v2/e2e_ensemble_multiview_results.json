@@ -1,0 +1,420 @@
+{
+  "single_view": {
+    "v2_all": {
+      "oracle_ms_c": {
+        "matched_group": {
+          "n": 499,
+          "mae": 64.12,
+          "rmse": 93.2,
+          "mape": 30.61,
+          "med_ape": 24.28,
+          "p90_ape": 61.66,
+          "mpe": -8.71,
+          "r": 0.931
+        },
+        "full_meal": {
+          "n": 409,
+          "mae": 74.79,
+          "rmse": 107.04,
+          "mape": 29.06,
+          "med_ape": 22.59,
+          "p90_ape": 59.92,
+          "mpe": -11.46,
+          "r": 0.927
+        }
+      },
+      "e2e_v10": {
+        "matched_group": {
+          "n": 436,
+          "mae": 74.81,
+          "rmse": 103.86,
+          "mape": 35.77,
+          "med_ape": 27.48,
+          "p90_ape": 72.31,
+          "mpe": -7.05,
+          "r": 0.919
+        },
+        "full_meal": {
+          "n": 409,
+          "mae": 90.17,
+          "rmse": 124.34,
+          "mape": 40.37,
+          "med_ape": 27.9,
+          "p90_ape": 80.7,
+          "mpe": -8.4,
+          "r": 0.899
+        }
+      },
+      "e2e_cls_only": {
+        "matched_group": {
+          "n": 436,
+          "mae": 75.0,
+          "rmse": 104.52,
+          "mape": 35.5,
+          "med_ape": 27.35,
+          "p90_ape": 68.35,
+          "mpe": -8.39,
+          "r": 0.919
+        },
+        "full_meal": {
+          "n": 409,
+          "mae": 91.03,
+          "rmse": 124.96,
+          "mape": 40.46,
+          "med_ape": 29.07,
+          "p90_ape": 82.33,
+          "mpe": -9.78,
+          "r": 0.899
+        }
+      },
+      "e2e_ens_add50": {
+        "matched_group": {
+          "n": 449,
+          "mae": 74.16,
+          "rmse": 103.46,
+          "mape": 35.54,
+          "med_ape": 27.9,
+          "p90_ape": 68.12,
+          "mpe": -8.76,
+          "r": 0.92
+        },
+        "full_meal": {
+          "n": 409,
+          "mae": 90.41,
+          "rmse": 123.55,
+          "mape": 39.68,
+          "med_ape": 29.07,
+          "p90_ape": 77.74,
+          "mpe": -7.92,
+          "r": 0.9
+        }
+      },
+      "e2e_ens_add30": {
+        "matched_group": {
+          "n": 450,
+          "mae": 74.02,
+          "rmse": 103.35,
+          "mape": 35.47,
+          "med_ape": 27.9,
+          "p90_ape": 68.04,
+          "mpe": -8.75,
+          "r": 0.92
+        },
+        "full_meal": {
+          "n": 409,
+          "mae": 90.48,
+          "rmse": 125.23,
+          "mape": 40.47,
+          "med_ape": 28.22,
+          "p90_ape": 74.72,
+          "mpe": -5.85,
+          "r": 0.896
+        }
+      }
+    },
+    "v2_only_new": {
+      "oracle_ms_c": {
+        "matched_group": {
+          "n": 404,
+          "mae": 59.51,
+          "rmse": 86.17,
+          "mape": 31.97,
+          "med_ape": 25.41,
+          "p90_ape": 62.04,
+          "mpe": -7.18,
+          "r": 0.938
+        },
+        "full_meal": {
+          "n": 334,
+          "mae": 68.7,
+          "rmse": 99.87,
+          "mape": 29.93,
+          "med_ape": 23.64,
+          "p90_ape": 60.2,
+          "mpe": -10.17,
+          "r": 0.934
+        }
+      },
+      "e2e_v10": {
+        "matched_group": {
+          "n": 346,
+          "mae": 69.04,
+          "rmse": 95.5,
+          "mape": 36.82,
+          "med_ape": 27.92,
+          "p90_ape": 74.87,
+          "mpe": -4.74,
+          "r": 0.929
+        },
+        "full_meal": {
+          "n": 334,
+          "mae": 84.36,
+          "rmse": 118.94,
+          "mape": 42.4,
+          "med_ape": 27.87,
+          "p90_ape": 89.28,
+          "mpe": -6.64,
+          "r": 0.904
+        }
+      },
+      "e2e_cls_only": {
+        "matched_group": {
+          "n": 346,
+          "mae": 69.15,
+          "rmse": 96.29,
+          "mape": 36.42,
+          "med_ape": 27.9,
+          "p90_ape": 73.75,
+          "mpe": -6.49,
+          "r": 0.929
+        },
+        "full_meal": {
+          "n": 334,
+          "mae": 85.29,
+          "rmse": 119.65,
+          "mape": 42.45,
+          "med_ape": 29.34,
+          "p90_ape": 90.19,
+          "mpe": -8.39,
+          "r": 0.904
+        }
+      },
+      "e2e_ens_add50": {
+        "matched_group": {
+          "n": 359,
+          "mae": 68.32,
+          "rmse": 95.17,
+          "mape": 36.44,
+          "med_ape": 28.0,
+          "p90_ape": 73.18,
+          "mpe": -7.02,
+          "r": 0.929
+        },
+        "full_meal": {
+          "n": 334,
+          "mae": 84.53,
+          "rmse": 117.84,
+          "mape": 41.5,
+          "med_ape": 29.34,
+          "p90_ape": 81.7,
+          "mpe": -6.11,
+          "r": 0.907
+        }
+      },
+      "e2e_ens_add30": {
+        "matched_group": {
+          "n": 360,
+          "mae": 68.15,
+          "rmse": 95.04,
+          "mape": 36.35,
+          "med_ape": 27.97,
+          "p90_ape": 72.98,
+          "mpe": -7.01,
+          "r": 0.929
+        },
+        "full_meal": {
+          "n": 334,
+          "mae": 84.61,
+          "rmse": 119.99,
+          "mape": 42.47,
+          "med_ape": 28.29,
+          "p90_ape": 79.05,
+          "mpe": -3.58,
+          "r": 0.902
+        }
+      }
+    }
+  },
+  "multi_view_session_balanced": {
+    "oracle_ms_c": {
+      "1-View": {
+        "n_servings": 76,
+        "mae": 74.32,
+        "rmse": 106.95,
+        "mape": 29.99
+      },
+      "2-View Mean": {
+        "n_servings": 76,
+        "mae": 68.94,
+        "rmse": 98.14,
+        "mape": 27.3
+      },
+      "3-View Median": {
+        "n_servings": 76,
+        "mae": 67.2,
+        "rmse": 94.95,
+        "mape": 26.27
+      },
+      "3-View Mean": {
+        "n_servings": 76,
+        "mae": 66.83,
+        "rmse": 95.02,
+        "mape": 25.97
+      },
+      "All-View Median": {
+        "n_servings": 76,
+        "mae": 66.32,
+        "rmse": 92.09,
+        "mape": 25.89
+      },
+      "All-View Mean": {
+        "n_servings": 76,
+        "mae": 65.23,
+        "rmse": 92.79,
+        "mape": 25.02
+      }
+    },
+    "e2e_v10": {
+      "1-View": {
+        "n_servings": 76,
+        "mae": 89.28,
+        "rmse": 122.33,
+        "mape": 42.63
+      },
+      "2-View Mean": {
+        "n_servings": 76,
+        "mae": 81.01,
+        "rmse": 109.22,
+        "mape": 38.0
+      },
+      "3-View Median": {
+        "n_servings": 76,
+        "mae": 78.17,
+        "rmse": 105.27,
+        "mape": 36.74
+      },
+      "3-View Mean": {
+        "n_servings": 76,
+        "mae": 78.22,
+        "rmse": 104.48,
+        "mape": 36.49
+      },
+      "All-View Median": {
+        "n_servings": 76,
+        "mae": 76.76,
+        "rmse": 101.08,
+        "mape": 36.19
+      },
+      "All-View Mean": {
+        "n_servings": 76,
+        "mae": 76.12,
+        "rmse": 101.34,
+        "mape": 35.36
+      }
+    },
+    "e2e_cls_only": {
+      "1-View": {
+        "n_servings": 76,
+        "mae": 90.39,
+        "rmse": 123.26,
+        "mape": 42.62
+      },
+      "2-View Mean": {
+        "n_servings": 76,
+        "mae": 81.56,
+        "rmse": 109.7,
+        "mape": 38.0
+      },
+      "3-View Median": {
+        "n_servings": 76,
+        "mae": 79.75,
+        "rmse": 106.12,
+        "mape": 37.18
+      },
+      "3-View Mean": {
+        "n_servings": 76,
+        "mae": 78.33,
+        "rmse": 104.79,
+        "mape": 36.62
+      },
+      "All-View Median": {
+        "n_servings": 76,
+        "mae": 77.05,
+        "rmse": 100.85,
+        "mape": 35.39
+      },
+      "All-View Mean": {
+        "n_servings": 76,
+        "mae": 76.04,
+        "rmse": 101.66,
+        "mape": 35.33
+      }
+    },
+    "e2e_ens_add50": {
+      "1-View": {
+        "n_servings": 76,
+        "mae": 89.37,
+        "rmse": 122.8,
+        "mape": 41.3
+      },
+      "2-View Mean": {
+        "n_servings": 76,
+        "mae": 80.67,
+        "rmse": 109.36,
+        "mape": 36.85
+      },
+      "3-View Median": {
+        "n_servings": 76,
+        "mae": 78.5,
+        "rmse": 105.65,
+        "mape": 35.43
+      },
+      "3-View Mean": {
+        "n_servings": 76,
+        "mae": 77.34,
+        "rmse": 104.5,
+        "mape": 35.34
+      },
+      "All-View Median": {
+        "n_servings": 76,
+        "mae": 75.81,
+        "rmse": 100.4,
+        "mape": 33.64
+      },
+      "All-View Mean": {
+        "n_servings": 76,
+        "mae": 75.09,
+        "rmse": 101.41,
+        "mape": 34.1
+      }
+    },
+    "e2e_ens_add30": {
+      "1-View": {
+        "n_servings": 76,
+        "mae": 89.17,
+        "rmse": 123.95,
+        "mape": 41.87
+      },
+      "2-View Mean": {
+        "n_servings": 76,
+        "mae": 80.42,
+        "rmse": 109.23,
+        "mape": 37.52
+      },
+      "3-View Median": {
+        "n_servings": 76,
+        "mae": 77.23,
+        "rmse": 104.3,
+        "mape": 34.96
+      },
+      "3-View Mean": {
+        "n_servings": 76,
+        "mae": 76.91,
+        "rmse": 103.86,
+        "mape": 35.89
+      },
+      "All-View Median": {
+        "n_servings": 76,
+        "mae": 72.79,
+        "rmse": 97.07,
+        "mape": 32.17
+      },
+      "All-View Mean": {
+        "n_servings": 76,
+        "mae": 74.54,
+        "rmse": 100.26,
+        "mape": 34.6
+      }
+    }
+  }
+}

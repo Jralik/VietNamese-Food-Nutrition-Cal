@@ -310,6 +310,20 @@ def load_model():
         )
     return model
 
+
+@st.cache_resource
+def load_yolo26_onnx_model():
+    """Lazily load YOLO26m ONNX detector (CPU) for zero-leakage dual-model ensemble."""
+    modelpath = r"./model/yolov26/best.onnx"
+    if not os.path.exists(modelpath):
+        return None
+    try:
+        model = YOLO(modelpath, task="detect")
+        return model
+    except Exception as e:
+        print(f"[Ensemble] Failed to load YOLO26m ONNX ({modelpath}): {e}")
+        return None
+
 def resize_image(image):
     return image.resize((640, 640))
 
@@ -618,8 +632,15 @@ def generate_nutrition_advice(count_dict_names, total_nutrition):
             advice_placeholder.markdown(f"❌ Đã xảy ra lỗi khi kết nối với OpenRouter API: {e}")
         return
 
-    # Fall back to Gemini
+    # Fall back to Gemini (check session_state first, then Streamlit secrets)
     api_key = st.session_state.get("gemini_api_key", "")
+    if not api_key:
+        try:
+            api_key = st.secrets.get("GEMINI_API_KEY", "")
+            if api_key:
+                st.session_state.gemini_api_key = api_key
+        except Exception:
+            api_key = ""
     if not api_key:
         st.info("💡 **Gợi ý**: Hãy nhập **Gemini API Key** ở thanh bên (Sidebar) để nhận đánh giá món ăn và phân tích dinh dưỡng tự động từ AI!")
         advice_placeholder.empty()
@@ -655,9 +676,9 @@ def generate_nutrition_advice(count_dict_names, total_nutrition):
         pass
 
     if not models_to_try:
-        models_to_try = ["gemini-3.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+        models_to_try = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
 
-    for latest in ["gemini-3.5-flash", "gemini-2.0-flash"]:
+    for latest in ["gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]:
         if latest in models_to_try:
             models_to_try.remove(latest)
         models_to_try.insert(0, latest)
@@ -719,13 +740,405 @@ def _match_suppressed_dish(suppressed_dishes, bbox):
     return best if best_iou > 0.5 else None
 
 
+_CALIBRATED_SCALE_SOURCES = ("aruco_marker", "checkerboard")
+
+
+def _resolve_ui_scale_mode(volume_result):
+    """Enforce Section 3.8 / FT-02 contract in the web UI:
+    only allow metric volume estimation when a verified physical reference
+    (ArUco marker or checkerboard) is detected; otherwise switch cleanly to
+    `reference_serving_fallback` instead of plate_heuristic.
+    """
+    if volume_result is None:
+        return None, [], []
+    raw_src = getattr(getattr(volume_result, "scale_result", None), "scale_source", None)
+    if raw_src in _CALIBRATED_SCALE_SOURCES:
+        return (
+            raw_src,
+            list(getattr(volume_result, "estimations", []) or []),
+            list(getattr(volume_result, "suppressed_dishes", []) or []),
+        )
+    return "reference_serving_fallback", [], []
+
+
+_SOUP_TOPPING_INGREDIENTS = {
+    "Heo quay (Roast pork)",
+    "Thit bo (Beef)",
+    "Thit heo (Pork)",
+    "Thit ga (Chicken)",
+    "Thit nuong (Grilled meat)",
+    "Cha (Vietnamese pork roll)",
+    "Tom (Shrimp)",
+    "Muc (Squid)",
+    "Ca (Fish)",
+    "Cua (Crab)",
+    "Dau hu (Tofu)",
+    "Trung (Egg)",
+    "Long heo (Pork offal)",
+    "Bun (Rice vermicelli)",
+    "Rau (Vegetables)",
+    "Ca chua (Tomato)",
+    "Nam (Mushroom)",
+}
+
+# Semantic parent -> valid contained ingredients for UI nutrition deduplication.
+# Applied ONLY when geometric containment |B_child ∩ B_parent| / |B_child| >= 0.70
+# and area(child) < area(parent), so side dishes placed outside the bowl/tray
+# (e.g., separate Rau plate, separate Banh mi beside Bo kho, separate Bun plate
+# beside Bun cha bowl) are NEVER absorbed.
+COMPOSITE_DISH_INGREDIENTS = {
+    "Bun mam (Fermented fish noodle soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Pho (Vietnamese noodle soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Bun bo Hue (Hue beef noodle soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Bun rieu (Crab noodle soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Hu tieu (Clear rice noodle soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Mi Quang (Quang-style noodles)": _SOUP_TOPPING_INGREDIENTS,
+    "Banh canh (Vietnamese thick noodle soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Bun cha ca (Fish cake noodle soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Cao lau (Cao lau noodles)": _SOUP_TOPPING_INGREDIENTS,
+    "Chao long (Pork organ congee)": _SOUP_TOPPING_INGREDIENTS,
+    "Mi (Egg noodles)": _SOUP_TOPPING_INGREDIENTS,
+    "Lau (Hotpot)": _SOUP_TOPPING_INGREDIENTS,
+    "Canh (Soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Sup cua (Crab soup)": _SOUP_TOPPING_INGREDIENTS,
+    "Bun dau (Vermicelli with tofu)": {
+        "Bun (Rice vermicelli)",
+        "Dau hu (Tofu)",
+        "Cha (Vietnamese pork roll)",
+        "Cha gio (Spring rolls)",
+        "Thit heo (Pork)",
+        "Thit nuong (Grilled meat)",
+        "Heo quay (Roast pork)",
+        "Rau (Vegetables)",
+        "Dua leo (Cucumber)",
+        "Chanh (Lime)",
+    },
+    "Com tam (Broken rice)": {
+        "Com (Rice)",
+        "Thit nuong (Grilled meat)",
+        "Thit heo (Pork)",
+        "Thit ga (Chicken)",
+        "Heo quay (Roast pork)",
+        "Cha (Vietnamese pork roll)",
+        "Trung (Egg)",
+        "Dua leo (Cucumber)",
+        "Ca chua (Tomato)",
+        "Dua chua (Pickled vegetables)",
+        "Rau (Vegetables)",
+    },
+    "Com chien ga (Fried rice with chicken)": {
+        "Com (Rice)",
+        "Thit ga (Chicken)",
+        "Trung (Egg)",
+        "Cha (Vietnamese pork roll)",
+        "Dua leo (Cucumber)",
+        "Ca chua (Tomato)",
+        "Dua chua (Pickled vegetables)",
+        "Rau (Vegetables)",
+    },
+    "Com chien duong chau (Yangzhou fried rice)": {
+        "Com (Rice)",
+        "Cha (Vietnamese pork roll)",
+        "Tom (Shrimp)",
+        "Trung (Egg)",
+        "Dua leo (Cucumber)",
+        "Ca chua (Tomato)",
+        "Ca rot (Carrot)",
+        "Rau (Vegetables)",
+    },
+    "Xoi (Sticky rice)": {
+        "Thit ga (Chicken)",
+        "Thit heo (Pork)",
+        "Thit nuong (Grilled meat)",
+        "Heo quay (Roast pork)",
+        "Cha (Vietnamese pork roll)",
+        "Trung (Egg)",
+        "Dua leo (Cucumber)",
+        "Dua chua (Pickled vegetables)",
+    },
+    "Nui xao bo (Stir-fried macaroni with beef)": {
+        "Thit bo (Beef)",
+        "Trung (Egg)",
+        "Ca chua (Tomato)",
+        "Dua leo (Cucumber)",
+        "Rau (Vegetables)",
+    },
+    "Banh cuon (Rolled rice pancake)": {
+        "Cha (Vietnamese pork roll)",
+        "Cha gio (Spring rolls)",
+        "Thit nuong (Grilled meat)",
+        "Dua leo (Cucumber)",
+        "Rau (Vegetables)",
+    },
+    "Banh mi (Vietnamese baguette sandwich)": {
+        "Thit heo (Pork)",
+        "Thit nuong (Grilled meat)",
+        "Heo quay (Roast pork)",
+        "Thit ga (Chicken)",
+        "Cha (Vietnamese pork roll)",
+        "Trung (Egg)",
+        "Dua leo (Cucumber)",
+        "Dua chua (Pickled vegetables)",
+        "Rau (Vegetables)",
+    },
+    "Banh xeo (Vietnamese sizzling pancake)": {
+        "Tom (Shrimp)",
+        "Thit heo (Pork)",
+        "Rau (Vegetables)",
+        "Dua leo (Cucumber)",
+    },
+    "Banh trang tron (Rice paper salad)": {
+        "Trung (Egg)",
+        "Thit bo (Beef)",
+        "Rau (Vegetables)",
+    },
+    "Banh beo (Vietnamese savory steamed rice cake)": {
+        "Tom (Shrimp)",
+        "Cha (Vietnamese pork roll)",
+    },
+}
+
+
+def _bbox_area(b) -> float:
+    if not b or len(b) < 4:
+        return 0.0
+    return max(0.0, float(b[2]) - float(b[0])) * max(0.0, float(b[3]) - float(b[1]))
+
+
+def _bbox_containment(child_b, parent_b) -> float:
+    """Fraction of child_b area lying inside parent_b."""
+    ca = _bbox_area(child_b)
+    if ca <= 0.0 or not parent_b or len(parent_b) < 4:
+        return 0.0
+    ix1 = max(float(child_b[0]), float(parent_b[0]))
+    iy1 = max(float(child_b[1]), float(parent_b[1]))
+    ix2 = min(float(child_b[2]), float(parent_b[2]))
+    iy2 = min(float(child_b[3]), float(parent_b[3]))
+    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+    return inter / ca
+
+
+def _absorb_contained_ingredients(raw_entries, containment_thr: float = 0.70):
+    """Absorb ingredient detections geometrically contained inside a composite parent dish.
+
+    Prevents double-counting toppings/ingredients that are already part of the
+    parent composite dish's 100g NIN nutrition & 3D volume (e.g. Heo quay inside
+    Bun mam bowl, or Bun/Dau hu inside Bun dau tray), while keeping separate side
+    dishes outside the parent box untouched and preserving full audit metadata.
+    """
+    n = len(raw_entries)
+    if n <= 1:
+        return [dict(e, contained_ingredients=list(e.get("contained_ingredients") or [])) for e in raw_entries]
+
+    entries = [dict(e, contained_ingredients=list(e.get("contained_ingredients") or [])) for e in raw_entries]
+    absorbed_by = {}
+
+    for ci, child in enumerate(entries):
+        c_bbox = child.get("bbox")
+        c_area = _bbox_area(c_bbox)
+        if c_area <= 0.0:
+            continue
+        best_parent = None
+        best_key = None
+        for pi, parent in enumerate(entries):
+            if pi == ci:
+                continue
+            allowed = COMPOSITE_DISH_INGREDIENTS.get(parent["class_name"])
+            if not allowed or child["class_name"] not in allowed:
+                continue
+            p_bbox = parent.get("bbox")
+            p_area = _bbox_area(p_bbox)
+            if p_area <= c_area:
+                continue
+            # Never let a reference-only parent swallow a volume-estimated child
+            if child.get("has_volume") and not parent.get("has_volume"):
+                continue
+            cont = _bbox_containment(c_bbox, p_bbox)
+            if cont < containment_thr:
+                continue
+            cand_key = (cont, parent.get("conf", 0), p_area)
+            if best_key is None or cand_key > best_key:
+                best_key = cand_key
+                best_parent = (pi, cont)
+        if best_parent is not None:
+            absorbed_by[ci] = best_parent
+
+    # Guard against transitive chains (if a parent itself was absorbed, remap to root)
+    def _root_parent(idx: int) -> int:
+        cur = idx
+        seen = set()
+        while cur in absorbed_by and cur not in seen:
+            seen.add(cur)
+            cur = absorbed_by[cur][0]
+        return cur
+
+    for ci, (pi, cont) in absorbed_by.items():
+        root_pi = _root_parent(pi)
+        child = entries[ci]
+        entries[root_pi]["contained_ingredients"].append({
+            "class_name": child["class_name"],
+            "conf": child["conf"],
+            "containment": round(float(cont), 3),
+            "bbox": child.get("bbox"),
+            "has_volume": bool(child.get("has_volume")),
+            "mass_g": child.get("mass_g"),
+            "volume_cm3": child.get("volume_cm3"),
+            "calories": (child.get("nutrition") or {}).get("Calories"),
+        })
+
+    return [entries[i] for i in range(n) if i not in absorbed_by]
+
+
+def _group_yolo_entries_by_class(raw_entries):
+    """Group YOLO dish entries with identical `class_name` at PRESENTATION level.
+
+    Pure presentation helper: preserves exact per-detection sums for volume,
+    mass, nutrition, and propagates uncertainties via sqrt(sum(std^2)).
+    Order follows first appearance of each `class_name`.
+    """
+    grouped_map = {}
+    ordered_keys = []
+    for entry in raw_entries:
+        cname = entry["class_name"]
+        if cname not in grouped_map:
+            grouped_map[cname] = []
+            ordered_keys.append(cname)
+        grouped_map[cname].append(entry)
+
+    merged_list = []
+    for cname in ordered_keys:
+        parts = grouped_map[cname]
+        count = len(parts)
+        if count == 1:
+            p = parts[0]
+            merged_list.append({
+                "class_name": cname,
+                "display_name": cname,
+                "count": 1,
+                "conf": p["conf"],
+                "serving": p["serving"],
+                "nutrition": dict(p["nutrition"]),
+                "nutrition_std": dict(p["nutrition_std"]) if p["nutrition_std"] else None,
+                "has_volume": p["has_volume"],
+                "all_volume": p["has_volume"],
+                "volume_cm3": p["volume_cm3"],
+                "mass_g": p["mass_g"],
+                "mass_std_g": p["mass_std_g"],
+                "confidence_level": p["confidence_level"],
+                "estimation_method": p["estimation_method"],
+                "thumbs": [p["thumb_html"]] if p["thumb_html"] else [],
+                "warnings": list(p["warnings"]),
+                "contained_ingredients": list(p.get("contained_ingredients") or []),
+                "parts": parts,
+            })
+            continue
+
+        # Aggregate >=2 detections of the same class
+        agg_nutr = {}
+        agg_std_sq = {}
+        has_any_std = False
+        for p in parts:
+            for k, v in p["nutrition"].items():
+                if v is not None:
+                    agg_nutr[k] = round(agg_nutr.get(k, 0.0) + float(v), 2)
+            if p["nutrition_std"]:
+                has_any_std = True
+                for k, sv in p["nutrition_std"].items():
+                    if sv is not None:
+                        agg_std_sq[k] = agg_std_sq.get(k, 0.0) + float(sv) ** 2
+        agg_std = (
+            {k: round(v ** 0.5, 2) for k, v in agg_std_sq.items()}
+            if has_any_std else None
+        )
+
+        conf_avg = int(round(sum(p["conf"] for p in parts) / float(count)))
+        vol_parts = [p for p in parts if p["has_volume"]]
+        all_vol = len(vol_parts) == count
+        any_vol = len(vol_parts) > 0
+
+        total_vol = sum(p["volume_cm3"] for p in vol_parts) if any_vol else None
+        total_mass = sum(p["mass_g"] for p in vol_parts) if any_vol else None
+        total_mass_std = (
+            (sum(p["mass_std_g"] ** 2 for p in vol_parts) ** 0.5)
+            if any_vol else None
+        )
+
+        # Conservative confidence level across parts (low < medium < high)
+        _rank = {"low": 0, "medium": 1, "high": 2}
+        if vol_parts:
+            conf_level = min(
+                (p["confidence_level"] or "medium" for p in vol_parts),
+                key=lambda lv: _rank.get(lv, 1),
+            )
+            methods = sorted({p["estimation_method"] for p in vol_parts if p["estimation_method"]})
+            est_method = ", ".join(methods)
+        else:
+            conf_level = None
+            est_method = ""
+
+        if all_vol:
+            serving = (
+                f"gộp {count} phần · khẩu phần ước lượng "
+                f"{total_mass:.0f} ± {total_mass_std:.0f} g"
+            )
+        elif any_vol:
+            serving = (
+                f"gộp {count} phần ({len(vol_parts)} ước lượng thể tích, "
+                f"{count - len(vol_parts)} khẩu phần tham chiếu)"
+            )
+        else:
+            base_serv = ui.vi_serving(parts[0]["serving"])
+            serving = f"gộp {count} × {base_serv}"
+
+        seen_w = set()
+        dedup_warnings = []
+        for p in parts:
+            for w in p["warnings"]:
+                w_clean = w.replace("⚠", "").strip()
+                if w_clean and w_clean not in seen_w:
+                    seen_w.add(w_clean)
+                    dedup_warnings.append(w_clean)
+
+        all_contained = []
+        for p in parts:
+            all_contained.extend(p.get("contained_ingredients") or [])
+
+        merged_list.append({
+            "class_name": cname,
+            "display_name": f"{cname} ×{count}",
+            "count": count,
+            "conf": conf_avg,
+            "serving": serving,
+            "nutrition": agg_nutr,
+            "nutrition_std": agg_std,
+            "has_volume": any_vol,
+            "all_volume": all_vol,
+            "volume_cm3": total_vol,
+            "mass_g": total_mass,
+            "mass_std_g": total_mass_std,
+            "confidence_level": conf_level,
+            "estimation_method": est_method,
+            "thumbs": [p["thumb_html"] for p in parts if p["thumb_html"]],
+            "warnings": dedup_warnings,
+            "contained_ingredients": all_contained,
+            "parts": parts,
+        })
+    return merged_list
+
+
 def _show_volume_visualizations(volume_result):
     """Hiển thị các ảnh phân tích của volume pipeline: segmentation, depth, scale."""
     if volume_result is None:
         return
+    _seg_used = getattr(volume_result, "seg_backend_used", "") or ""
+    _seg_short = (
+        "MobileSAM" if _seg_used == "MobileSAMSegmenter"
+        else "FoodSAM" if _seg_used == "FoodSAMSegmenter"
+        else "SAM2"
+    )
     panels = [
         (getattr(volume_result, "mask_overlay_b64", None),
-         "Phân đoạn món ăn (SAM2)"),
+         f"Phân đoạn món ăn ({_seg_short})"),
         (getattr(volume_result, "depth_colored_b64", None),
          "Bản đồ độ sâu (Depth Anything V2)"),
         (getattr(volume_result, "scale_overlay_b64", None),
@@ -753,7 +1166,10 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
         getattr(detected_image[0], "suppressed_cross_class", []) or [])
     if cross_class_suppressed:
         st.session_state["suppressed_cross_class"] = cross_class_suppressed
-    seg_backend = st.session_state.get("seg_backend", "sam2")
+    import pipeline_config as _pc
+    seg_backend = st.session_state.get(
+        "seg_backend", getattr(_pc, "SEGMENTATION_BACKEND", "mobilesam")
+    )
 
     # FoodSAM ingredient recovery: with ZERO YOLO boxes the FoodSAM backend
     # can still produce nutrition from SETR semantic components (HomeCook
@@ -785,13 +1201,20 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
             if volume_integration.volume_pipeline_available(seg_backend):
                 t_volume_start = time.time()
                 try:
-                    backend_label = ("FoodSAM (SAM2 + SETR + nguyên liệu)"
-                                     if seg_backend == "foodsam" else "SAM2")
-                    time_hint = ("hơn 1 phút" if seg_backend == "foodsam" else "~1 phút")
+                    backend_label = (
+                        "FoodSAM (SAM2 + SETR + nguyên liệu)" if seg_backend == "foodsam"
+                        else "MobileSAM" if seg_backend == "mobilesam"
+                        else "SAM2"
+                    )
+                    time_hint = ("hơn 1 phút" if seg_backend == "foodsam" else "~5-15 giây" if seg_backend == "mobilesam" else "~1 phút")
                     with st.spinner(f"Đang ước lượng khẩu phần ({backend_label} "
                                     "+ chiều sâu — có thể mất tới " + time_hint + ")..."):
                         v_dets = volume_integration.extract_yolo_detections(
-                            detected_image, class_names, bbox_scale=bbox_scale)
+                            detected_image,
+                            class_names,
+                            bbox_scale=bbox_scale,
+                            min_confidence=0.0,
+                        )
                         volume_result = volume_integration.estimate_nutrition_volume(
                             source_image, v_dets, image_path, backend=seg_backend
                         )
@@ -804,12 +1227,13 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
                 volume_integration.last_error = (
                     f"Backend '{seg_backend}' chưa sẵn sàng" if seg_backend != "sam2"
                     else "Volume pipeline dependencies unavailable")
+            effective_scale_source = None
             if volume_result is not None:
-                volume_estimations = list(volume_result.estimations)
-                suppressed_dishes = list(
-                    getattr(volume_result, "suppressed_dishes", []) or [])
+                effective_scale_source, volume_estimations, suppressed_dishes = (
+                    _resolve_ui_scale_mode(volume_result)
+                )
                 volume_status_note = ui.volume_note_html(
-                    volume_result.scale_result.scale_source,
+                    effective_scale_source,
                     requested_backend=seg_backend,
                     backend_used=getattr(volume_result, "seg_backend_used", ""),
                     fallback_used=getattr(volume_result, "seg_fallback_used", False),
@@ -835,6 +1259,7 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
             confidences = []
             counts = []
             items = []
+            raw_yolo_entries = []
             matched_estimation_ids = set()
             total_nutrition = _new_total_nutrition()
 
@@ -920,58 +1345,170 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
                             nutrition_std = dict(volume_est.nutrition_std)
                             serving = (f"khẩu phần ước lượng {volume_est.mass_g:.0f} ± "
                                        f"{volume_est.mass_std_g:.0f} g")
-                            portion_mass = f"{volume_est.mass_g:.0f} ± {volume_est.mass_std_g:.0f} g"
-                            portion_volume = f"{volume_est.volume_cm3:.0f} cm³"
                             # Dùng ảnh crop có segmentation mask + nhãn thay cho bbox trơn
                             if getattr(volume_est, "crop_b64", None):
                                 thumb_html = ui.thumb_img(volume_est.crop_b64)
-                            portion_note = ui.portion_badge_html(
-                                volume_est.volume_cm3, volume_est.mass_g,
-                                volume_est.mass_std_g, volume_est.confidence_level)
-                            if volume_est.warnings:
-                                shown = " · ".join(
-                                    w.replace("⚠", "").strip() for w in volume_est.warnings[:2]
-                                )
-                                portion_note += (
-                                    f"<br><span class='portion-data-note'>⚠ {shown}</span>"
-                                )
+                            has_volume = True
+                            vol_cm3 = float(volume_est.volume_cm3)
+                            mass_g = float(volume_est.mass_g)
+                            mass_std_g = float(volume_est.mass_std_g)
+                            conf_level = volume_est.confidence_level
+                            est_method = volume_est.estimation_method
+                            est_warnings = list(volume_est.warnings or [])
                         else:
                             nutrition = dict(class_names[int(class_id)]["nutrition"])
                             nutrition_std = None
                             serving = class_names[int(class_id)]["serving_type"]
-                            portion_mass = "—"
-                            portion_volume = "—"
-                            portion_note = ""
+                            has_volume = False
+                            vol_cm3 = None
+                            mass_g = None
+                            mass_std_g = None
+                            conf_level = None
+                            est_method = ""
+                            est_warnings = []
                         if nutrition:
-                            chips = []
-                            for nutrient in ["Calories", "Protein", "Fat", "Saturates", "Sugar", "Salt"]:
-                                color, desc = get_nutri_score_color(nutrient, nutrition.get(nutrient), serving)
-                                chips.append(_nutri_chip(nutrient, nutrition.get(nutrient), color, desc))
-
-                            item_label = (f"🍜 {class_name} · {conf}% — "
-                                          f"{nutrition.get('Calories', 0):.0f} kcal")
-                            card_html = ui.dish_card(class_name, conf, ui.vi_serving(serving),
-                                                     thumb_html, "".join(chips), portion_note)
-                            items.append((item_label, card_html))
-
-                            for key in total_nutrition:
-                                if key in nutrition:
-                                    total_nutrition[key] += nutrition[key]
-                                    if nutrition_std and key in nutrition_std:
-                                        prev_sq = total_nutrition_std[key] ** 2
-                                        total_nutrition_std[key] = (
-                                            (prev_sq + nutrition_std[key] ** 2) ** 0.5
-                                        )
-
-                            nutrition_data.append({
-                                "name": class_name,
-                                "serving": ui.vi_serving(serving),
+                            raw_yolo_entries.append({
+                                "class_name": class_name,
                                 "conf": conf,
-                                "nutrition": {k: nutrition.get(k) for k in _NUTRIENT_ORDER},
-                                "mass": portion_mass if portion_mass != "—" else "",
-                                "volume": portion_volume if portion_volume != "—" else "",
-                                "method": volume_est.estimation_method if volume_est is not None else "",
+                                "serving": serving,
+                                "nutrition": nutrition,
+                                "nutrition_std": nutrition_std,
+                                "has_volume": has_volume,
+                                "volume_cm3": vol_cm3,
+                                "mass_g": mass_g,
+                                "mass_std_g": mass_std_g,
+                                "confidence_level": conf_level,
+                                "estimation_method": est_method,
+                                "warnings": est_warnings,
+                                "thumb_html": thumb_html,
+                                "bbox": [int(round(float(v))) for v in match_box[:4]],
                             })
+
+            # ── 1. Gộp nguyên liệu nằm gọn bên trong món tổng hợp (ngữ nghĩa + hình học) ──
+            # Ví dụ: Heo quay nằm trong tô Bún mắm, hoặc Bún/Đậu hũ nằm trong khay Bún đậu.
+            # Tránh đếm trùng khối lượng/calo mà vẫn giữ truy vết đầy đủ trên thẻ + CSV/JSON.
+            active_yolo_entries = _absorb_contained_ingredients(raw_yolo_entries, containment_thr=0.70)
+
+            for active_e in active_yolo_entries:
+                e_nutr = active_e["nutrition"]
+                e_std = active_e["nutrition_std"]
+                for key in total_nutrition:
+                    if key in e_nutr:
+                        total_nutrition[key] += e_nutr[key]
+                        if e_std and key in e_std:
+                            prev_sq = total_nutrition_std[key] ** 2
+                            total_nutrition_std[key] = (
+                                (prev_sq + e_std[key] ** 2) ** 0.5
+                            )
+
+            # ── 2. Gộp các YOLO detection trùng class_name ở tầng hiển thị ──
+            # Bảo toàn 100% tổng dinh dưỡng & bất định (sqrt(sum(std^2)));
+            # chỉ gom các thẻ/dòng trùng tên thành 1 mục "Tên món ×N".
+            for g in _group_yolo_entries_by_class(active_yolo_entries):
+                g_nutr = g["nutrition"]
+                g_serving = ui.vi_serving(g["serving"])
+                chips = []
+                for nutrient in ["Calories", "Protein", "Fat", "Saturates", "Sugar", "Salt"]:
+                    color, desc = get_nutri_score_color(nutrient, g_nutr.get(nutrient), g_serving)
+                    chips.append(_nutri_chip(nutrient, g_nutr.get(nutrient), color, desc))
+
+                portion_note = ""
+                if g["has_volume"]:
+                    portion_note = ui.portion_badge_html(
+                        g["volume_cm3"], g["mass_g"], g["mass_std_g"], g["confidence_level"]
+                    )
+                if g["count"] > 1:
+                    part_bits = []
+                    for pi, p in enumerate(g["parts"], 1):
+                        if p["has_volume"]:
+                            part_bits.append(f"#{pi}: {p['mass_g']:.0f} g ({p['conf']}%)")
+                        else:
+                            part_bits.append(f"#{pi}: tham chiếu ({p['conf']}%)")
+                    sep = "<br>" if portion_note else ""
+                    portion_note += (
+                        f"{sep}<span class='portion-data-note'>📦 Gộp {g['count']} vùng: "
+                        + " · ".join(part_bits)
+                        + "</span>"
+                    )
+                if g.get("contained_ingredients"):
+                    ing_bits = [
+                        f"{ci['class_name'].split('(')[0].strip()} ({ci['conf']}%)"
+                        for ci in g["contained_ingredients"]
+                    ]
+                    sep = "<br>" if portion_note else ""
+                    portion_note += (
+                        f"{sep}<span class='portion-data-note'>🧩 Đã tính gộp thành phần bên trong: "
+                        + ", ".join(ing_bits)
+                        + "</span>"
+                    )
+                if g["warnings"]:
+                    shown = " · ".join(
+                        w.replace("⚠", "").strip() for w in g["warnings"][:2]
+                    )
+                    sep = "<br>" if portion_note else ""
+                    portion_note += f"{sep}<span class='portion-data-note'>⚠ {shown}</span>"
+
+                if len(g["thumbs"]) <= 1:
+                    thumbs_html = g["thumbs"][0] if g["thumbs"] else ""
+                else:
+                    extra_cnt = len(g["thumbs"]) - 3
+                    thumb_row = "".join(g["thumbs"][:3])
+                    extra_badge = (
+                        f"<span class='dish-conf'>+{extra_cnt}</span>" if extra_cnt > 0 else ""
+                    )
+                    thumbs_html = (
+                        f"<div style='display:flex;gap:6px;align-items:center;flex-wrap:wrap;'>"
+                        f"{thumb_row}{extra_badge}</div>"
+                    )
+
+                item_label = (
+                    f"🍜 {g['display_name']} · {g['conf']}% — "
+                    f"{g_nutr.get('Calories', 0):.0f} kcal"
+                )
+                card_html = ui.dish_card(
+                    g["display_name"], g["conf"], g_serving,
+                    thumbs_html, "".join(chips), portion_note,
+                )
+                items.append((item_label, card_html))
+
+                portion_mass = (
+                    f"{g['mass_g']:.0f} ± {g['mass_std_g']:.0f} g"
+                    if g["has_volume"] else ""
+                )
+                portion_volume = (
+                    f"{g['volume_cm3']:.0f} cm³"
+                    if g["has_volume"] else ""
+                )
+                row_item = {
+                    "name": g["display_name"],
+                    "class_name": g["class_name"],
+                    "count": g["count"],
+                    "serving": g_serving,
+                    "conf": g["conf"],
+                    "nutrition": {k: g_nutr.get(k) for k in _NUTRIENT_ORDER},
+                    "mass": portion_mass,
+                    "volume": portion_volume,
+                    "method": g["estimation_method"],
+                    "bbox": g["parts"][0].get("bbox") if g["count"] == 1 else None,
+                }
+                if g["count"] > 1:
+                    row_item["parts"] = [
+                        {
+                            "instance_idx": idx_p,
+                            "conf": p["conf"],
+                            "serving": ui.vi_serving(p["serving"]),
+                            "mass": f"{p['mass_g']:.0f} ± {p['mass_std_g']:.0f} g" if p["has_volume"] else "",
+                            "volume": f"{p['volume_cm3']:.0f} cm³" if p["has_volume"] else "",
+                            "nutrition": {k: p["nutrition"].get(k) for k in _NUTRIENT_ORDER},
+                            "calories": p["nutrition"].get("Calories"),
+                            "method": p["estimation_method"],
+                            "bbox": p.get("bbox"),
+                        }
+                        for idx_p, p in enumerate(g["parts"], 1)
+                    ]
+                if g.get("contained_ingredients"):
+                    row_item["contained_ingredients"] = g["contained_ingredients"]
+                nutrition_data.append(row_item)
 
             # ── FoodSAM ingredient extras (không có YOLO box) ──
             # Group per-class at PRESENTATION level only; totals stay the sum
@@ -1050,7 +1587,11 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
             time_html = ui.time_note_html(
                 yolo_s=yolo_time_s,
                 pipeline_s=volume_time_s,
-                backend_label=("FoodSAM" if seg_backend == "foodsam" else "SAM2")
+                backend_label=(
+                    "FoodSAM" if seg_backend == "foodsam"
+                    else "MobileSAM" if seg_backend == "mobilesam"
+                    else "SAM2"
+                )
                 if volume_time_s is not None else None,
             )
             total_nutrition_placeholder.markdown(
@@ -1111,33 +1652,62 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
                     st.markdown(card_html, unsafe_allow_html=True)
 
             # ── Tải xuống: ảnh / CSV / JSON ──
-            csv_headers = ["Tên món", "Khẩu phần", "Tin cậy (%)", "Calo (kcal)", "Protein (g)",
-                           "Carb (g)", "Chất béo (g)", "Bão hòa (g)", "Đường (g)", "Muối (g)",
-                           "Khối lượng (g)", "Thể tích (cm³)", "Phương pháp ước lượng"]
+            # CSV xuất cả dòng tổng hợp nhóm ("group"/"single") lẫn dòng chi tiết từng
+            # detection ("instance") khi một lớp có >=2 vùng để bảo toàn khả năng truy vết.
+            csv_headers = ["Loại dòng", "Nhóm món", "Tên món", "Khẩu phần", "Tin cậy (%)",
+                           "Calo (kcal)", "Protein (g)", "Carb (g)", "Chất béo (g)",
+                           "Bão hòa (g)", "Đường (g)", "Muối (g)",
+                           "Khối lượng (g)", "Thể tích (cm³)", "Phương pháp ước lượng",
+                           "Bbox (x1,y1,x2,y2)"]
             with tempfile.NamedTemporaryFile(delete=False, suffix='.csv', dir=tempfile.gettempdir()) as csv_file:
                 csv_filename = csv_file.name
             with open(csv_filename, mode='w', newline='', encoding='utf-8-sig') as file:
                 writer = csv.writer(file)
                 writer.writerow(csv_headers)
-                for d in nutrition_data:
+                for grp_idx, d in enumerate(nutrition_data, 1):
                     n = d["nutrition"]
-                    writer.writerow([d["name"], d["serving"], d["conf"],
+                    parts = d.get("parts") or []
+                    row_type = "group" if len(parts) > 1 else "single"
+                    grp_id = f"G{grp_idx}:{d.get('class_name') or d['name']}"
+                    bbox_str = ",".join(str(v) for v in d["bbox"]) if d.get("bbox") else ""
+                    writer.writerow([row_type, grp_id, d["name"], d["serving"], d["conf"],
                                      n["Calories"], n["Protein"], n["Carbs"], n["Fat"],
                                      n["Saturates"], n["Sugar"], n["Salt"],
-                                     d["mass"], d["volume"], d["method"]])
+                                     d["mass"], d["volume"], d["method"], bbox_str])
+                    for p in parts:
+                        pn = p.get("nutrition") or {}
+                        pb = ",".join(str(v) for v in p["bbox"]) if p.get("bbox") else ""
+                        writer.writerow(["instance", grp_id,
+                                         f"{d.get('class_name') or d['name']} #{p.get('instance_idx', '')}",
+                                         p.get("serving", ""), p.get("conf", ""),
+                                         pn.get("Calories"), pn.get("Protein"), pn.get("Carbs"),
+                                         pn.get("Fat"), pn.get("Saturates"), pn.get("Sugar"),
+                                         pn.get("Salt"), p.get("mass", ""), p.get("volume", ""),
+                                         p.get("method", ""), pb])
+                    for ci in (d.get("contained_ingredients") or []):
+                        cb = ",".join(str(v) for v in ci["bbox"]) if ci.get("bbox") else ""
+                        writer.writerow(["contained", grp_id,
+                                         ci["class_name"],
+                                         f"đã tính gộp trong món cha (containment={ci['containment']:.0%})",
+                                         ci.get("conf", ""),
+                                         "", "", "", "", "", "", "",
+                                         "", "", "contained_in_parent", cb])
             with open(csv_filename, 'rb') as file:
                 the_csv = file.read()
 
             count_dict_names = {}
-            for object_type, count in count_dict.items():
-                count_dict_names[class_names[object_type]["name"]] = count
+            for active_e in active_yolo_entries:
+                cn = active_e["class_name"]
+                count_dict_names[cn] = count_dict_names.get(cn, 0) + 1
+            for extra_cn, extra_g in extras_grouped.items():
+                count_dict_names[extra_cn] = count_dict_names.get(extra_cn, 0) + extra_g["count"]
 
             json_payload = {
                 "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
                 "profile": st.session_state.get("user_profile"),
                 "daily_targets": st.session_state.get("user_rda"),
                 "seg_backend": st.session_state.get("seg_backend", "sam2"),
-                "scale_source": volume_result.scale_result.scale_source if volume_result else None,
+                "scale_source": effective_scale_source,
                 "total_nutrition": total_nutrition,
                 "total_nutrition_std": total_nutrition_std,
                 "items": nutrition_data,
@@ -1412,6 +1982,435 @@ def predict_with_dual_preresize(model, pil_image, conf, imgsz=640,
     return [merged]
 
 
+def _box_iou_xyxy(a, b) -> float:
+    """IoU between two [x1, y1, x2, y2] bounding boxes."""
+    ix1 = max(float(a[0]), float(b[0]))
+    iy1 = max(float(a[1]), float(b[1]))
+    ix2 = min(float(a[2]), float(b[2]))
+    iy2 = min(float(a[3]), float(b[3]))
+    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+    if inter <= 0.0:
+        return 0.0
+    area_a = max(0.0, float(a[2]) - float(a[0])) * max(0.0, float(a[3]) - float(a[1]))
+    area_b = max(0.0, float(b[2]) - float(b[0])) * max(0.0, float(b[3]) - float(b[1]))
+    denom = area_a + area_b - inter
+    return inter / denom if denom > 0.0 else 0.0
+
+
+def predict_with_ensemble(model_v10, pil_image, conf, model_v26=None, imgsz=640,
+                          iou_match_thr=0.50, add_unmatched_conf=None,
+                          suppress_cross_class=None, suppress_cross_class_iou=None):
+    """Zero-parameter dual-model detection fusion (YOLOv10b + YOLO26m ONNX).
+
+    Both models are independently trained on VietFood67. Fusion rule:
+      1. Run dual-preresize on YOLOv10b and YOLO26m ONNX at the same `conf`.
+      2. Greedily match overlapping boxes (IoU >= 0.50): keep YOLOv10b box
+         geometry and select the higher-confidence class label (`maxconf`).
+      3. Append unmatched YOLO26m ONNX boxes with confidence >= `add_unmatched_conf`
+         (defaults to `conf`) to recover missed dishes / 0-box frames.
+      4. Apply cross-class duplicate suppression to prevent double-counting.
+    """
+    res_v10_list = predict_with_dual_preresize(
+        model_v10, pil_image, conf, imgsz=imgsz,
+        suppress_cross_class=suppress_cross_class,
+        suppress_cross_class_iou=suppress_cross_class_iou,
+    )
+    if model_v26 is None:
+        return res_v10_list
+
+    res_v26_list = predict_with_dual_preresize(
+        model_v26, pil_image, conf, imgsz=imgsz,
+        suppress_cross_class=suppress_cross_class,
+        suppress_cross_class_iou=suppress_cross_class_iou,
+    )
+    r10 = res_v10_list[0]
+    r26 = res_v26_list[0]
+
+    def _to_np(res):
+        d = res.boxes.data if res.boxes is not None else None
+        if d is None or len(d) == 0:
+            return np.zeros((0, 6), dtype=np.float32)
+        return d.cpu().numpy() if hasattr(d, "cpu") else np.asarray(d, dtype=np.float32)
+
+    d10 = _to_np(r10)
+    d26 = _to_np(r26)
+    add_thr = float(conf if add_unmatched_conf is None else add_unmatched_conf)
+
+    # Greedy 1-to-1 box matching (IoU >= iou_match_thr)
+    pairs = []
+    for i in range(len(d10)):
+        for j in range(len(d26)):
+            iou = _box_iou_xyxy(d10[i, :4], d26[j, :4])
+            if iou >= iou_match_thr:
+                pairs.append((iou, i, j))
+    pairs.sort(reverse=True)
+    used_i, used_j = set(), set()
+    match_j_for_i = {}
+    for _, i, j in pairs:
+        if i not in used_i and j not in used_j:
+            used_i.add(i)
+            used_j.add(j)
+            match_j_for_i[i] = j
+
+    fused_rows = []
+    for i in range(len(d10)):
+        row = d10[i].copy()
+        if i in match_j_for_i:
+            b = d26[match_j_for_i[i]]
+            if b[4] > row[4]:
+                row[4] = b[4]
+                row[5] = b[5]
+        fused_rows.append(row)
+
+    for j in range(len(d26)):
+        if j not in used_j and d26[j, 4] >= add_thr:
+            fused_rows.append(d26[j].copy())
+
+    cross_records = list(getattr(r10, "suppressed_cross_class", []) or [])
+    if fused_rows:
+        arr = np.stack(fused_rows, axis=0).astype(np.float32)
+        enabled, thr = suppress_cross_class, suppress_cross_class_iou
+        if enabled is None or thr is None:
+            import pipeline_config as _pc
+            if enabled is None:
+                enabled = bool(getattr(_pc, "CROSS_CLASS_SUPPRESS_ENABLED", True))
+            if thr is None:
+                thr = float(getattr(_pc, "CROSS_CLASS_SUPPRESS_IOU", 0.70))
+        if enabled and thr > 0 and len(arr) > 1:
+            keep_sub, extra_cross = _suppress_cross_class_duplicates(
+                arr[:, :4], arr[:, 4], arr[:, 5], thr)
+            arr = arr[keep_sub]
+            cross_records.extend(extra_cross)
+        boxes6 = torch.from_numpy(arr)
+    else:
+        boxes6 = torch.zeros((0, 6), dtype=torch.float32)
+
+    merged = Results(orig_img=r10.orig_img, path=r10.path, names=r10.names,
+                     boxes=boxes6, speed=r10.speed)
+    merged.suppressed_cross_class = cross_records
+    return [merged]
+
+
+def _run_detector_for_image(model, pil_image, conf):
+    """Dispatch to dual-model Ensemble when enabled in session_state, else YOLOv10b."""
+    if st.session_state.get("use_yolo_ensemble", False):
+        model_v26 = load_yolo26_onnx_model()
+        if model_v26 is not None:
+            return predict_with_ensemble(model, pil_image, conf, model_v26=model_v26)
+    return predict_with_dual_preresize(model, pil_image, conf)
+
+
+def detect_multi_view_images(conf, uploaded_files, model):
+    """Multi-View Median Fusion across 2-5 photos of the same meal (zero parameters).
+
+    Runs the exact single-image detection + volume pipeline on each view, then
+    aggregates meal mass and per-dish consensus masses via median across views
+    to suppress viewpoint depth variance and single-view detection outliers.
+    """
+    if not uploaded_files or len(uploaded_files) < 2:
+        st.info("📐 Hãy tải lên ít nhất **2 ảnh** (khuyến nghị **3 góc chụp khác nhau**) của cùng một bữa ăn có đặt marker ArUco 30 mm.")
+        return
+
+    # Preview thumbnails
+    st.markdown(f"**🖼️ Đã tải lên {len(uploaded_files)} góc chụp:**")
+    prev_cols = st.columns(min(len(uploaded_files), 5), gap="small")
+    upright_imgs = []
+    for idx, uf in enumerate(uploaded_files):
+        img = ImageOps.exif_transpose(Image.open(uf))
+        upright_imgs.append((getattr(uf, "name", f"view_{idx+1}.jpg"), img))
+        with prev_cols[idx % len(prev_cols)]:
+            st.image(img, caption=f"Góc {idx + 1}", width="stretch")
+
+    run_btn = st.button("🔍 Phân tích đa góc chụp (Multi-View Median)", type="primary", width="stretch")
+    if not run_btn:
+        return
+
+    import volume_integration
+    import pipeline_config as _pc
+
+    seg_backend = st.session_state.get(
+        "seg_backend", getattr(_pc, "SEGMENTATION_BACKEND", "mobilesam")
+    )
+    use_ensemble = bool(st.session_state.get("use_yolo_ensemble", False))
+    det_label = "Ensemble (YOLOv10b + YOLO26m ONNX)" if use_ensemble else "YOLOv10b"
+
+    view_records = []
+    progress_bar = st.progress(0, text="Đang phân tích từng góc chụp...")
+    t_all_start = time.time()
+
+    for idx, (fname, pil_img) in enumerate(upright_imgs):
+        progress_bar.progress(
+            idx / float(len(upright_imgs)),
+            text=f"Đang xử lý Góc {idx + 1}/{len(upright_imgs)} ({fname})...",
+        )
+        vol_src = pil_img.copy()
+        vol_src.thumbnail((2000, 2000))
+        bbox_scale = (
+            float(vol_src.width) / float(pil_img.width),
+            float(vol_src.height) / float(pil_img.height),
+        )
+
+        t0 = time.time()
+        detected = _run_detector_for_image(model, pil_img, conf)
+        t_det = time.time() - t0
+
+        boxes = detected[0].boxes
+        annot_bgr = detected[0].plot()[:, :, ::-1]
+
+        volume_result = None
+        volume_estimations = []
+        suppressed_dishes = []
+        effective_scale = None
+        t_vol = 0.0
+        if boxes is not None and len(boxes) > 0 and volume_integration.volume_pipeline_available(seg_backend):
+            t1 = time.time()
+            try:
+                v_dets = volume_integration.extract_yolo_detections(
+                    detected, class_names, bbox_scale=bbox_scale, min_confidence=0.0
+                )
+                volume_result = volume_integration.estimate_nutrition_volume(
+                    vol_src, v_dets, fname, backend=seg_backend
+                )
+            except Exception as e:
+                print(f"[MultiView] Volume error on view {idx + 1}: {e}")
+                volume_result = None
+            t_vol = time.time() - t1
+            if volume_result is not None:
+                effective_scale, volume_estimations, suppressed_dishes = _resolve_ui_scale_mode(volume_result)
+
+        # Build per-view raw entries (reusing exact containment absorption)
+        sx, sy = bbox_scale
+        raw_entries = []
+        if boxes is not None:
+            for b in boxes:
+                cid = int(b.cls[0].item())
+                if cid < 0 or cid >= len(class_names):
+                    continue
+                cname = class_names[cid]["name"]
+                if cname == "Con nguoi (Human)":
+                    continue
+                c_conf = int(round(float(b.conf[0].item()) * 100))
+                bx = b.xyxy[0].cpu().numpy().tolist() if hasattr(b.xyxy[0], "cpu") else list(b.xyxy[0])
+                sbx = [bx[0] * sx, bx[1] * sy, bx[2] * sx, bx[3] * sy]
+                if _match_suppressed_dish(suppressed_dishes, sbx) is not None:
+                    continue
+                vol_est = _find_volume_estimation(volume_estimations, sbx)
+                if vol_est is not None:
+                    mass_g = float(vol_est.mass_g)
+                    vol_cm3 = float(vol_est.volume_cm3)
+                    nutr = dict(vol_est.nutrition)
+                    has_vol = True
+                else:
+                    ref_n = class_names[cid].get("nutrition") or {}
+                    mass_g = float(class_names[cid].get("serving_size_g", 0.0) or 0.0)
+                    vol_cm3 = None
+                    nutr = dict(ref_n)
+                    has_vol = False
+                raw_entries.append({
+                    "class_id": cid,
+                    "class_name": cname,
+                    "conf": c_conf,
+                    "bbox": sbx,
+                    "has_volume": has_vol,
+                    "mass_g": mass_g,
+                    "volume_cm3": vol_cm3,
+                    "nutrition": nutr,
+                })
+
+        active_entries = _absorb_contained_ingredients(raw_entries)
+        per_class_mass = {}
+        per_class_vol = {}
+        per_class_conf = {}
+        view_nutr = _new_total_nutrition()
+        view_total_mass = 0.0
+        for e in active_entries:
+            cn = e["class_name"]
+            per_class_mass[cn] = per_class_mass.get(cn, 0.0) + float(e["mass_g"] or 0.0)
+            if e["has_volume"] and e["volume_cm3"] is not None:
+                per_class_vol[cn] = per_class_vol.get(cn, 0.0) + float(e["volume_cm3"])
+            per_class_conf[cn] = max(per_class_conf.get(cn, 0), int(e["conf"]))
+            view_total_mass += float(e["mass_g"] or 0.0)
+            for k in view_nutr:
+                if e["nutrition"].get(k) is not None:
+                    view_nutr[k] += float(e["nutrition"][k])
+
+        view_records.append({
+            "view_idx": idx + 1,
+            "file_name": fname,
+            "annotated_rgb": annot_bgr,
+            "scale_source": effective_scale or "reference_serving_fallback",
+            "total_mass_g": round(view_total_mass, 1),
+            "total_calories": round(view_nutr["Calories"], 1),
+            "per_class_mass": per_class_mass,
+            "per_class_vol": per_class_vol,
+            "per_class_conf": per_class_conf,
+            "nutrition": {k: round(v, 2) for k, v in view_nutr.items()},
+            "n_dishes": len(active_entries),
+            "time_s": round(t_det + t_vol, 2),
+        })
+
+    progress_bar.progress(1.0, text=f"Hoàn tất phân tích {len(upright_imgs)} góc chụp!")
+    total_elapsed_s = round(time.time() - t_all_start, 2)
+
+    # ── Zero-Parameter Multi-View Median Aggregation ──
+    n_views = len(view_records)
+    # 1. Meal-level total mass median across all views (matches evaluated E2E multi-view median)
+    view_masses = [vr["total_mass_g"] for vr in view_records]
+    median_meal_mass = float(np.median(view_masses))
+    spread_meal_mass = float(np.max(view_masses) - np.min(view_masses)) if len(view_masses) > 1 else 0.0
+    cv_meal_pct = (
+        (float(np.std(view_masses)) / float(np.mean(view_masses)) * 100.0)
+        if np.mean(view_masses) > 0 else 0.0
+    )
+
+    # 2. Per-dish consensus (majority vote >= ceil(N/2) views to reject single-view FP outliers)
+    class_lookup = {c["name"]: c for c in class_names}
+    appearances = {}
+    for vr in view_records:
+        for cn, mg in vr["per_class_mass"].items():
+            appearances.setdefault(cn, []).append((mg, vr["per_class_vol"].get(cn), vr["per_class_conf"].get(cn, 0)))
+
+    min_votes = max(1, (n_views + 1) // 2)
+    consensus_classes = [cn for cn, vals in appearances.items() if len(vals) >= min_votes]
+    rejected_outliers = [cn for cn, vals in appearances.items() if len(vals) < min_votes]
+    if not consensus_classes and appearances:
+        consensus_classes = list(appearances.keys())
+        rejected_outliers = []
+
+    consensus_items = []
+    total_nutrition = _new_total_nutrition()
+    # Include micronutrients for rule engine facts JSON
+    full_12_nutrients = {
+        "Calories": 0.0, "Protein": 0.0, "Fat": 0.0, "Carbs": 0.0,
+        "Saturates": 0.0, "Sugar": 0.0, "Salt": 0.0, "Sodium": 0.0,
+        "Calcium": 0.0, "Iron": 0.0, "Zinc": 0.0, "Cholesterol": 0.0,
+    }
+
+    for cn in consensus_classes:
+        vals = appearances[cn]
+        med_mass = round(float(np.median([v[0] for v in vals])), 1)
+        vols = [v[1] for v in vals if v[1] is not None]
+        med_vol = round(float(np.median(vols)), 1) if vols else None
+        avg_conf = int(round(float(np.mean([v[2] for v in vals]))))
+        c_info = class_lookup.get(cn, {})
+        n_100 = c_info.get("nutrition_per_100g") or {}
+        if n_100 and med_mass > 0:
+            item_nutr = {k: round(float(v) * (med_mass / 100.0), 2) for k, v in n_100.items()}
+        else:
+            item_nutr = dict(c_info.get("nutrition") or {})
+        for k in total_nutrition:
+            total_nutrition[k] += float(item_nutr.get(k, 0.0) or 0.0)
+        for k in full_12_nutrients:
+            full_12_nutrients[k] += float(item_nutr.get(k, 0.0) or 0.0)
+        consensus_items.append({
+            "name": cn,
+            "votes": f"{len(vals)}/{n_views} góc",
+            "conf": avg_conf,
+            "mass_g": med_mass,
+            "volume_cm3": med_vol,
+            "nutrition": item_nutr,
+        })
+
+    total_nutrition = {k: round(v, 2) for k, v in total_nutrition.items()}
+    full_12_nutrients = {k: round(v, 2) for k, v in full_12_nutrients.items()}
+
+    # ── Render Results ──
+    st.success(
+        f"✅ Hoàn tất **Multi-View Median ({n_views} góc chụp)** · Bộ phát hiện: **{det_label}** · "
+        f"Tổng thời gian: **{total_elapsed_s:.1f}s**"
+    )
+
+    # Annotated per-view gallery
+    st.markdown('<div class="section-title">📸 Ảnh nhận diện theo từng góc chụp</div>', unsafe_allow_html=True)
+    gal_cols = st.columns(min(n_views, 4), gap="small")
+    for idx, vr in enumerate(view_records):
+        with gal_cols[idx % len(gal_cols)]:
+            st.image(
+                vr["annotated_rgb"],
+                caption=f"Góc {vr['view_idx']}: {vr['total_mass_g']:.0f} g · {vr['total_calories']:.0f} kcal ({vr['scale_source']})",
+                width="stretch",
+            )
+
+    # Summary KPIs
+    st.markdown(ui.divider_dot("Kết quả tổng hợp đa góc chụp (Trung vị — 0 tham số)"), unsafe_allow_html=True)
+    st.markdown(ui.kpi_row([
+        ui.kpi_card("Tổng khối lượng (Trung vị)", f"{median_meal_mass:.1f}", unit="g",
+                    sub=f"Dao động {spread_meal_mass:.0f} g · CV {cv_meal_pct:.1f}%", icon="⚖️", accent="amber"),
+        ui.kpi_card("Tổng năng lượng", f"{total_nutrition['Calories']:.1f}", unit="kcal",
+                    sub=f"Từ {len(consensus_items)} món đồng thuận", icon="🔥", accent="red"),
+        ui.kpi_card("Số góc hợp nhất", f"{n_views}", unit="góc",
+                    sub=f"Lọc {len(rejected_outliers)} nhiễu đơn góc", icon="📐", accent="teal"),
+    ]), unsafe_allow_html=True)
+    st.markdown(_totals_kpi_row(total_nutrition), unsafe_allow_html=True)
+
+    # Consensus dish table
+    if consensus_items:
+        st.markdown('<div class="section-title">🍽️ Chi tiết từng món (Trung vị đa góc)</div>', unsafe_allow_html=True)
+        df_cons = pd.DataFrame([
+            {
+                "Món ăn": it["name"],
+                "Xuất hiện": it["votes"],
+                "Tin cậy TB (%)": it["conf"],
+                "Khối lượng trung vị (g)": it["mass_g"],
+                "Thể tích trung vị (cm³)": it["volume_cm3"] if it["volume_cm3"] is not None else "—",
+                "Calo (kcal)": it["nutrition"].get("Calories", 0),
+                "Protein (g)": it["nutrition"].get("Protein", 0),
+                "Carb (g)": it["nutrition"].get("Carbs", 0),
+                "Chất béo (g)": it["nutrition"].get("Fat", 0),
+                "Muối (g)": it["nutrition"].get("Salt", 0),
+            }
+            for it in consensus_items
+        ])
+        st.dataframe(df_cons, width="stretch", hide_index=True)
+
+    if rejected_outliers:
+        st.caption(f"🛡️ Bộ lọc đa số (≥ {min_votes}/{n_views} góc) đã loại bỏ phát hiện đơn góc có khả năng nhiễu: {', '.join(rejected_outliers)}.")
+
+    # Per-view breakdown table
+    with st.expander("📊 Đối chiếu chi tiết từng góc chụp"):
+        df_views = pd.DataFrame([
+            {
+                "Góc chụp": f"Góc {vr['view_idx']} ({vr['file_name']})",
+                "Nguồn tỷ lệ": vr["scale_source"],
+                "Số món": vr["n_dishes"],
+                "Tổng khối lượng (g)": vr["total_mass_g"],
+                "Tổng Calo (kcal)": vr["total_calories"],
+                "Thời gian (s)": vr["time_s"],
+            }
+            for vr in view_records
+        ])
+        st.dataframe(df_views, width="stretch", hide_index=True)
+
+    # Export JSON
+    mv_payload = {
+        "mode": "multi_view_median",
+        "detector": det_label,
+        "seg_backend": seg_backend,
+        "n_views": n_views,
+        "median_meal_mass_g": round(median_meal_mass, 1),
+        "view_cv_pct": round(cv_meal_pct, 2),
+        "consensus_items": consensus_items,
+        "rejected_single_view_outliers": rejected_outliers,
+        "total_nutrition": full_12_nutrients,
+        "per_view_summary": [
+            {k: v for k, v in vr.items() if k != "annotated_rgb"} for vr in view_records
+        ],
+    }
+    st.download_button(
+        label="🧾 Tải báo cáo Multi-View (JSON)",
+        data=json.dumps(mv_payload, ensure_ascii=False, indent=2).encode("utf-8"),
+        mime="application/json",
+        file_name=f"multiview_{datetime.datetime.now().strftime('%d-%m-%Y_%H%M')}.json",
+        width="stretch",
+    )
+
+    st.divider()
+    count_dict_names = {it["name"]: 1 for it in consensus_items}
+    st.session_state.last_detected_dishes = count_dict_names
+    st.session_state.last_total_nutrition = full_12_nutrients
+    generate_nutrition_advice(count_dict_names, full_12_nutrients)
+
+
 def detect_image(conf, uploaded_file, model, url=False):
         if "button_clicked" not in st.session_state:
             st.session_state.button_clicked = False
@@ -1480,7 +2479,7 @@ def detect_image(conf, uploaded_file, model, url=False):
         if st.session_state.button_clicked and not reset_button:
             with st.spinner("Đang phân tích món ăn..."):
                 t_yolo_start = time.time()
-                detected_image = predict_with_dual_preresize(model, uploaded_image, conf)
+                detected_image = _run_detector_for_image(model, uploaded_image, conf)
                 yolo_time_s = time.time() - t_yolo_start
                 image_path = getattr(uploaded_file, "name", None) if not isinstance(uploaded_file, str) else None
                 detect_image_result(detected_image, model,

@@ -159,6 +159,7 @@ scratch/bench_cache_full/
 scratch/bench_cache_pilot/
 scratch/bench_cache_v2/*.npz
 scratch/bench_cache_v2/depth_ctx/
+scratch/exp_mobilesam_audit/cache_cfg_*/
 scratch/full_vis/
 scratch/pilot_vis/
 scratch/all_math_ch3_output.txt
