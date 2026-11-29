@@ -160,14 +160,14 @@
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BanhXeo\BanhXeo-Rau-BanhTrang1(3).jpg", Rau: 1 - 188.4, BanhXeo: 1 - 292.5, BanhTrang: 1 - 21.0;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BanhXeo\BanhXeo-Rau-BanhTrang1(4).jpg", BanhTrang: 1 - 21.0, BanhXeo: 1 - 292.5, Rau: 1 - 188.4;
 
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(1).jpg", Banh mi: 1 - 56.9, Rau: 1 - 53.3, BoKho: 1 - 444.0;
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(2).jpg", Banh mi: 1 - 56.9, Rau: 1 - 53.3, BoKho: 1 - 444.0;
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(3).jpg", Banh mi: 1 - 56.9, Rau: 1 - 53.3, BoKho: 1 - 444.0;
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(4).jpg", BoKho: 1 - 444.0, Rau: 1 - 53.3, Banh mi: 1 - 56.9;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(1).jpg", Banh mi: 1 - 56.9, Rau: 1 - 93.3, BoKho: 1 - 444.0;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(2).jpg", Banh mi: 1 - 56.9, Rau: 1 - 93.3, BoKho: 1 - 444.0;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(3).jpg", Banh mi: 1 - 56.9, Rau: 1 - 93.3, BoKho: 1 - 444.0;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho1(4).jpg", BoKho: 1 - 444.0, Rau: 1 - 93.3, Banh mi: 1 - 56.9;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho2(1).jpg", BoKho: 1 - 444.0, Banh mi: 1 - 56.9;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho2(2).jpg", Banh mi: 1 - 56.9, BoKho: 1 - 444.0;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho2(3).jpg", BoKho: 1 - 444.0, Rau: 1 - 53.3, Banh mi: 1 - 56.9;
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho2(4).jpg", Rau: 1 - 53.3, Banh mi: 1 - 56.9, BoKho: 1 - 444.0;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoKho\BoKho2(4).jpg", Rau: 1 - 93.3, Banh mi: 1 - 56.9, BoKho: 1 - 444.0;
 
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoLaLot\BoLaLot1(1).jpg", BoLaLot: 1 - 156.7;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BoLaLot\BoLaLot1(2).jpg", BoLaLot: 2 - 156.7;
@@ -203,9 +203,9 @@
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\bun1(1).jpg", Bun: 1 - 323.4;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\bun1(2).jpg", Bun: 1 - 323.4;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\BunCha1(1).jpg", BunCha: 1 - 329.4, Bun: 1 - 323.4;
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\BunCha2(1).jpg", Bun: 1 - 323.4, BunCha: 1 - 329.4, Rau: 1 - 65.6;
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\BunCha2(2).jpg", BunCha: 1 - 329.4, Bun: 1 - 323.4, Rau: 1 - 65.6;
-"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\BunCha2(3).jpg", Rau: 1 - 65.6, Bun: 1 - 323.4, BunCha: 1 - 329.4;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\BunCha2(1).jpg", Bun: 1 - 323.4, BunCha: 1 - 329.4, Rau: 1 - 95.6;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\BunCha2(2).jpg", BunCha: 1 - 329.4, Bun: 1 - 323.4, Rau: 1 - 95.6;
+"D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\BunCha2(3).jpg", Rau: 1 - 95.6, Bun: 1 - 323.4, BunCha: 1 - 329.4;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\DoChua1(3).jpg", BunCha: 1 - 329.4;
 "D:\Document\Year4_Semester1\KhoaLuanTotNghiep\FoodImage\BunCha\DoChua1(4).jpg", Bun: 1 - 323.4;
 

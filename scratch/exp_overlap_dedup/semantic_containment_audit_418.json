@@ -1,0 +1,121 @@
+{
+  "total_images": 418,
+  "triggered_count": 14,
+  "cases": [
+    {
+      "file_name": "Bun Dau 1.jpg",
+      "raw_count": 3,
+      "active_count": 2,
+      "absorbed": [
+        "Bun (94%) -> Bun dau (46%) [cont=0.99]"
+      ]
+    },
+    {
+      "file_name": "Bun Dau 2.jpg",
+      "raw_count": 3,
+      "active_count": 2,
+      "absorbed": [
+        "Bun (94%) -> Bun dau (39%) [cont=1.00]"
+      ]
+    },
+    {
+      "file_name": "Bun Dau 3.jpg",
+      "raw_count": 4,
+      "active_count": 3,
+      "absorbed": [
+        "Bun (89%) -> Bun dau (39%) [cont=1.00]"
+      ]
+    },
+    {
+      "file_name": "Bun Dau 4.jpg",
+      "raw_count": 3,
+      "active_count": 2,
+      "absorbed": [
+        "Bun (90%) -> Bun dau (33%) [cont=1.00]"
+      ]
+    },
+    {
+      "file_name": "Bun Dau 6.jpg",
+      "raw_count": 3,
+      "active_count": 1,
+      "absorbed": [
+        "Bun (89%) -> Bun dau (34%) [cont=1.00]",
+        "Dau hu (36%) -> Bun dau (34%) [cont=0.98]"
+      ]
+    },
+    {
+      "file_name": "BunMam(4).jpg",
+      "raw_count": 3,
+      "active_count": 2,
+      "absorbed": [
+        "Heo quay (44%) -> Bun mam (99%) [cont=1.00]"
+      ]
+    },
+    {
+      "file_name": "BunMam(5).jpg",
+      "raw_count": 2,
+      "active_count": 1,
+      "absorbed": [
+        "Ca chua (30%) -> Bun mam (98%) [cont=1.00]"
+      ]
+    },
+    {
+      "file_name": "BunMam(6).jpg",
+      "raw_count": 3,
+      "active_count": 2,
+      "absorbed": [
+        "Heo quay (61%) -> Bun mam (98%) [cont=1.00]"
+      ]
+    },
+    {
+      "file_name": "HomeCook14 (2).jpg",
+      "raw_count": 3,
+      "active_count": 1,
+      "absorbed": [
+        "Com (37%) -> Com tam (59%) [cont=1.00]",
+        "Thit nuong (83%) -> Com tam (59%) [cont=0.89]"
+      ]
+    },
+    {
+      "file_name": "HomeCook14 (7).jpg",
+      "raw_count": 2,
+      "active_count": 1,
+      "absorbed": [
+        "Cha (79%) -> Com tam (63%) [cont=0.97]"
+      ]
+    },
+    {
+      "file_name": "HomeCook14 (8).jpg",
+      "raw_count": 2,
+      "active_count": 1,
+      "absorbed": [
+        "Cha (83%) -> Xoi (54%) [cont=0.98]"
+      ]
+    },
+    {
+      "file_name": "IMG_20260927_134227.jpg",
+      "raw_count": 3,
+      "active_count": 1,
+      "absorbed": [
+        "Com (81%) -> Com tam (95%) [cont=0.98]",
+        "Thit ga (40%) -> Com tam (95%) [cont=0.99]"
+      ]
+    },
+    {
+      "file_name": "IMG_20260927_134244.jpg",
+      "raw_count": 2,
+      "active_count": 1,
+      "absorbed": [
+        "Com (75%) -> Com tam (88%) [cont=1.00]"
+      ]
+    },
+    {
+      "file_name": "ThitGaChien (3).jpg",
+      "raw_count": 2,
+      "active_count": 1,
+      "absorbed": [
+        "Thit nuong (50%) -> Com tam (79%) [cont=1.00]"
+      ]
+    }
+  ]
+}

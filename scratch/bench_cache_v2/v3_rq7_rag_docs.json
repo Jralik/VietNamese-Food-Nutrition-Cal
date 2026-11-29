@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "db0913a3-e6d2-59b4-a7d6-cefeabfdc3b9",
+    "text": "Món ăn: Banh canh (Vietnamese thick noodle soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 337.5 kcal\n- Protein: 17.1 g\n- Chất béo (Fat): 11.25 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.7 g  [Trung bình (Yellow)]\n- Đường (Sugar): 3.6 g  [Thấp (Green)]\n- Muối (Salt): 2.7 g  [Cao (Red)]\n- Natri (Sodium): 111 mg\n- Chỉ số mật độ Protein (Protein Density): 5.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 75 kcal, protein 3.8 g, chất béo 2.5 g, tinh bột 9.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh canh (Vietnamese thick noodle soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "e4217980-a399-54f8-b311-4dac94f8537d",
+    "text": "Món ăn: Banh chung (Square sticky rice cake)\nKhẩu phần: reference serving (200 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 390 kcal\n- Protein: 9 g\n- Chất béo (Fat): 7.6 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.4 g  [Trung bình (Yellow)]\n- Đường (Sugar): 0.6 g  [Thấp (Green)]\n- Muối (Salt): 0.8 g  [Trung bình (Yellow)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 2.3% (protein/calorie ratio)\n\nTham chiếu per-100g: 195 kcal, protein 4.5 g, chất béo 3.8 g, tinh bột 36 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh chung (Square sticky rice cake)",
+      "serving": "reference serving (200 g)"
+    }
+  },
+  {
+    "id": "83c92b8b-6b43-55cd-bbb8-e7156142b745",
+    "text": "Món ăn: Banh cuon (Rolled rice pancake)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 187.5 kcal\n- Protein: 5.25 g\n- Chất béo (Fat): 6 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.5 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.2 g  [Thấp (Green)]\n- Muối (Salt): 0.75 g  [Trung bình (Yellow)]\n- Natri (Sodium): 13 mg\n- Chỉ số mật độ Protein (Protein Density): 2.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 125 kcal, protein 3.5 g, chất béo 4 g, tinh bột 18 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh cuon (Rolled rice pancake)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "caaf3a1b-0b17-5e0e-afb0-cadaf4a08af4",
+    "text": "Món ăn: Banh khot (Mini savory pancakes)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 292.5 kcal\n- Protein: 6 g\n- Chất béo (Fat): 14.25 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3 g  [Trung bình (Yellow)]\n- Đường (Sugar): 2.7 g  [Thấp (Green)]\n- Muối (Salt): 1.05 g  [Trung bình (Yellow)]\n- Natri (Sodium): 276 mg\n- Chỉ số mật độ Protein (Protein Density): 2.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 195 kcal, protein 4 g, chất béo 9.5 g, tinh bột 23.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Tài liệu khoa học thực phẩm (fallback). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "literature_fallback",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh khot (Mini savory pancakes)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "c09aaf98-9f0a-57f2-932f-ba6d4904f7c5",
+    "text": "Món ăn: Banh mi (Vietnamese baguette sandwich)\nKhẩu phần: reference serving (200 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 530 kcal\n- Protein: 17 g\n- Chất béo (Fat): 19.6 g  [Cao (Red)]\n- Chất béo bão hòa (Saturates): 6 g  [Cao (Red)]\n- Đường (Sugar): 6 g  [Trung bình (Yellow)]\n- Muối (Salt): 2.2 g  [Cao (Red)]\n- Natri (Sodium): 51 mg\n- Chỉ số mật độ Protein (Protein Density): 3.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 265 kcal, protein 8.5 g, chất béo 9.8 g, tinh bột 36 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh mi (Vietnamese baguette sandwich)",
+      "serving": "reference serving (200 g)"
+    }
+  },
+  {
+    "id": "6d7e4165-c627-591e-888e-159d7af09fc9",
+    "text": "Món ăn: Banh trang (Rice paper)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 335.0 kcal\n- Protein: 4.0 g\n- Chất béo (Fat): 0.2 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0.1 g  [Thấp (Green)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.2 g  [Thấp (Green)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 1.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 335.0 kcal, protein 4.0 g, chất béo 0.2 g, tinh bột 79.4 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh trang (Rice paper)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "571afd4f-eb1c-59f5-9468-908d877848dd",
+    "text": "Món ăn: Banh trang tron (Rice paper salad)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 240 kcal\n- Protein: 6 g\n- Chất béo (Fat): 9.75 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.5 g  [Trung bình (Yellow)]\n- Đường (Sugar): 3 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 128 mg\n- Chỉ số mật độ Protein (Protein Density): 2.5% (protein/calorie ratio)\n\nTham chiếu per-100g: 160 kcal, protein 4 g, chất béo 6.5 g, tinh bột 21 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh trang tron (Rice paper salad)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "96380768-8430-52e1-ad7c-8be8627f9dc0",
+    "text": "Món ăn: Banh xeo (Vietnamese sizzling pancake)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 285 kcal\n- Protein: 7.5 g\n- Chất béo (Fat): 14.25 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 4.2 g  [Trung bình (Yellow)]\n- Đường (Sugar): 2.25 g  [Thấp (Green)]\n- Muối (Salt): 1.05 g  [Trung bình (Yellow)]\n- Natri (Sodium): 412 mg\n- Chỉ số mật độ Protein (Protein Density): 2.6% (protein/calorie ratio)\n\nTham chiếu per-100g: 190 kcal, protein 5 g, chất béo 9.5 g, tinh bột 21 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh xeo (Vietnamese sizzling pancake)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "2c184801-9a91-5aa3-a2f4-fae50b098bf6",
+    "text": "Món ăn: Bo kho (Beef stew)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 172.5 kcal\n- Protein: 14.25 g\n- Chất béo (Fat): 8.7 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3.3 g  [Trung bình (Yellow)]\n- Đường (Sugar): 2.25 g  [Thấp (Green)]\n- Muối (Salt): 1.35 g  [Trung bình (Yellow)]\n- Natri (Sodium): 245 mg\n- Chỉ số mật độ Protein (Protein Density): 8.3% (protein/calorie ratio)\n\nTham chiếu per-100g: 115 kcal, protein 9.5 g, chất béo 5.8 g, tinh bột 6 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bo kho (Beef stew)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "d191cff7-9a03-53fb-bfd9-753edbc6a084",
+    "text": "Món ăn: Bo la lot (Grilled beef wrapped in betel leaves)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 262.5 kcal\n- Protein: 18 g\n- Chất béo (Fat): 16.5 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 5.25 g  [Cao (Red)]\n- Đường (Sugar): 1.8 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 1033 mg\n- Chỉ số mật độ Protein (Protein Density): 6.9% (protein/calorie ratio)\n\nTham chiếu per-100g: 175 kcal, protein 12 g, chất béo 11 g, tinh bột 5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bo la lot (Grilled beef wrapped in betel leaves)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "879f9086-e70f-57c2-85f9-fed7a44cb5cf",
+    "text": "Món ăn: Bong cai (Cauliflower)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 25 kcal\n- Protein: 2 g\n- Chất béo (Fat): 0.1 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 2 g  [Thấp (Green)]\n- Muối (Salt): 0.02 g  [Thấp (Green)]\n- Natri (Sodium): 20 mg\n- Chỉ số mật độ Protein (Protein Density): 8.0% (protein/calorie ratio)\n\nTham chiếu per-100g: 25 kcal, protein 2 g, chất béo 0.1 g, tinh bột 5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bong cai (Cauliflower)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "48fa3111-d972-557e-84fc-3f150ed79eb5",
+    "text": "Món ăn: Bun (Rice vermicelli)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 109 kcal\n- Protein: 1.8 g\n- Chất béo (Fat): 0.2 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0.1 g  [Thấp (Green)]\n- Đường (Sugar): 0.1 g  [Thấp (Green)]\n- Muối (Salt): 0.02 g  [Thấp (Green)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 1.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 109 kcal, protein 1.8 g, chất béo 0.2 g, tinh bột 24.9 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bun (Rice vermicelli)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "ca936c7c-e7c7-5009-8ac7-f78a50b6c4e1",
+    "text": "Món ăn: Bun bo Hue (Hue beef noodle soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 405 kcal\n- Protein: 24.75 g\n- Chất béo (Fat): 15.75 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 4.5 g  [Trung bình (Yellow)]\n- Đường (Sugar): 2.7 g  [Thấp (Green)]\n- Muối (Salt): 4.05 g  [Cao (Red)]\n- Natri (Sodium): 153 mg\n- Chỉ số mật độ Protein (Protein Density): 6.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 90 kcal, protein 5.5 g, chất béo 3.5 g, tinh bột 9 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bun bo Hue (Hue beef noodle soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "efba4a26-8891-572a-9d49-936e173a2fd7",
+    "text": "Món ăn: Bun cha (Grilled pork with vermicelli)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 204 kcal\n- Protein: 9.15 g\n- Chất béo (Fat): 6.6 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3 g  [Trung bình (Yellow)]\n- Đường (Sugar): 3 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 258 mg\n- Chỉ số mật độ Protein (Protein Density): 4.5% (protein/calorie ratio)\n\nTham chiếu per-100g: 136 kcal, protein 6.1 g, chất béo 4.4 g, tinh bột 17.9 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bun cha (Grilled pork with vermicelli)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "779c1396-6c5b-50da-921f-3e6880df16b2",
+    "text": "Món ăn: Bun dau (Vermicelli with tofu)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 225 kcal\n- Protein: 9.75 g\n- Chất béo (Fat): 11.25 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.8 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.5 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 246 mg\n- Chỉ số mật độ Protein (Protein Density): 4.3% (protein/calorie ratio)\n\nTham chiếu per-100g: 150 kcal, protein 6.5 g, chất béo 7.5 g, tinh bột 15 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bun dau (Vermicelli with tofu)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "6584f2a9-c5a2-5208-a8bd-c99c5a4d9227",
+    "text": "Món ăn: Bun mam (Fermented fish noodle soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 414 kcal\n- Protein: 23.4 g\n- Chất béo (Fat): 16.2 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3.6 g  [Trung bình (Yellow)]\n- Đường (Sugar): 4.5 g  [Thấp (Green)]\n- Muối (Salt): 5.4 g  [Cao (Red)]\n- Natri (Sodium): 189 mg\n- Chỉ số mật độ Protein (Protein Density): 5.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 92 kcal, protein 5.2 g, chất béo 3.6 g, tinh bột 10 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bun mam (Fermented fish noodle soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "07a40708-554c-5c2e-8cbb-38e65eaf485c",
+    "text": "Món ăn: Bun rieu (Crab noodle soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 382.5 kcal\n- Protein: 21.6 g\n- Chất béo (Fat): 14.4 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3.15 g  [Trung bình (Yellow)]\n- Đường (Sugar): 3.6 g  [Thấp (Green)]\n- Muối (Salt): 3.6 g  [Cao (Red)]\n- Natri (Sodium): 484 mg\n- Chỉ số mật độ Protein (Protein Density): 5.6% (protein/calorie ratio)\n\nTham chiếu per-100g: 85 kcal, protein 4.8 g, chất béo 3.2 g, tinh bột 9.2 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bun rieu (Crab noodle soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "8d4a492a-4db1-518f-8a73-cc0ffb37e165",
+    "text": "Món ăn: Ca (Fish)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 96.0 kcal\n- Protein: 16.0 g\n- Chất béo (Fat): 3.6 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.2 g  [Thấp (Green)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.3 g  [Trung bình (Yellow)]\n- Natri (Sodium): 49 mg\n- Chỉ số mật độ Protein (Protein Density): 16.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 96.0 kcal, protein 16.0 g, chất béo 3.6 g, tinh bột 0.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Ca (Fish)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "3f14911a-6ecc-51b4-b767-74e85403968a",
+    "text": "Món ăn: Ca chua (Tomato)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 24.0 kcal\n- Protein: 0.6 g\n- Chất béo (Fat): 0.23 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 2.6 g  [Thấp (Green)]\n- Muối (Salt): 0.01 g  [Thấp (Green)]\n- Natri (Sodium): 12 mg\n- Chỉ số mật độ Protein (Protein Density): 2.5% (protein/calorie ratio)\n\nTham chiếu per-100g: 24.0 kcal, protein 0.6 g, chất béo 0.2 g, tinh bột 4.8 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Ca chua (Tomato)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "9799b5b0-fe7d-5ef7-a5bc-9ab7f82b3369",
+    "text": "Món ăn: Ca phao (Pickled eggplant)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 22 kcal\n- Protein: 1 g\n- Chất béo (Fat): 0.2 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 1.5 g  [Thấp (Green)]\n- Muối (Salt): 1.5 g  [Cao (Red)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 4.5% (protein/calorie ratio)\n\nTham chiếu per-100g: 22 kcal, protein 1 g, chất béo 0.2 g, tinh bột 4.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Ca phao (Pickled eggplant)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "188a5a5a-09e4-5a6b-be30-c980d0179595",
+    "text": "Món ăn: Ca rot (Carrot)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 41 kcal\n- Protein: 0.9 g\n- Chất béo (Fat): 0.2 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 4.7 g  [Thấp (Green)]\n- Muối (Salt): 0.07 g  [Thấp (Green)]\n- Natri (Sodium): 52 mg\n- Chỉ số mật độ Protein (Protein Density): 2.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 41 kcal, protein 0.9 g, chất béo 0.2 g, tinh bột 9.6 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Ca rot (Carrot)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "328c0bf6-c7c2-5937-807a-a5e9858095ef",
+    "text": "Món ăn: Canh (Soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 157.5 kcal\n- Protein: 11.25 g\n- Chất béo (Fat): 5.4 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.35 g  [Thấp (Green)]\n- Đường (Sugar): 4.5 g  [Thấp (Green)]\n- Muối (Salt): 2.7 g  [Cao (Red)]\n- Natri (Sodium): 206 mg\n- Chỉ số mật độ Protein (Protein Density): 7.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 35 kcal, protein 2.5 g, chất béo 1.2 g, tinh bột 3.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Canh (Soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "dffd959b-32f7-53a6-9366-7d598acb5bca",
+    "text": "Món ăn: Cha (Vietnamese pork roll)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 180 kcal\n- Protein: 14 g\n- Chất béo (Fat): 12 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 4 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1 g  [Thấp (Green)]\n- Muối (Salt): 1.5 g  [Cao (Red)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 7.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 180 kcal, protein 14 g, chất béo 12 g, tinh bột 3 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Cha (Vietnamese pork roll)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "e2920f79-7dcd-5fdc-a117-c74c54f13254",
+    "text": "Món ăn: Cha gio (Spring rolls)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 360 kcal\n- Protein: 11.25 g\n- Chất béo (Fat): 21 g  [Cao (Red)]\n- Chất béo bão hòa (Saturates): 4.5 g  [Trung bình (Yellow)]\n- Đường (Sugar): 2.7 g  [Thấp (Green)]\n- Muối (Salt): 1.35 g  [Trung bình (Yellow)]\n- Natri (Sodium): 43 mg\n- Chỉ số mật độ Protein (Protein Density): 3.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 240 kcal, protein 7.5 g, chất béo 14 g, tinh bột 21 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Cha gio (Spring rolls)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "61ea9172-0cc6-5d9d-a1db-da3d14fc07b2",
+    "text": "Món ăn: Chanh (Lime)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 29.0 kcal\n- Protein: 0.9 g\n- Chất béo (Fat): 0.14 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 1.7 g  [Thấp (Green)]\n- Muối (Salt): 0.01 g  [Thấp (Green)]\n- Natri (Sodium): 3 mg\n- Chỉ số mật độ Protein (Protein Density): 3.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 29.0 kcal, protein 0.9 g, chất béo 0.1 g, tinh bột 6.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Chanh (Lime)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "2fec7ebd-3fe9-56dc-90de-9210d4234f25",
+    "text": "Món ăn: Com (Rice)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 130 kcal\n- Protein: 2.7 g\n- Chất béo (Fat): 0.3 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0.1 g  [Thấp (Green)]\n- Đường (Sugar): 0.1 g  [Thấp (Green)]\n- Muối (Salt): 0.01 g  [Thấp (Green)]\n- Natri (Sodium): 1 mg\n- Chỉ số mật độ Protein (Protein Density): 2.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 130 kcal, protein 2.7 g, chất béo 0.3 g, tinh bột 28.2 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Com (Rice)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "3ed46407-3ddf-585a-86ea-b162f7660869",
+    "text": "Món ăn: Com tam (Broken rice)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 247.5 kcal\n- Protein: 10.5 g\n- Chất béo (Fat): 7.5 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.25 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.5 g  [Thấp (Green)]\n- Muối (Salt): 1.35 g  [Trung bình (Yellow)]\n- Natri (Sodium): 21 mg\n- Chỉ số mật độ Protein (Protein Density): 4.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 165 kcal, protein 7 g, chất béo 5 g, tinh bột 24 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Com tam (Broken rice)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "c0958396-5aa6-5f33-b644-f0eec2d5304f",
+    "text": "Món ăn: Con nguoi (Human)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 0 kcal\n- Protein: 0 g\n- Chất béo (Fat): 0 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0 g  [Thấp (Green)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 0.0% (protein/calorie ratio)\n\nTham chiếu per-100g: 0 kcal, protein 0 g, chất béo 0 g, tinh bột 0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Lớp phi-thực phẩm (nền). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "non_food",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Con nguoi (Human)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "65b9ec32-c9be-51ea-be1a-ef0ba1d3bb97",
+    "text": "Món ăn: Cu kieu (Pickled scallion head)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 35 kcal\n- Protein: 1.2 g\n- Chất béo (Fat): 0.1 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 4 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 812 mg\n- Chỉ số mật độ Protein (Protein Density): 3.4% (protein/calorie ratio)\n\nTham chiếu per-100g: 35 kcal, protein 1.2 g, chất béo 0.1 g, tinh bột 7.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Cu kieu (Pickled scallion head)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "217cff9a-202b-50ed-adad-91961b5e4ea3",
+    "text": "Món ăn: Cua (Crab)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 87.0 kcal\n- Protein: 12.3 g\n- Chất béo (Fat): 3.3 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 0.2 g  [Thấp (Green)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.5 g  [Trung bình (Yellow)]\n- Natri (Sodium): 1484 mg\n- Chỉ số mật độ Protein (Protein Density): 14.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 87.0 kcal, protein 12.3 g, chất béo 3.3 g, tinh bột 2.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Cua (Crab)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "45a76ef4-ae59-5c83-b645-640c71939e0d",
+    "text": "Món ăn: Dau hu (Tofu)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 97.0 kcal\n- Protein: 10.9 g\n- Chất béo (Fat): 5.4 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 0.7 g  [Thấp (Green)]\n- Đường (Sugar): 0.5 g  [Thấp (Green)]\n- Muối (Salt): 0.02 g  [Thấp (Green)]\n- Natri (Sodium): 7 mg\n- Chỉ số mật độ Protein (Protein Density): 11.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 97.0 kcal, protein 10.9 g, chất béo 5.4 g, tinh bột 1.1 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Dau hu (Tofu)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "16269a7d-a185-5bea-a4b6-a39056f86896",
+    "text": "Món ăn: Dua chua (Pickled vegetables)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 25.0 kcal\n- Protein: 1.8 g\n- Chất béo (Fat): 0.0 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 1.5 g  [Thấp (Green)]\n- Muối (Salt): 1.5 g  [Cao (Red)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 7.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 25.0 kcal, protein 1.8 g, chất béo 0.0 g, tinh bột 4.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Dua chua (Pickled vegetables)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "f190dd7c-f57f-5e18-b717-3ebb91552e53",
+    "text": "Món ăn: Dua leo (Cucumber)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 15 kcal\n- Protein: 0.7 g\n- Chất béo (Fat): 0.1 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 1.7 g  [Thấp (Green)]\n- Muối (Salt): 0.01 g  [Thấp (Green)]\n- Natri (Sodium): 13 mg\n- Chỉ số mật độ Protein (Protein Density): 4.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 15 kcal, protein 0.7 g, chất béo 0.1 g, tinh bột 3.6 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Dua leo (Cucumber)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "fda58a38-c7c1-5bae-97ef-d282beef47f4",
+    "text": "Món ăn: Goi cuon (Fresh spring rolls)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 172.5 kcal\n- Protein: 8.25 g\n- Chất béo (Fat): 3.75 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 0.75 g  [Thấp (Green)]\n- Đường (Sugar): 2.7 g  [Thấp (Green)]\n- Muối (Salt): 0.9 g  [Trung bình (Yellow)]\n- Natri (Sodium): 272 mg\n- Chỉ số mật độ Protein (Protein Density): 4.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 115 kcal, protein 5.5 g, chất béo 2.5 g, tinh bột 18 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Goi cuon (Fresh spring rolls)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "84f1f58a-429c-547d-87b1-f24199e7c0fe",
+    "text": "Món ăn: Hamburger\nKhẩu phần: reference serving (200 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 500 kcal\n- Protein: 26 g\n- Chất béo (Fat): 24 g  [Cao (Red)]\n- Chất béo bão hòa (Saturates): 9 g  [Cao (Red)]\n- Đường (Sugar): 8 g  [Trung bình (Yellow)]\n- Muối (Salt): 2.4 g  [Cao (Red)]\n- Natri (Sodium): 258 mg\n- Chỉ số mật độ Protein (Protein Density): 5.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 250 kcal, protein 13 g, chất béo 12 g, tinh bột 24 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Hamburger",
+      "serving": "reference serving (200 g)"
+    }
+  },
+  {
+    "id": "503fd291-33bb-53fb-8868-ab39f854602b",
+    "text": "Món ăn: Heo quay (Roast pork)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 290 kcal\n- Protein: 18 g\n- Chất béo (Fat): 23 g  [Cao (Red)]\n- Chất béo bão hòa (Saturates): 8 g  [Cao (Red)]\n- Đường (Sugar): 0.5 g  [Thấp (Green)]\n- Muối (Salt): 1.1 g  [Trung bình (Yellow)]\n- Natri (Sodium): 535 mg\n- Chỉ số mật độ Protein (Protein Density): 6.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 290 kcal, protein 18 g, chất béo 23 g, tinh bột 1.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Heo quay (Roast pork)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "589d6b85-32c7-5a42-b8f9-705b30d19a80",
+    "text": "Món ăn: Hu tieu (Clear rice noodle soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 396 kcal\n- Protein: 22.5 g\n- Chất béo (Fat): 13.5 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3.6 g  [Trung bình (Yellow)]\n- Đường (Sugar): 4.5 g  [Thấp (Green)]\n- Muối (Salt): 3.6 g  [Cao (Red)]\n- Natri (Sodium): 355 mg\n- Chỉ số mật độ Protein (Protein Density): 5.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 88 kcal, protein 5 g, chất béo 3 g, tinh bột 10 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Hu tieu (Clear rice noodle soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "ac22677a-29b3-5061-a0f9-8fbe0d027564",
+    "text": "Món ăn: Kho qua thit (Stuffed bitter melon soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 292.5 kcal\n- Protein: 22.5 g\n- Chất béo (Fat): 14.4 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 4.5 g  [Trung bình (Yellow)]\n- Đường (Sugar): 6.75 g  [Trung bình (Yellow)]\n- Muối (Salt): 3.15 g  [Cao (Red)]\n- Natri (Sodium): 168 mg\n- Chỉ số mật độ Protein (Protein Density): 7.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 65 kcal, protein 5 g, chất béo 3.2 g, tinh bột 4 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Kho qua thit (Stuffed bitter melon soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "f2ea9fa6-a330-5e35-84b6-8d951c6eb481",
+    "text": "Món ăn: Khoai tay chien (French fries)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 312 kcal\n- Protein: 3.4 g\n- Chất béo (Fat): 15 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.3 g  [Trung bình (Yellow)]\n- Đường (Sugar): 0.3 g  [Thấp (Green)]\n- Muối (Salt): 0.6 g  [Trung bình (Yellow)]\n- Natri (Sodium): 388 mg\n- Chỉ số mật độ Protein (Protein Density): 1.1% (protein/calorie ratio)\n\nTham chiếu per-100g: 312 kcal, protein 3.4 g, chất béo 15 g, tinh bột 41 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Khoai tay chien (French fries)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "dee31c51-ec12-529f-b970-f3c0d95ef0c6",
+    "text": "Món ăn: Lau (Hotpot)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 405 kcal\n- Protein: 29.25 g\n- Chất béo (Fat): 18 g  [Cao (Red)]\n- Chất béo bão hòa (Saturates): 5.4 g  [Cao (Red)]\n- Đường (Sugar): 4.5 g  [Thấp (Green)]\n- Muối (Salt): 4.5 g  [Cao (Red)]\n- Natri (Sodium): 220 mg\n- Chỉ số mật độ Protein (Protein Density): 7.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 90 kcal, protein 6.5 g, chất béo 4 g, tinh bột 7 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Lau (Hotpot)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "87ea295a-69b4-5a30-aba7-c09140d03b51",
+    "text": "Món ăn: Long heo (Pork offal)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 140 kcal\n- Protein: 15 g\n- Chất béo (Fat): 8 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.8 g  [Trung bình (Yellow)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.4 g  [Trung bình (Yellow)]\n- Natri (Sodium): 23 mg\n- Chỉ số mật độ Protein (Protein Density): 10.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 140 kcal, protein 15 g, chất béo 8 g, tinh bột 1 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Long heo (Pork offal)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "081e5539-c38f-5d8a-8659-13a39ab6a619",
+    "text": "Món ăn: Mi (Egg noodles)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 138 kcal\n- Protein: 4.5 g\n- Chất béo (Fat): 2.1 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0.5 g  [Thấp (Green)]\n- Đường (Sugar): 0.8 g  [Thấp (Green)]\n- Muối (Salt): 0.3 g  [Trung bình (Yellow)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 3.3% (protein/calorie ratio)\n\nTham chiếu per-100g: 138 kcal, protein 4.5 g, chất béo 2.1 g, tinh bột 25 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Mi (Egg noodles)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "c6304a28-f7a1-5f8a-99ae-10bade44cc39",
+    "text": "Món ăn: Muc (Squid)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 73.0 kcal\n- Protein: 16.3 g\n- Chất béo (Fat): 0.9 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0.4 g  [Thấp (Green)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.4 g  [Trung bình (Yellow)]\n- Natri (Sodium): 44 mg\n- Chỉ số mật độ Protein (Protein Density): 22.3% (protein/calorie ratio)\n\nTham chiếu per-100g: 73.0 kcal, protein 16.3 g, chất béo 0.9 g, tinh bột 0.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Muc (Squid)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "45c20fed-f9cc-5c3b-9a6e-e16f82a6705b",
+    "text": "Món ăn: Nam (Mushroom)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 37.0 kcal\n- Protein: 4.0 g\n- Chất béo (Fat): 0.3 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 1.8 g  [Thấp (Green)]\n- Muối (Salt): 0.01 g  [Thấp (Green)]\n- Natri (Sodium): 12 mg\n- Chỉ số mật độ Protein (Protein Density): 10.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 37.0 kcal, protein 4.0 g, chất béo 0.3 g, tinh bột 4.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Nam (Mushroom)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "2fdaaa6c-bb80-5a8b-b0fe-a1a0a1704e3b",
+    "text": "Món ăn: Oc (Snails)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 84.0 kcal\n- Protein: 11.9 g\n- Chất béo (Fat): 0.7 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0.3 g  [Thấp (Green)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.4 g  [Trung bình (Yellow)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 14.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 84.0 kcal, protein 11.9 g, chất béo 0.7 g, tinh bột 7.6 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Oc (Snails)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "6789a559-d34e-590d-85c3-10838bba77f6",
+    "text": "Món ăn: Ot chuong (Bell pepper)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 31.0 kcal\n- Protein: 1.3 g\n- Chất béo (Fat): 0.13 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 4.2 g  [Thấp (Green)]\n- Muối (Salt): 0.02 g  [Thấp (Green)]\n- Natri (Sodium): 3 mg\n- Chỉ số mật độ Protein (Protein Density): 4.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 31.0 kcal, protein 1.3 g, chất béo 0.1 g, tinh bột 6.1 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Ot chuong (Bell pepper)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "6efff976-c376-5e9e-830d-cd16fcf4283f",
+    "text": "Món ăn: Pho (Vietnamese noodle soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 337.5 kcal\n- Protein: 22.5 g\n- Chất béo (Fat): 9.0 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3.15 g  [Trung bình (Yellow)]\n- Đường (Sugar): 2.7 g  [Thấp (Green)]\n- Muối (Salt): 4.05 g  [Cao (Red)]\n- Natri (Sodium): 583 mg\n- Chỉ số mật độ Protein (Protein Density): 6.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 75 kcal, protein 5.0 g, chất béo 2.0 g, tinh bột 11.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Pho (Vietnamese noodle soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "b806f70e-cfba-5891-ba53-15f08e203292",
+    "text": "Món ăn: Pho mai (Cheese)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 350 kcal\n- Protein: 22 g\n- Chất béo (Fat): 28 g  [Cao (Red)]\n- Chất béo bão hòa (Saturates): 18 g  [Cao (Red)]\n- Đường (Sugar): 1 g  [Thấp (Green)]\n- Muối (Salt): 1.6 g  [Cao (Red)]\n- Natri (Sodium): 994 mg\n- Chỉ số mật độ Protein (Protein Density): 6.3% (protein/calorie ratio)\n\nTham chiếu per-100g: 350 kcal, protein 22 g, chất béo 28 g, tinh bột 2 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Pho mai (Cheese)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "850f59d0-baf6-5c85-bee3-f6540192d544",
+    "text": "Món ăn: Rau (Vegetables)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 28.0 kcal\n- Protein: 3.2 g\n- Chất béo (Fat): 0.24 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0 g  [Thấp (Green)]\n- Đường (Sugar): 2 g  [Thấp (Green)]\n- Muối (Salt): 0.02 g  [Thấp (Green)]\n- Natri (Sodium): 37 mg\n- Chỉ số mật độ Protein (Protein Density): 11.4% (protein/calorie ratio)\n\nTham chiếu per-100g: 28.0 kcal, protein 3.2 g, chất béo 0.2 g, tinh bột 3.3 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Rau (Vegetables)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "db845035-fa5c-560f-8e48-75ce30a1158a",
+    "text": "Món ăn: Salad (Salad)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 75 kcal\n- Protein: 2.25 g\n- Chất béo (Fat): 4.5 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 0.75 g  [Thấp (Green)]\n- Đường (Sugar): 3 g  [Thấp (Green)]\n- Muối (Salt): 0.45 g  [Trung bình (Yellow)]\n- Natri (Sodium): 38 mg\n- Chỉ số mật độ Protein (Protein Density): 3.0% (protein/calorie ratio)\n\nTham chiếu per-100g: 50 kcal, protein 1.5 g, chất béo 3 g, tinh bột 4.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Salad (Salad)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "5ba00630-8621-5be6-959e-770ef59610af",
+    "text": "Món ăn: Thit bo (Beef)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 118.0 kcal\n- Protein: 21.0 g\n- Chất béo (Fat): 3.8 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.5 g  [Trung bình (Yellow)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.2 g  [Thấp (Green)]\n- Natri (Sodium): 83 mg\n- Chỉ số mật độ Protein (Protein Density): 17.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 118.0 kcal, protein 21.0 g, chất béo 3.8 g, tinh bột 0.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Thit bo (Beef)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "b25b7023-3063-5377-8fe5-0a91bcc6bf0e",
+    "text": "Món ăn: Thit ga (Chicken)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 199.0 kcal\n- Protein: 20.3 g\n- Chất béo (Fat): 13.1 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.0 g  [Trung bình (Yellow)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.2 g  [Thấp (Green)]\n- Natri (Sodium): 70 mg\n- Chỉ số mật độ Protein (Protein Density): 10.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 199.0 kcal, protein 20.3 g, chất béo 13.1 g, tinh bột 0.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Thit ga (Chicken)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "986463e5-b682-5b6c-84fb-6ee73fd1f30f",
+    "text": "Món ăn: Thit heo (Pork)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 126.0 kcal\n- Protein: 17.65 g\n- Chất béo (Fat): 6.18 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 5.0 g  [Cao (Red)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.2 g  [Thấp (Green)]\n- Natri (Sodium): 0 mg\n- Chỉ số mật độ Protein (Protein Density): 14.0% (protein/calorie ratio)\n\nTham chiếu per-100g: 126.0 kcal, protein 17.6 g, chất béo 6.2 g, tinh bột 0.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Thit heo (Pork)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "98c28c77-7778-532e-a0bd-2dbb5ffe7454",
+    "text": "Món ăn: Thit kho (Braised pork)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 220 kcal\n- Protein: 15 g\n- Chất béo (Fat): 16 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 5.5 g  [Cao (Red)]\n- Đường (Sugar): 3 g  [Thấp (Green)]\n- Muối (Salt): 1.5 g  [Cao (Red)]\n- Natri (Sodium): 795 mg\n- Chỉ số mật độ Protein (Protein Density): 6.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 220 kcal, protein 15 g, chất béo 16 g, tinh bột 4 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Thit kho (Braised pork)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "ad453ea3-6197-5045-b77c-02f0169d8a62",
+    "text": "Món ăn: Thit nuong (Grilled meat)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 230 kcal\n- Protein: 20 g\n- Chất béo (Fat): 15 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 5 g  [Cao (Red)]\n- Đường (Sugar): 2 g  [Thấp (Green)]\n- Muối (Salt): 1 g  [Trung bình (Yellow)]\n- Natri (Sodium): 69 mg\n- Chỉ số mật độ Protein (Protein Density): 8.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 230 kcal, protein 20 g, chất béo 15 g, tinh bột 2.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Thit nuong (Grilled meat)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "39bf0aaf-cb6d-5e1a-a1b1-6fcfa37533a0",
+    "text": "Món ăn: Tom (Shrimp)\nKhẩu phần: reference serving (100 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 90.0 kcal\n- Protein: 18.4 g\n- Chất béo (Fat): 1.8 g  [Thấp (Green)]\n- Chất béo bão hòa (Saturates): 0.1 g  [Thấp (Green)]\n- Đường (Sugar): 0 g  [Thấp (Green)]\n- Muối (Salt): 0.4 g  [Trung bình (Yellow)]\n- Natri (Sodium): 418 mg\n- Chỉ số mật độ Protein (Protein Density): 20.4% (protein/calorie ratio)\n\nTham chiếu per-100g: 90.0 kcal, protein 18.4 g, chất béo 1.8 g, tinh bột 0.0 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Tom (Shrimp)",
+      "serving": "reference serving (100 g)"
+    }
+  },
+  {
+    "id": "c510d487-2a5b-53a9-be73-9c491a3db699",
+    "text": "Món ăn: Trung (Egg)\nKhẩu phần: reference serving (50 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 75.0 kcal\n- Protein: 6.48 g\n- Chất béo (Fat): 5.17 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.55 g  [Trung bình (Yellow)]\n- Đường (Sugar): 0.2 g  [Thấp (Green)]\n- Muối (Salt): 0.16 g  [Thấp (Green)]\n- Natri (Sodium): 158 mg\n- Chỉ số mật độ Protein (Protein Density): 8.6% (protein/calorie ratio)\n\nTham chiếu per-100g: 150.0 kcal, protein 13.0 g, chất béo 10.3 g, tinh bột 1.2 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Trung (Egg)",
+      "serving": "reference serving (50 g)"
+    }
+  },
+  {
+    "id": "7995a81a-d043-5f6e-bedb-ef7dcac50d87",
+    "text": "Món ăn: Xoi (Sticky rice)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 292.5 kcal\n- Protein: 6.3 g\n- Chất béo (Fat): 3.75 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 0.9 g  [Thấp (Green)]\n- Đường (Sugar): 0.45 g  [Thấp (Green)]\n- Muối (Salt): 0.3 g  [Trung bình (Yellow)]\n- Natri (Sodium): 2 mg\n- Chỉ số mật độ Protein (Protein Density): 2.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 195 kcal, protein 4.2 g, chất béo 2.5 g, tinh bột 39 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Xoi (Sticky rice)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "687464d6-5ff4-5eda-b870-cdeb8c6a1665",
+    "text": "Món ăn: Banh beo (Vietnamese savory steamed rice cake)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 180 kcal\n- Protein: 5.7 g\n- Chất béo (Fat): 5.25 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.2 g  [Thấp (Green)]\n- Đường (Sugar): 1.8 g  [Thấp (Green)]\n- Muối (Salt): 0.6 g  [Trung bình (Yellow)]\n- Natri (Sodium): 242 mg\n- Chỉ số mật độ Protein (Protein Density): 3.2% (protein/calorie ratio)\n\nTham chiếu per-100g: 120 kcal, protein 3.8 g, chất béo 3.5 g, tinh bột 18 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Banh beo (Vietnamese savory steamed rice cake)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "4c8806cd-63f9-5cb5-b0c9-bb4c4c1a21df",
+    "text": "Món ăn: Cao lau (Cao lau noodles)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 202.5 kcal\n- Protein: 10.2 g\n- Chất béo (Fat): 6.75 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.8 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.5 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 315 mg\n- Chỉ số mật độ Protein (Protein Density): 5.0% (protein/calorie ratio)\n\nTham chiếu per-100g: 135 kcal, protein 6.8 g, chất béo 4.5 g, tinh bột 17 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Tài liệu khoa học thực phẩm (fallback). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "literature_fallback",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Cao lau (Cao lau noodles)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "8a39baea-6ab3-57a2-857d-92560890c286",
+    "text": "Món ăn: Mi Quang (Quang-style noodles)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 195 kcal\n- Protein: 9 g\n- Chất béo (Fat): 7.2 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.8 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.5 g  [Thấp (Green)]\n- Muối (Salt): 1.05 g  [Trung bình (Yellow)]\n- Natri (Sodium): 119 mg\n- Chỉ số mật độ Protein (Protein Density): 4.6% (protein/calorie ratio)\n\nTham chiếu per-100g: 130 kcal, protein 6 g, chất béo 4.8 g, tinh bột 16 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Mi Quang (Quang-style noodles)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "f7daf68a-b7f8-56b7-a18c-0e3bb13a0eec",
+    "text": "Món ăn: Com chien duong chau (Yangzhou fried rice)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 262.5 kcal\n- Protein: 6.75 g\n- Chất béo (Fat): 9.75 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.25 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.2 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 432 mg\n- Chỉ số mật độ Protein (Protein Density): 2.6% (protein/calorie ratio)\n\nTham chiếu per-100g: 175 kcal, protein 4.5 g, chất béo 6.5 g, tinh bột 25 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Com chien duong chau (Yangzhou fried rice)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "f2b23015-658b-5a9c-927d-dccf9ed075f9",
+    "text": "Món ăn: Bun cha ca (Fish cake noodle soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 427.5 kcal\n- Protein: 24.75 g\n- Chất béo (Fat): 14.4 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3.6 g  [Trung bình (Yellow)]\n- Đường (Sugar): 3.6 g  [Thấp (Green)]\n- Muối (Salt): 4.05 g  [Cao (Red)]\n- Natri (Sodium): 328 mg\n- Chỉ số mật độ Protein (Protein Density): 5.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 95 kcal, protein 5.5 g, chất béo 3.2 g, tinh bột 11 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Bun cha ca (Fish cake noodle soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "5ac20457-da27-5181-a52d-6966a9ddd20c",
+    "text": "Món ăn: Com chien ga (Fried rice with chicken)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 270 kcal\n- Protein: 9.75 g\n- Chất béo (Fat): 10.2 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 2.4 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.2 g  [Thấp (Green)]\n- Muối (Salt): 1.2 g  [Trung bình (Yellow)]\n- Natri (Sodium): 89 mg\n- Chỉ số mật độ Protein (Protein Density): 3.6% (protein/calorie ratio)\n\nTham chiếu per-100g: 180 kcal, protein 6.5 g, chất béo 6.8 g, tinh bột 23 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Com chien ga (Fried rice with chicken)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "8fd9b541-8f0c-53fa-a583-bb070d1c6aed",
+    "text": "Món ăn: Chao long (Pork organ congee)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 120 kcal\n- Protein: 6.75 g\n- Chất béo (Fat): 4.2 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.2 g  [Thấp (Green)]\n- Đường (Sugar): 0.75 g  [Thấp (Green)]\n- Muối (Salt): 1.05 g  [Trung bình (Yellow)]\n- Natri (Sodium): 149 mg\n- Chỉ số mật độ Protein (Protein Density): 5.6% (protein/calorie ratio)\n\nTham chiếu per-100g: 80 kcal, protein 4.5 g, chất béo 2.8 g, tinh bột 9.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Chao long (Pork organ congee)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "c08bc94d-f0bc-57ab-bfb2-69fa37181f17",
+    "text": "Món ăn: Nom hoa chuoi (Banana blossom salad)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 97.5 kcal\n- Protein: 3.75 g\n- Chất béo (Fat): 4.5 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 0.75 g  [Thấp (Green)]\n- Đường (Sugar): 3.75 g  [Thấp (Green)]\n- Muối (Salt): 0.9 g  [Trung bình (Yellow)]\n- Natri (Sodium): 28 mg\n- Chỉ số mật độ Protein (Protein Density): 3.8% (protein/calorie ratio)\n\nTham chiếu per-100g: 65 kcal, protein 2.5 g, chất béo 3 g, tinh bột 7 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Nom hoa chuoi (Banana blossom salad)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "5e7012ba-4bb0-5ee4-8ca1-f20c4a28ba70",
+    "text": "Món ăn: Nui xao bo (Stir-fried macaroni with beef)\nKhẩu phần: reference serving (150 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 240 kcal\n- Protein: 11.25 g\n- Chất béo (Fat): 9 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 3 g  [Trung bình (Yellow)]\n- Đường (Sugar): 1.8 g  [Thấp (Green)]\n- Muối (Salt): 1.05 g  [Trung bình (Yellow)]\n- Natri (Sodium): 6 mg\n- Chỉ số mật độ Protein (Protein Density): 4.7% (protein/calorie ratio)\n\nTham chiếu per-100g: 160 kcal, protein 7.5 g, chất béo 6 g, tinh bột 19 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Nui xao bo (Stir-fried macaroni with beef)",
+      "serving": "reference serving (150 g)"
+    }
+  },
+  {
+    "id": "339e6547-d363-545c-87bb-08a50e77bb36",
+    "text": "Món ăn: Sup cua (Crab soup)\nKhẩu phần: reference serving (450 g)\n\nThông tin dinh dưỡng theo khẩu phần:\n- Calories: 315 kcal\n- Protein: 20.25 g\n- Chất béo (Fat): 9 g  [Trung bình (Yellow)]\n- Chất béo bão hòa (Saturates): 1.8 g  [Trung bình (Yellow)]\n- Đường (Sugar): 3.6 g  [Thấp (Green)]\n- Muối (Salt): 2.7 g  [Cao (Red)]\n- Natri (Sodium): 10 mg\n- Chỉ số mật độ Protein (Protein Density): 6.4% (protein/calorie ratio)\n\nTham chiếu per-100g: 70 kcal, protein 4.5 g, chất béo 2 g, tinh bột 8.5 g (trên 100 g phần ăn được)\n\nNguồn dữ liệu: Bảng thành phần thực phẩm Việt Nam 2017 — Viện Dinh dưỡng Quốc gia (viendinhduong.vn). Dữ liệu được đối chiếu chéo giữa Viện Dinh dưỡng Quốc gia (viendinhduong.vn) và Bảng thành phần thực phẩm Việt Nam trên cổng thucdongiadinh.vn.",
+    "metadata": {
+      "source": "vn_nin_2017",
+      "dataset": "VietFood68",
+      "category": "food_nutrition",
+      "food_name": "Sup cua (Crab soup)",
+      "serving": "reference serving (450 g)"
+    }
+  },
+  {
+    "id": "836ad096-9d01-5da7-8a46-ad1b01bfef50",
+    "text": "== NGUỒN DỮ LIỆU DINH DƯỠNG CỦA HỆ THỐNG (DATA PROVENANCE) ==\nMọi số liệu dinh dưỡng trong FoodDetector đều truy vết được về các nguồn uy tín sau đây.",
+    "metadata": {
+      "source": "data_provenance_sources",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "566ce276-74d6-5da4-b893-a8130e1fb4a5",
+    "text": "BẢNG THÀNH PHẦN THỰC PHẨM VIỆT NAM 2017 — VIỆN DINH DƯỠNG QUỐC GIA\nNguồn chính (SSOT) của toàn bộ 68 lớp món ăn là Bảng thành phần thực phẩm Việt Nam 2017 của Viện Dinh dưỡng Quốc gia (Bộ Y tế). Dữ liệu được tải trực tiếp từ Cổng thông tin Dinh dưỡng Quốc gia tại viendinhduong.vn qua hai công cụ tra cứu chính thức: công cụ \"Giá trị dinh dưỡng món ăn\" (hơn 1.250 món ăn chế biến sẵn, cơ sở theo khẩu phần) và công cụ \"Giá trị dinh dưỡng thực phẩm\" (hơn 850 nguyên liệu thô, cơ sở 100g phần ăn được). Dữ liệu thô được chuẩn hóa về nền 100g bởi chuỗi ETL của hệ thống (sync_nin_data.py → canonicalize_nin.py → update_class_names_nin.py) và được đồng bộ lại định kỳ để bám sát phiên bản mới nhất của Viện Dinh dưỡng. Mỗi lớp món ăn đều lưu kèm mã định danh bản ghi NIN (ví dụ nin_dish_..., nin_ing_...) để truy vết ngược về đúng dòng dữ liệu gốc.",
+    "metadata": {
+      "source": "data_provenance_sources",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "fc7fd2e0-d948-53e4-92e8-06ae48e38f84",
+    "text": "BẢNG THÀNH PHẦN THỰC PHẨM VIỆT NAM — CỔNG THỰC ĐƠN GIA ĐÌNH (THUCDONGIADINH.VN)\nNguồn đối chiếu độc lập thứ hai là cổng Thực đơn gia đình của Viện Nghiên Cứu Dinh Dưỡng TP.HCM (phần mềm Nuti Expert) tại thucdongiadinh.vn, với công cụ \"Tra cứu thành phần dinh dưỡng thực phẩm\" chứa 1.807 thực phẩm theo nền 100g (mã BTP2007/BTP2000 của Bảng thành phần thực phẩm Việt Nam). Khi hai cổng độc lập cùng dẫn chiếu Bảng TPTP Việt Nam, dữ liệu 20 nhóm nguyên liệu tươi (thịt bò, thịt gà, tôm, trứng, cá, rau muống, cà chua, cà rốt, đậu phụ, nấm...) khớp nhau tuyệt đối (độ lệch 0%) về năng lượng, đạm, béo và bột đường. Báo cáo đối chiếu chi tiết được lưu tại data/source_crosscheck_report.md và có thể tái tạo bằng scripts/crosscheck_sources.py.",
+    "metadata": {
+      "source": "data_provenance_sources",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "1333d962-11bc-555b-a653-54302512da7c",
+    "text": "USDA FOODDATA CENTRAL — KHO DỮ LIỆU DINH DƯỠNG QUỐC GIA HOA KỲ\nVới các nguyên liệu dạng commodity (cá, cua, mực, tôm, trứng gà, đậu phụ, phô mai, thịt gà), hệ thống tham chiếu thêm USDA FoodData Central tại fdc.nal.usda.gov (bộ SR Legacy và Foundation Foods) để neo đặc tính vật liệu và thành phần tham chiếu quốc tế. USDA công bố thành phần dinh dưỡng và khối lượng gam theo đơn vị đo (gram weight per measure), không công bố mật độ khối bày món; do đó vai trò của FDC trong hệ thống là nguồn neo tham chiếu, không phải nguồn mật độ hiệu dụng.",
+    "metadata": {
+      "source": "data_provenance_sources",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "a06612d4-8655-5fc9-a5f4-fa5711db18e9",
+    "text": "PHÂN LOẠI NGUỒN (SOURCE TIERS) — MỨC ĐỘ TIN CẬY GIẢM DẦN\nCấp 1 \"vn_nin_2017\": giá trị lấy trực tiếp từ Bảng TPTP Việt Nam 2017 qua cổng Viện Dinh dưỡng — mức tin cậy cao nhất, áp dụng cho phần lớn 68 lớp. Cấp 2 \"usda_fdc\": commodity tương đương theo USDA FoodData Central — áp dụng cho nhóm nguyên liệu đạm động vật, đậu phụ, phô mai. Cấp 3 \"literature\": giá trị khoa học thực phẩm cho nhóm món tương ứng (ví dụ mật độ khối bày món của các món nước, món xào) khi không có dòng dữ liệu trực tiếp. Cấp 4 \"category_estimate\": ước tính kỹ thuật theo nhóm món (soup_bowl, rice_bowl, flat_plate...) chỉ dùng làm phương án cuối và luôn được gắn nhãn nguồn để giao diện cảnh báo người dùng.",
+    "metadata": {
+      "source": "data_provenance_sources",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "3b153343-f90f-589d-b100-92bf81846dcd",
+    "text": "QUY TRÌNH KIỂM CHỨNG VÀ LỖI ĐÃ SỬA\nBốn lớp kiểm chứng đang vận hành: (1) đối chiếu chéo NIN ↔ Bảng TPTP trên thucdongiadinh.vn theo tên tiếng Việt có dấu, (2) audit TRỰC TIẾP giá trị per-100g mà ứng dụng dùng để tính dinh dưỡng khẩu phần (mass × per-100g) với bảng đối chiếu — mỗi lớp nhận verdict match/variant/review, (3) kiểm chứng vật lý mật độ bằng mô hình thành phần song song Choi–Okos 1986 — mật độ bày món không được vượt mật độ vật liệu suy ra từ thành phần 100g, và (4) kiểm tra nhất quán projection giữa class_names.py và mapping SSOT. Các lỗi đã phát hiện và SỬA với bằng chứng nguồn: (a) lớp \"Trứng\" từng ánh xạ nhầm sang bản ghi \"Quả trứng gà, tươi\" — trái cây canistel, không phải trứng gà — đã re-map về \"Trứng gà ta\" (Mã 9001); (b) lớp \"Bò kho\" từng ánh xạ nhầm sang \"Bánh mỳ sốt vang\" — đã re-map về \"Thịt bò kho\" (VPF-000053); (c) \"Nấm\" re-anchor về \"Nấm mỡ (Nấm tây)\" — nấm generic; (d) 17 lớp nguyên liệu có macro không truy vết được nguồn đã được align về đúng dòng Bảng TPTP VN 2017 được trích dẫn; (e) 12 bản ghi món ăn NIN bị chuẩn hóa khẩu phần sai (Bánh cuốn 440 kcal/miền chia 100g; Lẩu thập cẩm 2605 kcal/nồi chia 450g; Phô mai 58 kcal/1 miếng tam giác chia 100g; Súp ngô cua 145 kcal/cup chia 450g...) — khẩu phần thật được suy ra từ năng lượng gốc chia mốc per-100g của bảng đối chiếu hoặc giá trị đã kiểm chứng, sau đó toàn bộ per-100g và vi chất được tính lại (công cụ scripts/fix_serving_sizes.py, idempotent). Kết quả cuối: audit đầu vào tính toán 27 match / 8 variant / 5 variant-công-thức / 28 chưa có dòng tương đương; 0 cờ vật lý mật độ. Hai lớp được GIỮ NGUYÊN do không có bản ghi uy tín thay thế: \"Mì\" (chỉ có dòng khô, lớp tính theo basis nấu chín) và \"Gỏi cuốn\" (NIN/TDGD không có bản ghi gỏi cuốn — dùng fallback phân-rã thành phần).",
+    "metadata": {
+      "source": "data_provenance_sources",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "7c0ab46a-4a64-5f46-ab45-8f406e6d8d3f",
+    "text": "== DINH DƯỠNG CHO CÁC BỆNH LÝ MÃN TÍNH ==\nNguồn: WHO, NIH, American Diabetes Association (ADA), American Heart Association (AHA), Bộ Y tế Việt Nam",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "85a01671-fe54-5047-b6fd-e541b1a6329a",
+    "text": "TIỂU ĐƯỜNG TYPE 2 — NGUYÊN TẮC ĂN UỐNG\nTiểu đường type 2 là bệnh mãn tính liên quan đến kháng insulin và rối loạn chuyển hóa đường. Chế độ ăn đóng vai trò then chốt trong kiểm soát đường huyết.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "a16b46fb-01d1-5240-b195-f4cb2343068e",
+    "text": "Kiểm soát carbohydrate: Không cần loại bỏ hoàn toàn carb nhưng cần kiểm soát chất lượng và số lượng. Ưu tiên carb có chỉ số đường huyết (GI) thấp: gạo lứt, ngũ cốc nguyên hạt, đậu các loại, rau củ không tinh bột. Tránh: nước ngọt, đồ ngọt, gạo trắng ăn quá nhiều, bánh mì trắng, cháo trắng (GI rất cao).",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f908dedf-30ce-5bc5-bb2b-5ac3871550bc",
+    "text": "Phương pháp đĩa thức ăn cho người tiểu đường (ADA Plate Method):\n- 1/2 đĩa = rau không tinh bột (rau xanh, dưa leo, bông cải)\n- 1/4 đĩa = protein nạc (cá, gà, đậu hũ, trứng)\n- 1/4 đĩa = ngũ cốc/tinh bột (gạo lứt, khoai lang, ngô)\nTránh thức ăn ngọt, nước ép trái cây, rượu bia.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "e39fbee1-1768-563e-a1d6-01e69b498cb0",
+    "text": "Các món ăn Việt Nam phù hợp với người tiểu đường:\n- Canh rau xanh (ít calo, nhiều chất xơ)\n- Gỏi cuốn (không chiên, nhiều rau)\n- Cá hấp/luộc\n- Đậu hũ các dạng (luộc, hấp — không chiên)\n- Rau muống xào ít dầu\nCần hạn chế: cơm trắng nhiều, phở, bún, cháo (nhiều tinh bột tinh chế), các món chiên.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "ac9d1331-e650-5fef-a3d1-b0ebbce58900",
+    "text": "Chỉ số đường huyết (GI) của một số thực phẩm thông dụng trong ẩm thực Việt:\n- Gạo trắng: GI 64–93 (cao) — ăn vừa phải, kết hợp với protein và chất xơ để giảm GI bữa ăn\n- Cháo trắng: GI 78–87 (rất cao) — hạn chế\n- Bún/phở: GI 40–75 — tùy cách chế biến, phần protein và rau kèm theo\n- Bánh mì Việt Nam: GI ~70 — ăn vừa phải\n- Khoai lang: GI 44–61 (trung bình thấp) — tốt hơn gạo trắng\n- Đậu các loại: GI 20–45 (thấp) — rất phù hợp",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f15b7938-6fcf-560f-8aeb-558d9a134678",
+    "text": "TĂNG HUYẾT ÁP — NGUYÊN TẮC ĂN UỐNG\nTăng huyết áp (huyết áp ≥ 140/90 mmHg) ảnh hưởng đến 26% người Việt Nam trưởng thành.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "b400061d-60c6-5c33-ae1b-ae523722e2a5",
+    "text": "Natri/Muối: Đây là yếu tố quan trọng nhất. Giảm từ 10g xuống 6g muối/ngày có thể giảm huyết áp tâm thu 4–6 mmHg. Mục tiêu: < 5g muối/ngày (< 2000mg natri). Trong ẩm thực Việt, nguồn muối chính: nước mắm, mắm tôm, mắm ruốc, tương, xì dầu, nước dùng. Mẹo giảm muối: nấu nhạt và chấm ít; thay nước mắm bằng nước cốt chanh và ớt để tạo vị.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "66d2711a-fed1-561b-99a3-bc100ea5ae80",
+    "text": "Kali (Potassium): Tăng kali giúp đối trọng tác dụng của natri và hạ huyết áp. Mục tiêu: 3500–4700mg/ngày. Nguồn kali tốt: chuối (422mg/quả), khoai lang (541mg/củ), rau bina/cải xanh, cà chua, đậu. Trong ẩm thực Việt: rau muống, rau ngót, bí đỏ đều giàu kali.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "3d205a38-4c7b-5e7d-9ac1-38d1a40e9d4e",
+    "text": "Magie và Canxi: Cũng hỗ trợ kiểm soát huyết áp. Nguồn magie: hạt bí, các loại đậu, rau lá xanh. Nguồn canxi: sữa, đậu hũ, tôm tép, cá nhỏ.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "8cc7a0df-4e10-5fed-b010-4f2fde0f5e47",
+    "text": "Cần tránh tuyệt đối: rượu bia (làm tăng huyết áp); thực phẩm chế biến nhiều muối (xúc xích, lạp xưởng, đồ hộp, mì gói); cafein quá nhiều.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f3db34ac-1651-5dbe-95dd-36f144b68307",
+    "text": "MỠ MÁU CAO (HYPERLIPIDEMIA / HIGH CHOLESTEROL)\nCholesterol toàn phần > 200 mg/dL, LDL-cholesterol > 130 mg/dL là các ngưỡng cần chú ý.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "5a125f7f-3ed1-5a10-96ce-f3a6e94e0d8b",
+    "text": "Chất béo bão hòa (Saturated Fat): Yếu tố làm tăng LDL-cholesterol mạnh nhất. Giới hạn < 7% năng lượng (tương đương <15g/ngày với 2000 kcal). Nguồn trong ẩm thực Việt: mỡ lợn, bơ, dừa, phần da thịt, lòng đỏ trứng nhiều.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "26c51d50-0803-55eb-ba31-c4a038677308",
+    "text": "Trans Fat: Tăng LDL và giảm HDL (double-bad). Tránh hoàn toàn. Có trong margarine, đồ chiên công nghiệp, bánh quy, bánh ngọt.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "2acd4b78-1b63-594b-84ba-03383edf5c2b",
+    "text": "Chất béo có lợi (Unsaturated Fat): Omega-3 từ cá béo (cá thu, cá hồi, cá trích), hạt lanh, hạt chia, óc chó giúp giảm triglyceride và bảo vệ tim mạch. Dầu olive và omega-9 giúp tăng HDL.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "e2cdca0f-1cd6-595a-b374-dbbf67d4af91",
+    "text": "Chất xơ hòa tan (Soluble Fiber): Giảm cholesterol LDL bằng cách kết hợp với axit mật trong ruột. Có trong yến mạch, đậu các loại, táo, lê, cà rốt. Mục tiêu: 5–10g chất xơ hòa tan/ngày có thể giảm LDL 5%.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "2023ffc9-4c09-57fb-9b5f-07282640c3d1",
+    "text": "Thực phẩm tốt cho người mỡ máu cao trong ẩm thực Việt: cá (hấp/luộc), đậu hũ, rau xanh nhiều, giá đỗ, nấm, tỏi (tỏi có đặc tính giảm cholesterol nhẹ). Hạn chế: thịt mỡ, da thịt, phủ tạng (gan, lòng), đồ chiên.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "fd6da741-368a-5dbc-8f5f-e83613dd8103",
+    "text": "BỆNH THẬN MÃN TÍNH — NGUYÊN TẮC ĂN UỐNG\nNgười bệnh thận mãn (CKD) cần hạn chế: Protein (giảm gánh nặng lọc máu — thường 0.6–0.8g/kg/ngày tùy giai đoạn); Kali (nếu kali máu cao — tránh chuối, cam, khoai tây nhiều); Photpho (hạn chế sữa, đồ uống có gas, thịt chế biến); Natri (như tăng huyết áp). Chế độ ăn cho người bệnh thận cần được bác sĩ hoặc chuyên gia dinh dưỡng tư vấn cụ thể.",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "bd5e9ba5-0ae7-583e-a04e-450c3ae50c91",
+    "text": "BỆNH GÚT (GOUT) — NGUYÊN TẮC ĂN UỐNG\nGút là bệnh do tích tụ axit uric. Cần hạn chế thực phẩm giàu purine: nội tạng (gan, thận, lòng), cá trích, cá thu, tôm, cua, thịt đỏ nhiều. Hoàn toàn tránh: rượu bia (đặc biệt bia). Tốt cho người gút: nước (uống ≥ 2 lít/ngày), rau xanh, trái cây (trừ dứa và một số trái cây có purine cao), sữa ít béo (giúp giảm axit uric).",
+    "metadata": {
+      "source": "medical_conditions",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "8d09cf5c-d0d5-577d-9520-ba61773c2675",
+    "text": "== HƯỚNG DẪN DINH DƯỠNG NIH VÀ USDA ==\nNguồn: Viện Y tế Quốc gia Hoa Kỳ (NIH) và Bộ Nông nghiệp Hoa Kỳ (USDA Dietary Guidelines 2020–2025)",
+    "metadata": {
+      "source": "nih_usda_dietary",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "4c525cde-4da5-52f8-b4d3-9be293262b6f",
+    "text": "USDA DIETARY GUIDELINES 2020–2025 — NGUYÊN TẮC CỐT LÕI\nUSDA Dietary Guidelines 2020–2025 nhấn mạnh 4 nguyên tắc:\n1. Theo mô hình ăn uống lành mạnh trong suốt cuộc đời ở mọi giai đoạn.\n2. Tùy chỉnh theo sở thích, nhu cầu văn hóa, ngân sách trong giới hạn dinh dưỡng.\n3. Tập trung vào thực phẩm giàu dinh dưỡng (nutrient-dense) — nhiều vitamin, khoáng chất, ít đường và chất béo bão hòa thêm vào.\n4. Hạn chế thực phẩm và đồ uống có đường thêm, chất béo bão hòa và sodium.",
+    "metadata": {
+      "source": "nih_usda_dietary",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "68f00991-6065-5d01-94f5-05c663cd864b",
+    "text": "USDA MYPLATE — ĐĨA THỨC ĂN CÂN BẰNG\nMyPlate hướng dẫn cách phân chia đĩa thức ăn:\n- 1/2 đĩa = Rau củ và trái cây (ưu tiên đa dạng màu sắc)\n- 1/4 đĩa = Ngũ cốc (ít nhất 1/2 là ngũ cốc nguyên hạt)\n- 1/4 đĩa = Protein nạc (thịt gà, cá, đậu, trứng, các loại hạt)\n- Uống sữa ít béo/không béo hoặc đồ uống giàu canxi thay thế\nÁp dụng cho ẩm thực Việt: cơm (1/4) + rau xào hoặc canh rau (1/2) + thịt/cá/đậu (1/4) là mô hình rất phù hợp.",
+    "metadata": {
+      "source": "nih_usda_dietary",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "99211834-34bc-53c1-84fb-b4eb8df55a60",
+    "text": "GIỚI HẠN HÀNG NGÀY — USDA 2020–2025 (cho 2000 kcal/ngày)\n- Đường thêm vào (Added sugars): < 50g/ngày (< 10% năng lượng)\n- Chất béo bão hòa: < 22g/ngày (< 10% năng lượng)\n- Sodium (muối): < 2300mg/ngày (≈ < 5.75g muối)\n- Rượu: ≤ 1 ly/ngày với nữ, ≤ 2 ly/ngày với nam",
+    "metadata": {
+      "source": "nih_usda_dietary",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "cc81bd33-04e8-5953-b362-2a0df3664405",
+    "text": "USDA PROTEIN FOODS GROUP\nLượng protein khuyến nghị theo USDA: 5–7 ounce-equivalents/ngày (tùy tuổi và giới tính).\nNguồn protein được khuyến nghị (ưu tiên theo thứ tự): cá và hải sản (2–3 lần/tuần) > thịt gia cầm không da > đậu, đậu phụ, hạt các loại > trứng > thịt đỏ nạc (hạn chế thịt đỏ và thịt chế biến).\nTrong ẩm thực Việt: cá, tôm, gà luộc, đậu hũ là những lựa chọn protein xuất sắc.",
+    "metadata": {
+      "source": "nih_usda_dietary",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "2dc440e8-f333-52e3-ab7f-6f707c27013b",
+    "text": "USDA NHÓM NGŨ CỐC\nUSDA khuyến nghị ít nhất 50% ngũ cốc là nguyên hạt (whole grain). Gạo lứt, ngũ cốc nguyên hạt, bánh mì nguyên lúa mì là lựa chọn tốt. Gạo trắng vẫn là nền tảng ẩm thực Việt — để cải thiện, kết hợp thêm đậu các loại (bổ sung chất xơ và protein), ăn gạo lứt một phần, hoặc kiểm soát khẩu phần cơm.",
+    "metadata": {
+      "source": "nih_usda_dietary",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "972caec6-1dfd-55c0-8ed0-10d94b8724b9",
+    "text": "NIH — NOUT INTAKE RECOMMENDATIONS\nNIH (National Institutes of Health) hỗ trợ các Dietary Reference Intakes (DRI) được phát triển bởi National Academy of Medicine:",
+    "metadata": {
+      "source": "nih_usda_dietary",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "d10ac0c6-f879-5b54-9e29-bf7f02465011",
+    "text": "NHU CẦU DINH DƯỠNG KHUYẾN NGHỊ CHO NGƯỜI VIỆT NAM (NCDDKN 2016)\nBộ Y tế Việt Nam ban hành Nhu Cầu Dinh Dưỡng Khuyến Nghị (NCDDKN) 2016 dựa trên dữ liệu dân số Việt Nam. Một số điểm khác biệt so với chuẩn quốc tế do đặc điểm tầm vóc người Việt nhỏ hơn trung bình thế giới.",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "4aedb79d-ddac-5f16-9657-c49a4be91492",
+    "text": "Năng lượng khuyến nghị cho người Việt Nam trưởng thành:\n- Nam 18–29 tuổi: 2200 kcal/ngày (vận động nhẹ), 2700 kcal (vận động vừa), 3200 kcal (vận động nặng)\n- Nữ 18–29 tuổi: 1800 kcal/ngày (vận động nhẹ), 2200 kcal (vận động vừa), 2600 kcal (vận động nặng)\n- Phụ nữ mang thai: +360 kcal/ngày (tam cá nguyệt 2), +475 kcal/ngày (tam cá nguyệt 3)\n- Phụ nữ cho con bú: +505 kcal/ngày (6 tháng đầu)",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "ea753607-fdd1-5c75-9154-fa97b977466f",
+    "text": "Protein khuyến nghị:\n- Nam và nữ trưởng thành: 60–65g/ngày\n- Protein nên chiếm 12–14% tổng năng lượng\n- Tỷ lệ protein động vật/thực vật: ≥ 30% từ động vật (theo NCDDKN Việt Nam)",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "e2ed3635-c476-50d9-becf-67ef633640a5",
+    "text": "Chất béo khuyến nghị cho người Việt:\n- 20–25% tổng năng lượng\n- Axit béo thiết yếu omega-6: 2.5–9% tổng năng lượng\n- Axit béo omega-3: 0.5–2% tổng năng lượng",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f7a8c1fe-40a5-51ed-a601-cecc431e1eae",
+    "text": "TÌNH TRẠNG DINH DƯỠNG VIỆT NAM HIỆN NAY\nTheo số liệu Viện Dinh dưỡng Quốc gia 2020–2023:",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "098e39a2-97ee-5ab9-b001-ce981d5493c2",
+    "text": "Gánh nặng kép dinh dưỡng: Việt Nam đang đối mặt đồng thời với suy dinh dưỡng và thừa cân béo phì.\n- Tỷ lệ thừa cân béo phì người trưởng thành: ~19.6% (2020), tăng nhanh ở khu vực đô thị\n- Suy dinh dưỡng thấp còi trẻ em <5 tuổi: ~19.6% (2020), mục tiêu giảm xuống <15% vào 2030\n- Thiếu vi chất: Thiếu vitamin D (~50% dân số), thiếu sắt (~25% phụ nữ 15–49 tuổi), thiếu kẽm (~63% trẻ <5 tuổi)",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "2ebcd35a-f8e6-5a44-b95e-b48513cb44c2",
+    "text": "MƯỜI LỜI KHUYÊN DINH DƯỠNG HỢP LÝ — BỘ Y TẾ VIỆT NAM\n(Dựa trên Tháp dinh dưỡng Việt Nam 2016)",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "fc4528b7-8907-5a4b-a808-4f1f9598ef01",
+    "text": "1. Ăn đa dạng nhiều loại thực phẩm và đảm bảo đủ 4 nhóm: bột đường, chất đạm, chất béo, vitamin-khoáng chất.\n2. Phụ nữ có thai và cho con bú cần ăn thêm và bổ sung vi chất dinh dưỡng theo hướng dẫn.\n3. Cho trẻ bú mẹ sớm trong vòng 1 giờ đầu sau đẻ, bú hoàn toàn sữa mẹ trong 6 tháng đầu, ăn bổ sung đúng cách và tiếp tục cho bú đến 24 tháng.\n4. Ăn đủ 3 bữa, ưu tiên bữa sáng. Không bỏ bữa sáng.\n5. Sử dụng muối i-ốt và hạn chế ăn mặn — dưới 5g muối/ngày.\n6. Tăng cường ăn rau, quả chín và các thực phẩm giàu chất xơ.\n7. Sử dụng sữa và sản phẩm từ sữa phù hợp với từng lứa tuổi, đặc biệt cần thiết cho trẻ em, phụ nữ mang thai và người cao tuổi.\n8. Hạn chế ăn thức ăn có hàm lượng chất béo cao, thức ăn chiên, rán.\n9. Sử dụng đủ nước sạch và đồ uống hàng ngày (8 ly/ngày). Hạn chế uống rượu bia, không uống nước ngọt có đường.\n10. Thực hiện lối sống năng động. Duy trì cân nặng hợp lý. Vận động thể chất đều đặn.",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "a24d4a5d-4378-53b9-bcff-b441467b979a",
+    "text": "THÁP DINH DƯỠNG VIỆT NAM 2016\nTháp dinh dưỡng Việt Nam gồm 6 tầng (từ đáy lên):\nTầng 1 (nhiều nhất): Lương thực (gạo, ngô, khoai, mì) — 6–11 phần/ngày\nTầng 2: Rau lá và rau củ quả — 4–6 phần/ngày\nTầng 3: Đậu và sản phẩm từ đậu, cá, thịt, trứng — 3–5 phần/ngày\nTầng 4: Sữa và sản phẩm từ sữa — 2–3 phần/ngày\nTầng 5: Dầu mỡ — 4 thìa cà phê/ngày (hạn chế)\nTầng 6 (ít nhất): Đường, muối — hạn chế tối đa",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "fa026529-dc2a-5c73-a6da-1f825f4bd701",
+    "text": "PHÒNG NGỪA CÁC BỆNH KHÔNG LÂY NHIỄM — BỘ Y TẾ VIỆT NAM\nViệt Nam đang đối mặt với gia tăng các bệnh không lây nhiễm (NCD) liên quan đến dinh dưỡng:\n- Tăng huyết áp: 26.2% người trưởng thành\n- Tiểu đường: 7.3% người trưởng thành\n- Rối loạn mỡ máu: > 30% người trưởng thành\n- Ung thư liên quan dinh dưỡng ngày càng tăng",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "ae3d9726-801f-5dde-adee-68712017b52a",
+    "text": "Bộ Y tế Việt Nam khuyến nghị phòng ngừa thông qua: giảm tiêu thụ muối và đường; tăng vận động thể lực; không hút thuốc; hạn chế rượu bia; ăn đủ rau trái cây; kiểm soát cân nặng.",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "2ea20445-4e26-50a0-9cd2-f8a13b785b41",
+    "text": "MÔ HÌNH ĂN UỐNG TRUYỀN THỐNG VIỆT NAM — LỢI THẾ SỨC KHỎE\nẨm thực truyền thống Việt Nam có nhiều đặc điểm rất tốt cho sức khỏe:\n- Nhiều rau xanh và thảo mộc: giàu chất xơ, vitamin, chất chống oxy hóa\n- Nhiều cá và hải sản: omega-3, protein nạc, ít chất béo bão hòa\n- Ít chất béo bão hòa so với chế độ ăn phương Tây\n- Nhiều nước (canh, cháo, nước uống): hỗ trợ thải độc và no lâu\n- Lên men tự nhiên (dưa chua, mắm): cung cấp probiotic",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "1233e62e-39fe-5ca4-84a4-a58caeca27eb",
+    "text": "Thay đổi không lành mạnh gần đây trong ẩm thực Việt:\n- Tăng tiêu thụ thức ăn nhanh (fast food) và đồ uống có đường\n- Tăng ăn thịt đỏ và thịt chế biến (xúc xích, lạp xưởng)\n- Giảm ăn rau xanh ở thế hệ trẻ đô thị\n- Tăng tiêu thụ muối qua đồ ăn chế biến sẵn và đồ ăn đường phố",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "84aff8f6-7b9b-58df-9d32-528cc3083153",
+    "text": "PROTEIN TỪ THỰC VẬT TRONG ẨM THỰC VIỆT — NGUỒN ĐẠM LÀNH MẠNH\nĐậu phụ (đậu hũ): 8–17g protein/100g, giàu canxi, isoflavone (chống oxy hóa). Phù hợp cho mọi lứa tuổi, đặc biệt người không ăn thịt.\nĐậu xanh, đậu đỏ, đậu đen: 20–24g protein/100g khô, nhiều chất xơ và sắt.\nĐậu phộng (lạc): 25g protein/100g, giàu chất béo không bão hòa và magie.\nHạt vừng (mè): giàu canxi (~97mg/tbsp), protein, và lignin — tốt cho xương.",
+    "metadata": {
+      "source": "vietnam_moh_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "8a1791d5-addd-50c6-bd45-b49f63967b8e",
+    "text": "== QUẢN LÝ CÂN NẶNG VÀ CHUYỂN HÓA ==\nNguồn: NIH, WHO, ACSM (American College of Sports Medicine), nghiên cứu dinh dưỡng hiện đại",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "31a2bb6f-bbdf-560d-bbb0-5a51768cfedd",
+    "text": "NGUYÊN TẮC CƠ BẢN CÂN BẰNG NĂNG LƯỢNG\nCân nặng được kiểm soát bởi phương trình đơn giản: Calo nạp vào vs. Calo tiêu thụ.\n- Dư calo (surplus): ~+3500 kcal tích lũy = +0.45kg mỡ\n- Thiếu hụt calo (deficit): ~-3500 kcal tiêu hao = -0.45kg mỡ\n- Giảm cân an toàn: 0.5–1 kg/tuần = cần thiếu hụt 500–1000 kcal/ngày",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "0844f732-c257-5f95-8879-d671e527ace3",
+    "text": "TDEE (TOTAL DAILY ENERGY EXPENDITURE) — NĂNG LƯỢNG TIÊU THỤ HÀNG NGÀY\nTDEE bao gồm:\n1. BMR (Basal Metabolic Rate): năng lượng cơ thể tiêu thụ khi nghỉ ngơi hoàn toàn (~60–70% TDEE)\n2. TEF (Thermic Effect of Food): năng lượng tiêu hóa thức ăn (~10% TDEE)\n3. Activity Energy Expenditure: vận động thể chất và hoạt động hàng ngày (~20–30% TDEE)",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f82b96c6-fca6-5123-b404-bbbf79991934",
+    "text": "Công thức Mifflin-St Jeor (chính xác nhất hiện nay):\nNam: BMR = 10 × cân nặng (kg) + 6.25 × chiều cao (cm) - 5 × tuổi + 5\nNữ: BMR = 10 × cân nặng (kg) + 6.25 × chiều cao (cm) - 5 × tuổi - 161\nTDEE = BMR × Activity Factor (1.2 đến 1.9)",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "700e0809-5802-5a53-9475-cc8ea53fa8f6",
+    "text": "Mức độ vận động (Activity Factor):\n- 1.2: Ít vận động (ngồi hầu hết ngày, không tập thể dục)\n- 1.375: Vận động nhẹ (tập 1–3 ngày/tuần)\n- 1.55: Vận động vừa (tập 3–5 ngày/tuần)\n- 1.725: Vận động nhiều (tập 6–7 ngày/tuần, cường độ cao)\n- 1.9: Vận động cực nhiều (tập 2 lần/ngày, lao động nặng)",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "746bdf11-64d1-5275-9f33-d272f0fd84db",
+    "text": "GIẢM CÂN (WEIGHT LOSS)\nChiến lược giảm cân bền vững theo NIH và WHO:\nCalo: Tạo thiếu hụt 300–500 kcal/ngày. Không nên ăn dưới 1200 kcal/ngày (nữ) hoặc 1500 kcal/ngày (nam) — nguy hiểm cho sức khỏe.",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "5639e6f0-e67d-5fa8-a38d-53912153604e",
+    "text": "Protein cao trong giảm cân: Protein giúp duy trì cơ bắp khi giảm cân. Mục tiêu: 1.2–1.6 g/kg cân nặng hiện tại/ngày. Các thực phẩm protein tốt: cá, ức gà, trứng trắng, đậu phụ, sữa chua Hy Lạp.",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f3b59c5a-6361-5319-8087-d94eb02e734c",
+    "text": "Chiến lược ăn uống cho giảm cân:\n- Ăn nhiều protein và chất xơ để tăng cảm giác no\n- Ăn rau trước bữa ăn để giảm lượng tinh bột hấp thu sau đó\n- Kiểm soát khẩu phần thay vì loại bỏ hoàn toàn nhóm thực phẩm\n- Ưu tiên thực phẩm nguyên chất, ít chế biến\n- Không bỏ bữa sáng — nghiên cứu cho thấy bỏ bữa sáng có thể tăng ăn quá mức buổi tối\n- Ăn chậm, nhai kỹ — não cần ~20 phút để nhận tín hiệu no từ dạ dày",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "96f95528-b029-520f-b21d-45f2fceef6e7",
+    "text": "Những điều cần tránh khi giảm cân:\n- Crash diet (< 800 kcal/ngày): mất cơ, giảm trao đổi chất, yo-yo effect\n- Loại bỏ hoàn toàn carbohydrate dài hạn: không bền vững\n- Thực phẩm \"diet\" chế biến sẵn: thường nhiều đường hoặc hóa chất thay thế",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "3357bedb-5f05-54b3-9a79-86eeea3f403d",
+    "text": "Áp dụng với ẩm thực Việt Nam khi giảm cân:\n- Ưu tiên: cháo gà ít cơm, phở ít bánh nhiều thịt và rau, gỏi cuốn tươi, canh rau ít dầu, cá hấp\n- Hạn chế: cơm chiên, bún chả nhiều thịt mỡ, bánh xèo, chả giò, đồ ngọt\n- Uống nhiều nước (2–2.5 lít/ngày) — giúp kiểm soát cơn thèm ăn và hỗ trợ chuyển hóa",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "2ad1bcb4-397b-55a0-b195-bac1509dc122",
+    "text": "TĂNG CÂN / TĂNG CƠ (WEIGHT GAIN / MUSCLE BUILDING)\nĐể tăng cơ bắp (lean mass) thay vì mỡ, cần kết hợp thặng dư calo nhỏ và tập lực (resistance training).",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "9876a939-b6a7-51dc-bd29-3948cdad0250",
+    "text": "Calo thặng dư: +250–500 kcal/ngày so với TDEE cho phép tăng cân từ từ. Tăng quá nhanh (>1 kg/tuần) phần lớn là mỡ.",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f5666774-e093-5dd2-bad1-04fb96ea1f12",
+    "text": "Protein cho tăng cơ (ACSM và ISSN): 1.6–2.2 g/kg cân nặng/ngày là tối ưu cho tăng cơ. Phân bổ đều: 3–5 bữa protein mỗi ngày, mỗi bữa 20–40g protein là hiệu quả nhất (protein synthesis rate giới hạn ~25–40g/lần).",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "ac9c9cd0-34e2-5119-8185-e75435e1a26d",
+    "text": "Timing protein (protein timing): Protein sau tập lực trong vòng 2 giờ hỗ trợ phục hồi và tổng hợp cơ. Protein trước ngủ (casein) hỗ trợ tổng hợp cơ ban đêm.",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "f0934a78-2749-5a7b-9b1c-739350333324",
+    "text": "Nguồn protein tốt trong ẩm thực Việt cho người tăng cơ: trứng luộc, ức gà luộc, cá hấp, đậu hũ, tôm luộc, thịt bò nạc, sữa tươi không đường. Tránh protein chiên nhiều dầu làm tăng calo không cần thiết.",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "45c45539-8943-51cb-9f70-315e7cdc68d5",
+    "text": "Carbohydrate cho tăng cơ: Carb cung cấp glycogen — nhiên liệu cho tập luyện cường độ cao. Tiêu thụ carb trước tập 1–2 giờ (cơm, bánh mì, chuối). Sau tập: kết hợp protein + carb để tái tổng hợp glycogen và phục hồi cơ.",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "4f2a390a-9b4a-55dc-9709-ee118e3668e0",
+    "text": "GIỮ CÂN (WEIGHT MAINTENANCE)\nNghiên cứu cho thấy giữ cân sau giảm cân là thách thức lớn nhất. Chiến lược hiệu quả:\n- Duy trì thói quen ăn uống đã giúp giảm cân — không quay về chế độ cũ\n- Tập thể dục đều đặn: ít nhất 150–300 phút vận động vừa/tuần (WHO)\n- Theo dõi cân nặng định kỳ (1–2 lần/tuần) để phát hiện sớm tăng cân trở lại\n- Ăn sáng đều đặn và duy trì giờ ăn ổn định\n- Kiểm soát stress và ngủ đủ giấc (ngủ < 6h/đêm làm tăng hormone đói ghrelin)",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "8baaff5e-d744-52e7-9f63-c9b46096679b",
+    "text": "SỤT CÂN KHÔNG CHỦ Ý — DẤU HIỆU NGUY HIỂM\nGiảm > 5% cân nặng trong 6–12 tháng mà không cố ý có thể là dấu hiệu bệnh lý nghiêm trọng (ung thư, cường giáp, HIV, trầm cảm, tiểu đường không kiểm soát). Cần thăm khám bác sĩ ngay.",
+    "metadata": {
+      "source": "weight_management",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "d576116c-d0f2-569a-ba54-fb7def0fdd0c",
+    "text": "== HƯỚNG DẪN DINH DƯỠNG WHO VÀ FAO ==\nNguồn: Tổ chức Y tế Thế giới (WHO) và Tổ chức Nông Lương Liên Hợp Quốc (FAO)",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "ecace075-fb06-539e-aec1-8fb78f0cc60a",
+    "text": "NĂNG LƯỢNG VÀ MACRONUTRIENTS (WHO/FAO 2003, updated 2023)\nWHO khuyến nghị phân phối năng lượng hàng ngày như sau:\n- Carbohydrate: 55–75% tổng năng lượng hàng ngày\n- Chất béo (Fat): 15–30% tổng năng lượng — ưu tiên chất béo không bão hòa (unsaturated)\n- Protein: 10–15% tổng năng lượng — tối thiểu 0.83 g/kg trọng lượng cơ thể/ngày\n- Chất béo bão hòa (Saturated fat): dưới 10% tổng năng lượng\n- Chất béo chuyển hóa (Trans fat): dưới 1% tổng năng lượng",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "31ee5dd4-4774-5748-aff1-bb319a710271",
+    "text": "ĐƯỜNG TỰ DO (Free Sugars) — WHO 2015\nWHO khuyến nghị mạnh mẽ: lượng đường tự do (thêm vào trong chế biến) nên dưới 10% tổng năng lượng mỗi ngày. Khuyến nghị bổ sung: giảm xuống dưới 5% (khoảng 25g/ngày cho người ăn 2000 kcal) để có thêm lợi ích sức khỏe. Đường tự do bao gồm: đường cát, mật ong, si-rô, nước ép trái cây. Không bao gồm đường tự nhiên trong rau củ quả nguyên.",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "5b159558-afba-5837-bf8d-e5c3abc81cdd",
+    "text": "MUỐI VÀ NATRI (Salt/Sodium) — WHO 2012, reaffirmed 2023\nWHO khuyến nghị: dưới 5g muối/ngày (tương đương dưới 2g Natri/ngày) cho người trưởng thành. Trẻ em cần ít hơn tùy theo độ tuổi. Hầu hết người Việt Nam tiêu thụ muối cao hơn mức khuyến nghị do nước mắm, mắm tôm, và nước dùng. Giảm muối là biện pháp hiệu quả nhất để phòng ngừa tăng huyết áp và bệnh tim mạch. 1g muối = 400mg Natri.",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "56dc6f1f-e4e9-553f-83d3-a27c5e54c213",
+    "text": "CHẤT XƠ (Dietary Fiber) — FAO/WHO 2003\nFAO và WHO khuyến nghị: ít nhất 25g chất xơ/ngày. Chất xơ hòa tan (trong yến mạch, đậu, táo) giúp giảm cholesterol LDL. Chất xơ không hòa tan (trong rau, ngũ cốc nguyên hạt) hỗ trợ tiêu hóa và phòng ung thư đại tràng. Người Việt thường nhận đủ chất xơ qua rau xanh và các loại đậu trong ẩm thực truyền thống.",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "6652ff80-a07c-5615-9bc3-a9ca7c6e02dd",
+    "text": "CHẤT BÉO — FAO/WHO JOINT EXPERT CONSULTATION 2010\nKhông phải tất cả chất béo đều xấu. Phân loại:\n- Chất béo không bão hòa đa (PUFA — omega-3, omega-6): có lợi cho tim mạch, có trong cá, hạt lanh, hạt chia\n- Chất béo không bão hòa đơn (MUFA): có trong dầu olive, bơ, các loại hạt — bảo vệ tim mạch\n- Chất béo bão hòa (SFA): có trong mỡ động vật, dầu dừa, dầu cọ — nên hạn chế (<10% năng lượng)\n- Trans fat: hoàn toàn nên tránh (từ margarine, đồ chiên công nghiệp)",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "650a59ba-856d-5f8f-89ff-c37b1eb02568",
+    "text": "PROTEIN — WHO/FAO/UNU 2007\nNhu cầu protein tối thiểu: 0.66 g/kg trọng lượng cơ thể/ngày (safe level). Nhu cầu thực tế khuyến nghị: 0.83 g/kg/ngày. Người hoạt động thể lực cao và vận động viên có thể cần 1.2–2.0 g/kg/ngày. Nguồn protein tốt từ ẩm thực Việt: thịt gà, cá, đậu phụ, tôm, trứng. Protein động vật đầy đủ amino acid thiết yếu hơn protein thực vật — nhưng kết hợp đậu + gạo cũng cung cấp đủ amino acid.",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "dd3ea35c-b1a7-5b23-9453-3052e7b04f6d",
+    "text": "MICRONUTRIENTS — WHO/FAO\nSắt (Iron): Nam 8mg/ngày, Nữ premenopausal 18mg/ngày. Nguồn: thịt đỏ, gan, rau lá xanh đậm, đậu. Hấp thu tốt hơn khi ăn cùng vitamin C.\nCanxi (Calcium): 700–1000mg/ngày. Nguồn: sữa, phô mai, tôm, cá nhỏ ăn cả xương, rau lá xanh đậm.\nVitamin D: 15–20 mcg (600–800 IU)/ngày. Nguồn: ánh nắng mặt trời, cá béo, trứng, sữa tăng cường.\nKẽm (Zinc): 8–11mg/ngày. Nguồn: thịt đỏ, hải sản (đặc biệt hàu), hạt bí đỏ.\nFolate (B9): 400 mcg/ngày, 600 mcg cho phụ nữ mang thai. Nguồn: rau lá xanh, đậu, ngũ cốc tăng cường.",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "e64ac17c-1e69-544d-9ad0-9ee85728c153",
+    "text": "CHỈ SỐ KHỐI CƠ THỂ BMI — WHO CLASSIFICATION\nGầy (Underweight): BMI < 18.5\nBình thường (Normal weight): 18.5 – 24.9\nThừa cân (Overweight): 25.0 – 29.9\nBéo phì cấp 1 (Obese Class I): 30.0 – 34.9\nBéo phì cấp 2 (Obese Class II): 35.0 – 39.9\nBéo phì nặng (Obese Class III): ≥ 40.0\nLưu ý: Người châu Á có nguy cơ mắc bệnh tim mạch và tiểu đường ở mức BMI thấp hơn — WHO đề xuất ngưỡng hành động sớm hơn ở BMI 23 (thừa cân) và 27.5 (béo phì) cho người châu Á.",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  },
+  {
+    "id": "8f318fa2-5179-5a24-91f9-bbd37c6daac7",
+    "text": "ĂN UỐNG LÀNH MẠNH — NGUYÊN TẮC CHUNG WHO\nTăng cường: rau xanh và trái cây (ít nhất 400g/ngày hoặc 5 phần); ngũ cốc nguyên hạt; đậu các loại; cá và thịt gia cầm không da; các loại hạt.\nHạn chế: thực phẩm chế biến sẵn; đồ chiên rán; nước ngọt có đường; thịt đỏ và thịt chế biến (xúc xích, lạp xưởng); rượu bia.\nTránh: trans fat; quá nhiều muối; thực phẩm siêu chế biến (ultra-processed foods).",
+    "metadata": {
+      "source": "who_fao_guidelines",
+      "category": "medical_nutrition",
+      "food_name": "",
+      "serving": ""
+    }
+  }
+]

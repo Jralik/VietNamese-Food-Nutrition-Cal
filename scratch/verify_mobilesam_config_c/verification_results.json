@@ -1,0 +1,289 @@
+{
+  "timestamp": "2026-11-28T23:47:36",
+  "cuda_visible_devices": "-1",
+  "torch_cuda_available": false,
+  "elapsed_s": 76.71,
+  "unit_and_contract": {
+    "prefers_full_res": true,
+    "default_backend": "mobilesam",
+    "enable_candidate_filter": true,
+    "enable_erosion": false,
+    "no_grabcut_or_in_source": true,
+    "cases": {
+      "valid_small_mask_below_2_3": {
+        "pass": true,
+        "mask_pixels": 3200,
+        "ratio_to_bbox": 0.1,
+        "emergency_fallback_count": 0
+      },
+      "candidate_filter_ge_2_3": {
+        "pass": true,
+        "mask_pixels": 24000,
+        "emergency_fallback_count": 0
+      },
+      "empty_mask_emergency_fallback": {
+        "pass": true,
+        "mask_pixels": 19200,
+        "emergency_fallback_count": 1,
+        "reasons": [
+          "TestDish:empty_or_invalid_mask"
+        ]
+      },
+      "zero_candidates_emergency_fallback": {
+        "pass": true,
+        "emergency_fallback_count": 1,
+        "reasons": [
+          "TestDish:empty_or_invalid_mask"
+        ]
+      },
+      "predict_exception_emergency_fallback": {
+        "pass": true,
+        "emergency_fallback_count": 1,
+        "reasons": [
+          "TestDish:prediction_exception:RuntimeError"
+        ]
+      },
+      "encode_exception_emergency_fallback": {
+        "pass": true,
+        "emergency_fallback_count": 1,
+        "reasons": [
+          "TestDish:encode_exception:RuntimeError"
+        ]
+      },
+      "model_unavailable_emergency_fallback": {
+        "pass": true,
+        "emergency_fallback_count": 1,
+        "reasons": [
+          "TestDish:model_unavailable"
+        ]
+      }
+    }
+  },
+  "coordinate_flow_spy": {
+    "portrait_20_9": {
+      "orig_size": [
+        1800,
+        4000
+      ],
+      "vol_size": [
+        900,
+        2000
+      ],
+      "mobilesam_input_shape": [
+        2000,
+        900,
+        3
+      ],
+      "aspect_ratio_match": true,
+      "bbox_exact_match": true,
+      "mask_shape_match": true,
+      "num_detections": 1,
+      "mask_pixels": [
+        293334
+      ],
+      "mask_in_bbox_ratios": [
+        1.0
+      ],
+      "emergency_fallback_count": 0,
+      "seg_backend_used": "MobileSAMSegmenter",
+      "estimations": [
+        {
+          "class_name": "Pho (Vietnamese noodle soup)",
+          "volume_cm3": 824.08,
+          "mass_g": 782.9
+        }
+      ]
+    },
+    "landscape_20_9": {
+      "orig_size": [
+        4000,
+        1800
+      ],
+      "vol_size": [
+        2000,
+        900
+      ],
+      "mobilesam_input_shape": [
+        900,
+        2000,
+        3
+      ],
+      "aspect_ratio_match": true,
+      "bbox_exact_match": true,
+      "mask_shape_match": true,
+      "num_detections": 1,
+      "mask_pixels": [
+        188906
+      ],
+      "mask_in_bbox_ratios": [
+        0.9981
+      ],
+      "emergency_fallback_count": 0,
+      "seg_backend_used": "MobileSAMSegmenter",
+      "estimations": [
+        {
+          "class_name": "Banh cuon (Rolled rice pancake)",
+          "volume_cm3": 199.11,
+          "mass_g": 179.2
+        }
+      ]
+    },
+    "ratio_4_3": {
+      "orig_size": [
+        1920,
+        2560
+      ],
+      "vol_size": [
+        1500,
+        2000
+      ],
+      "mobilesam_input_shape": [
+        2000,
+        1500,
+        3
+      ],
+      "aspect_ratio_match": true,
+      "bbox_exact_match": true,
+      "mask_shape_match": true,
+      "num_detections": 1,
+      "mask_pixels": [
+        342341
+      ],
+      "mask_in_bbox_ratios": [
+        1.0
+      ],
+      "emergency_fallback_count": 0,
+      "seg_backend_used": "MobileSAMSegmenter",
+      "estimations": [
+        {
+          "class_name": "Xoi (Sticky rice)",
+          "volume_cm3": 244.17,
+          "mass_g": 268.6
+        }
+      ]
+    }
+  },
+  "daemon_smoke_test": {
+    "daemon_ready": true,
+    "daemon_pid": 1064,
+    "stderr_log": "D:\\Document\\Year4_Semester1\\KhoaLuanTotNghiep\\FoodDetector-2 - V3\\scratch\\verify_mobilesam_config_c\\daemon_stderr.log",
+    "jobs": {
+      "portrait_20_9": {
+        "explicit_backend_arg": "<default>",
+        "worker_mode": "daemon",
+        "worker_pid": 1064,
+        "seg_backend_used": "MobileSAMSegmenter",
+        "seg_emergency_fallback_count": 0,
+        "seg_emergency_fallback_reasons": [],
+        "overlay_size": [
+          900,
+          2000
+        ],
+        "vol_size": [
+          900,
+          2000
+        ],
+        "scale_source": "aruco_marker",
+        "mm_per_pixel": 0.33286,
+        "num_estimations": 1,
+        "estimations": [
+          {
+            "class_name": "Pho (Vietnamese noodle soup)",
+            "mass_g": 782.9,
+            "volume_cm3": 824.08
+          }
+        ],
+        "roundtrip_ms": 5730.9,
+        "overlay_saved": "D:\\Document\\Year4_Semester1\\KhoaLuanTotNghiep\\FoodDetector-2 - V3\\scratch\\verify_mobilesam_config_c\\smoke_overlays\\daemon_overlay_portrait_20_9.jpg"
+      },
+      "landscape_20_9": {
+        "explicit_backend_arg": "mobilesam",
+        "worker_mode": "daemon",
+        "worker_pid": 1064,
+        "seg_backend_used": "MobileSAMSegmenter",
+        "seg_emergency_fallback_count": 0,
+        "seg_emergency_fallback_reasons": [],
+        "overlay_size": [
+          2000,
+          900
+        ],
+        "vol_size": [
+          2000,
+          900
+        ],
+        "scale_source": "aruco_marker",
+        "mm_per_pixel": 0.23101,
+        "num_estimations": 1,
+        "estimations": [
+          {
+            "class_name": "Banh cuon (Rolled rice pancake)",
+            "mass_g": 179.2,
+            "volume_cm3": 199.11
+          }
+        ],
+        "roundtrip_ms": 5927.0,
+        "overlay_saved": "D:\\Document\\Year4_Semester1\\KhoaLuanTotNghiep\\FoodDetector-2 - V3\\scratch\\verify_mobilesam_config_c\\smoke_overlays\\daemon_overlay_landscape_20_9.jpg"
+      },
+      "ratio_4_3": {
+        "explicit_backend_arg": "mobilesam",
+        "worker_mode": "daemon",
+        "worker_pid": 1064,
+        "seg_backend_used": "MobileSAMSegmenter",
+        "seg_emergency_fallback_count": 0,
+        "seg_emergency_fallback_reasons": [],
+        "overlay_size": [
+          1500,
+          2000
+        ],
+        "vol_size": [
+          1500,
+          2000
+        ],
+        "scale_source": "aruco_marker",
+        "mm_per_pixel": 0.23361,
+        "num_estimations": 1,
+        "estimations": [
+          {
+            "class_name": "Xoi (Sticky rice)",
+            "mass_g": 268.6,
+            "volume_cm3": 244.17
+          }
+        ],
+        "roundtrip_ms": 4651.2,
+        "overlay_saved": "D:\\Document\\Year4_Semester1\\KhoaLuanTotNghiep\\FoodDetector-2 - V3\\scratch\\verify_mobilesam_config_c\\smoke_overlays\\daemon_overlay_ratio_4_3.jpg"
+      }
+    }
+  },
+  "frozen_artifacts_integrity": {
+    "scratch\\bench_cache_v2\\segmentation_3models_418.json": {
+      "exists": true,
+      "size_bytes": 8853,
+      "mtime_iso": "2026-11-22T18:50:23",
+      "sha256": "f3a9b118ae57beb3b6c11b8dc62d9adbcd494081b24cc5f5c9f3d6628c5a4684"
+    },
+    "scratch\\bench_cache_v2\\mobilesam_meta.json": {
+      "exists": true,
+      "size_bytes": 188728,
+      "mtime_iso": "2026-11-21T14:29:25",
+      "sha256": "4dbdd00dcca23ae61cf288f51fb5eeedf95517c90c80271395913835e439b728"
+    },
+    "results\\segmentation_3models_418_report.md": {
+      "exists": true,
+      "size_bytes": 7205,
+      "mtime_iso": "2026-11-22T18:52:01",
+      "sha256": "04ae08b7332c9d3f653bcd0a6c4307937ef0ff544160c83171108720bbdfc83e"
+    },
+    "results\\benchmark_v2_418_report.md": {
+      "exists": true,
+      "size_bytes": 10066,
+      "mtime_iso": "2026-11-21T14:29:25",
+      "sha256": "b1b3966a4c71324847390c8d46620a9d741e7924b5a7c09d707fc44d27d72fc4"
+    },
+    "checkpoints\\mobile_sam.pt": {
+      "exists": true,
+      "size_bytes": 40728226,
+      "mtime_iso": "2026-11-02T20:44:34",
+      "sha256": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f"
+    }
+  }
+}

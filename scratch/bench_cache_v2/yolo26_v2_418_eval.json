@@ -1,0 +1,36 @@
+{
+  "yolo26m_pt": {
+    "label": "YOLO26m (.pt, dual)",
+    "weights": "d:\\Document\\Year4_Semester1\\KhoaLuanTotNghiep\\FoodDetector-2 - V3\\model\\yolov26\\best.pt",
+    "n_images": 418,
+    "total_gts": 552,
+    "total_preds": 314,
+    "th1": 201,
+    "th2": 77,
+    "fn": 274,
+    "fp": 36,
+    "zero_box_images": 155,
+    "loc_recall_pct": 50.36,
+    "loc_precision_pct": 88.54,
+    "class_recall_pct": 36.41,
+    "class_precision_pct": 64.01,
+    "mean_detect_ms": 1048.6
+  },
+  "yolo26m_onnx": {
+    "label": "YOLO26m (ONNX, dual)",
+    "weights": "d:\\Document\\Year4_Semester1\\KhoaLuanTotNghiep\\FoodDetector-2 - V3\\model\\yolov26\\best.onnx",
+    "n_images": 418,
+    "total_gts": 552,
+    "total_preds": 416,
+    "th1": 325,
+    "th2": 66,
+    "fn": 161,
+    "fp": 25,
+    "zero_box_images": 58,
+    "loc_recall_pct": 70.83,
+    "loc_precision_pct": 93.99,
+    "class_recall_pct": 58.88,
+    "class_precision_pct": 78.12,
+    "mean_detect_ms": 1028.7
+  }
+}

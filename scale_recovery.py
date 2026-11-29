@@ -210,28 +210,41 @@ class ScaleRecovery:
         return True, "", spread_pct
 
     @staticmethod
-    def _rectified_redetect(dict_obj, gray, corners_det, patch_px: int = 96) -> bool:
+    def _rectified_redetect(dict_obj, gray, corners_det, patch_px: int = 96, expected_id: Optional[int] = None) -> bool:
         """Perspective-verification for tilted markers: warp the candidate quad
-        into a top-down patch_px x patch_px view and re-decode there.
+        into a top-down patch_px x patch_px view inside a white quiet-zone
+        margin and re-decode there.
 
         A real marker photographed at an angle decodes cleanly once
-        rectified; a food-texture hallucination (the reason the squareness
-        gate exists) almost never produces a decodable top-down patch.
+        rectified with a quiet zone; a food-texture hallucination (the reason
+        the squareness gate exists) almost never produces a decodable patch.
         """
         try:
+            margin = max(20, patch_px // 4)
+            canvas_px = patch_px + 2 * margin
             src = np.asarray(corners_det, dtype=np.float32).reshape(4, 2)
             dst = np.array([
-                [0, 0], [patch_px - 1, 0],
-                [patch_px - 1, patch_px - 1], [0, patch_px - 1],
+                [margin, margin],
+                [margin + patch_px - 1, margin],
+                [margin + patch_px - 1, margin + patch_px - 1],
+                [margin, margin + patch_px - 1],
             ], dtype=np.float32)
             M = cv2.getPerspectiveTransform(src, dst)
-            patch = cv2.warpPerspective(gray, M, (patch_px, patch_px))
-            detector = cv2.aruco.ArucoDetector(dict_obj, cv2.aruco.DetectorParameters())
+            patch = cv2.warpPerspective(
+                gray, M, (canvas_px, canvas_px),
+                borderMode=cv2.BORDER_CONSTANT, borderValue=255,
+            )
+            p_rect = cv2.aruco.DetectorParameters()
+            p_rect.errorCorrectionRate = 0.8
+            p_rect.perspectiveRemoveIgnoredMarginPerCell = 0.20
+            detector = cv2.aruco.ArucoDetector(dict_obj, p_rect)
             corners2, ids2, _ = detector.detectMarkers(patch)
             if ids2 is None:
                 return False
-            center = np.array([patch_px / 2.0, patch_px / 2.0])
-            for c2 in corners2:
+            center = np.array([canvas_px / 2.0, canvas_px / 2.0])
+            for cid2, c2 in zip(ids2.flatten(), corners2):
+                if expected_id is not None and int(cid2) != int(expected_id):
+                    continue
                 if np.linalg.norm(
                     np.asarray(c2[0], dtype=np.float64).mean(axis=0) - center
                 ) <= patch_px * 0.35:
@@ -280,14 +293,14 @@ class ScaleRecovery:
         params2.minMarkerPerimeterRate = base_params.minMarkerPerimeterRate
         params2.maxMarkerPerimeterRate = base_params.maxMarkerPerimeterRate
 
-        hits = []  # (median_edge, corners) per probing constant
-        for constant in (3.0, 12.0):
+        hits = []  # (median_edge, corners, id) per probing constant
+        for constant in (3.0, 7.0, 12.0):
             params2.adaptiveThreshConstant = constant
             try:
                 detector2 = cv2.aruco.ArucoDetector(dict_obj, params2)
                 corners2, ids2, _ = detector2.detectMarkers(gray_detect)
             except cv2.error:
-                return None
+                continue
             best_here = None
             if ids2 is not None:
                 for cid, c2 in zip(ids2.flatten(), corners2):
@@ -299,14 +312,81 @@ class ScaleRecovery:
                     if np.linalg.norm(center2 - base_center) <= tol_px:
                         if best_here is None or edge2 > best_here[0]:
                             best_here = (edge2, quad, int(cid))
-            if best_here is None:
-                return None  # must be found at EVERY probing constant
-            hits.append(best_here)
-        # Consensus geometry = median edge across probing constants; keep the
-        # quad whose edge is closest to that median (they should agree).
+            if best_here is not None:
+                hits.append(best_here)
+        if len(hits) < 2:
+            return None
+        # Consensus geometry = median edge across surviving probing constants
         med_edge = float(np.median([h[0] for h in hits]))
         best = min(hits, key=lambda h: abs(h[0] - med_edge))
         return best[1], best[2]
+
+    def _scan_aruco_pass(
+        self,
+        gray_in: np.ndarray,
+        scale_factor: float,
+        params,
+        max_spread_pct: float = TILTED_MARKER_SPREAD_CAP_PCT,
+    ):
+        """Scan all candidate dictionaries on a prepared grayscale image."""
+        best_corners = None
+        best_id = None
+        best_dict_name = None
+        best_edge_px = 0.0
+
+        for d_name, dict_obj in self._dictionaries:
+            detector = cv2.aruco.ArucoDetector(dict_obj, params)
+            corners, ids, _ = detector.detectMarkers(gray_in)
+            if ids is not None and len(ids) > 0:
+                for idx, c in zip(ids.flatten(), corners):
+                    # DICT_ARUCO_ORIGINAL ID=1023 is an all-bright interior bit pattern
+                    # that frequently false-triggers on white styrofoam/plate rims.
+                    if d_name == "DICT_ARUCO_ORIGINAL" and int(idx) == 1023:
+                        continue
+                    edge_det_px = float(np.mean([
+                        np.linalg.norm(c[0][1] - c[0][0]),
+                        np.linalg.norm(c[0][2] - c[0][1]),
+                        np.linalg.norm(c[0][3] - c[0][2]),
+                        np.linalg.norm(c[0][0] - c[0][3]),
+                    ]))
+                    ok, reason, spread_pct = self._marker_looks_real(gray_in, c[0], edge_det_px)
+                    if not ok and edge_det_px >= 18.0 and spread_pct <= max_spread_pct:
+                        if self._rectified_redetect(dict_obj, gray_in, c[0], expected_id=int(idx)):
+                            ok = True
+                            reason = ""
+                            logger.info(
+                                f"Tilted marker accepted (spread {spread_pct:.1f}% "
+                                f"> 8%) after rectified re-decode"
+                            )
+                    if not ok:
+                        logger.info(
+                            f"Rejected suspicious marker ID={int(idx)} ({d_name}, "
+                            f"edge={edge_det_px:.0f}px): {reason}"
+                        )
+                        continue
+                    stable = self._stable_redetect(dict_obj, params, gray_in, c[0])
+                    if stable is None:
+                        logger.info(
+                            f"Rejected suspicious marker ID={int(idx)} ({d_name}, "
+                            f"edge={edge_det_px:.0f}px): not stable across thresholds"
+                        )
+                        continue
+                    stable_corners, stable_id = stable
+                    pts = stable_corners / scale_factor
+                    edge_len = float(np.mean([
+                        np.linalg.norm(pts[1] - pts[0]),
+                        np.linalg.norm(pts[2] - pts[1]),
+                        np.linalg.norm(pts[3] - pts[2]),
+                        np.linalg.norm(pts[0] - pts[3]),
+                    ]))
+                    if edge_len > best_edge_px:
+                        best_edge_px = edge_len
+                        best_corners = pts
+                        best_id = int(stable_id)
+                        best_dict_name = d_name
+                if best_corners is not None:
+                    break
+        return best_corners, best_id, best_dict_name, best_edge_px
 
     def _try_aruco(
         self,
@@ -317,7 +397,7 @@ class ScaleRecovery:
         """Detect ArUco marker across candidate dictionaries with adaptive parameter tuning."""
         gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if len(image.shape) == 3 else image
         h_orig, w_orig = gray.shape[:2]
-        
+
         # Scale for detection if image is very large to prevent memory spikes
         max_dim = 1600
         if max(h_orig, w_orig) > max_dim:
@@ -332,12 +412,7 @@ class ScaleRecovery:
         # Adaptive thresholding window tuned for image resolution
         max_win = min(63, max(23, int(max(gray_detect.shape[:2]) / 40) | 1))
 
-        best_corners = None
-        best_id = None
-        best_dict_name = None
-        best_edge_px = 0.0
-
-        # Create detector parameters for this image resolution
+        # Pass 1: fast default pass
         params = cv2.aruco.DetectorParameters()
         params.cornerRefinementMethod = cv2.aruco.CORNER_REFINE_SUBPIX
         params.adaptiveThreshWinSizeMin = 3
@@ -347,62 +422,33 @@ class ScaleRecovery:
         params.minMarkerPerimeterRate = 0.02
         params.maxMarkerPerimeterRate = 4.0
 
-        for d_name, dict_obj in self._dictionaries:
-            detector = cv2.aruco.ArucoDetector(dict_obj, params)
-            corners, ids, _ = detector.detectMarkers(gray_detect)
-            if ids is not None and len(ids) > 0:
-                for idx, c in zip(ids.flatten(), corners):
-                    # False-positive guard before trusting the candidate
-                    edge_det_px = float(np.mean([
-                        np.linalg.norm(c[0][1] - c[0][0]),
-                        np.linalg.norm(c[0][2] - c[0][1]),
-                        np.linalg.norm(c[0][3] - c[0][2]),
-                        np.linalg.norm(c[0][0] - c[0][3]),
-                    ]))
-                    ok, reason, spread_pct = self._marker_looks_real(gray_detect, c[0], edge_det_px)
-                    if not ok and edge_det_px >= 18.0:
-                        # Tiered acceptance for TILTED real markers: a marker
-                        # photographed at an angle projects to a non-square
-                        # quad (8-18% side spread). Accept it only if the quad
-                        # decodes again after perspective rectification — a
-                        # much stronger test than squareness; texture
-                        # hallucinations never survive it.
-                        if self._rectified_redetect(dict_obj, gray_detect, c[0]):
-                            ok = True
-                            reason = ""
-                            logger.info(
-                                f"Tilted marker accepted (spread {spread_pct:.1f}% "
-                                f"> 8%) after rectified re-decode")
-                    if not ok:
-                        logger.info(
-                            f"Rejected suspicious marker ID={int(idx)} ({d_name}, "
-                            f"edge={edge_det_px:.0f}px): {reason}")
-                        continue
-                    # Threshold-consensus: the quad that survives multiple
-                    # binarization constants is the physical black square.
-                    # A single-const detect can snap outward (misdecode +
-                    # inflated quad) — prefer the consensus geometry.
-                    stable = self._stable_redetect(dict_obj, params, gray_detect, c[0])
-                    if stable is None:
-                        logger.info(
-                            f"Rejected suspicious marker ID={int(idx)} ({d_name}, "
-                            f"edge={edge_det_px:.0f}px): not stable across thresholds")
-                        continue
-                    stable_corners, stable_id = stable
-                    pts = stable_corners / scale_aruco
-                    edge_len = float(np.mean([
-                        np.linalg.norm(pts[1] - pts[0]),
-                        np.linalg.norm(pts[2] - pts[1]),
-                        np.linalg.norm(pts[3] - pts[2]),
-                        np.linalg.norm(pts[0] - pts[3]),
-                    ]))
-                    # Keep the most prominent marker
-                    if edge_len > best_edge_px:
-                        best_edge_px = edge_len
-                        best_corners = pts
-                        best_id = int(stable_id)
-                        best_dict_name = d_name
-                # Found marker in this dictionary -> stop scanning further dictionaries
+        best_corners, best_id, best_dict_name, best_edge_px = self._scan_aruco_pass(
+            gray_detect, scale_aruco, params, max_spread_pct=28.0
+        )
+
+        # Pass 2 (fallback only when Pass 1 misses): CLAHE + finer threshold step + full-res
+        if best_corners is None:
+            clahe = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8))
+            p2 = cv2.aruco.DetectorParameters()
+            p2.cornerRefinementMethod = cv2.aruco.CORNER_REFINE_SUBPIX
+            p2.adaptiveThreshWinSizeMin = 3
+            p2.adaptiveThreshWinSizeMax = 73
+            p2.adaptiveThreshWinSizeStep = 6
+            p2.adaptiveThreshConstant = 7
+            p2.minMarkerPerimeterRate = 0.008
+            p2.maxMarkerPerimeterRate = 4.0
+            p2.errorCorrectionRate = 0.8
+
+            for g_cand, sc_cand in (
+                (clahe.apply(gray_detect), scale_aruco),
+                (gray, 1.0),
+                (clahe.apply(gray), 1.0),
+            ):
+                if sc_cand == 1.0 and scale_aruco == 1.0 and g_cand is gray:
+                    continue
+                best_corners, best_id, best_dict_name, best_edge_px = self._scan_aruco_pass(
+                    g_cand, sc_cand, p2, max_spread_pct=28.0
+                )
                 if best_corners is not None:
                     break
 

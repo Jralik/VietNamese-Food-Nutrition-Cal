@@ -470,7 +470,19 @@ class MobileSAMSegmenter:
     Runs the TinyViT image encoder once per image (`get_im_features`), then
     decodes masks per bounding box prompt (`prompt_inference`) and scales masks
     back to original image coordinates.
+
+    Config C (production default):
+      - `prefers_full_res = True`: consumes aspect-preserving `volume_source_image`
+        directly (Ultralytics LetterBox(1024, center=False) preserves aspect ratio
+        internally; avoids 640x640 stretch distortion and INTER_NEAREST rescale).
+      - Candidate area filter (`min_mask_threshold = 2/3` bbox, pick smallest
+        valid candidate else largest candidate), NO erosion, NO GrabCut OR on
+        valid masks < 2/3 bbox. GrabCut is strictly an emergency fallback when
+        the model is unavailable, raises an exception, or returns an empty/invalid
+        mask.
     """
+
+    prefers_full_res = True
 
     def __init__(
         self,
@@ -511,6 +523,8 @@ class MobileSAMSegmenter:
         )
         self._predictor = None
         self._available = None
+        self.last_emergency_fallback_count: int = 0
+        self.last_emergency_fallback_reasons: List[str] = []
 
     def _load_model(self):
         """Lazy-load MobileSAM via Ultralytics SAMPredictor."""
@@ -605,21 +619,46 @@ class MobileSAMSegmenter:
         results: List[SegmentationResult] = []
         all_masks: List[np.ndarray] = []
         all_class_names: List[str] = []
+        self.last_emergency_fallback_count = 0
+        self.last_emergency_fallback_reasons = []
 
         import torch
         from ultralytics.utils import ops
 
         h_orig, w_orig = image_rgb.shape[:2]
+
+        def _is_valid_mask(m) -> bool:
+            return (
+                isinstance(m, np.ndarray)
+                and m.ndim == 2
+                and m.shape == (h_orig, w_orig)
+                and bool(m.any())
+            )
+
+        def _emergency_fallback(reason: str, bbox_xyxy, cls_lbl: str, warns: List[str]) -> np.ndarray:
+            self.last_emergency_fallback_count += 1
+            self.last_emergency_fallback_reasons.append(f"{cls_lbl}:{reason}")
+            logger.warning(
+                f"MobileSAM emergency GrabCut fallback for '{cls_lbl}' "
+                f"(reason={reason}, count={self.last_emergency_fallback_count})"
+            )
+            warns.append(f"MobileSAM emergency fallback ({reason})")
+            return self._bbox_fallback_mask(image_rgb, bbox_xyxy)
         # Ultralytics SAMPredictor.preprocess flips channels [..., ::-1] (expects BGR)
         image_bgr = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2BGR)
 
+        encode_error: Optional[Exception] = None
         if self._available and self._predictor is not None and len(detections) > 0:
-            self._predictor.reset_image()
-            self._predictor.batch = [["in_memory.jpg"], [image_bgr], None]
-            with torch.inference_mode():
-                im_tensor = self._predictor.preprocess([image_bgr])
-                self._predictor.im = im_tensor
-                self._predictor.features = self._predictor.get_im_features(im_tensor)
+            try:
+                self._predictor.reset_image()
+                self._predictor.batch = [["in_memory.jpg"], [image_bgr], None]
+                with torch.inference_mode():
+                    im_tensor = self._predictor.preprocess([image_bgr])
+                    self._predictor.im = im_tensor
+                    self._predictor.features = self._predictor.get_im_features(im_tensor)
+            except Exception as e:
+                encode_error = e
+                logger.warning(f"MobileSAM image encode failed: {e}")
 
         for det in detections:
             bbox = det["bbox"]
@@ -629,7 +668,15 @@ class MobileSAMSegmenter:
             x1, y1, x2, y2 = bbox
             bbox_area = max(1.0, float((x2 - x1) * (y2 - y1)))
 
-            if self._available and self._predictor is not None:
+            if encode_error is not None:
+                if raw_only:
+                    mask = np.zeros((h_orig, w_orig), dtype=bool)
+                    warnings.append(f"MobileSAM image encode failed: {encode_error}")
+                else:
+                    mask = _emergency_fallback(
+                        f"encode_exception:{type(encode_error).__name__}", bbox, class_name, warnings
+                    )
+            elif self._available and self._predictor is not None:
                 try:
                     with torch.inference_mode():
                         pred_logits, pred_scores = self._predictor.prompt_inference(
@@ -637,18 +684,29 @@ class MobileSAMSegmenter:
                             bboxes=[[float(x1), float(y1), float(x2), float(y2)]],
                             multimask_output=True,
                         )
-                        scaled_logits = ops.scale_masks(
-                            pred_logits[None].float(), (h_orig, w_orig), padding=False
-                        )[0]
-                        cand_masks = (
-                            (scaled_logits > self._predictor.model.mask_threshold)
-                            .cpu()
-                            .numpy()
-                            .astype(bool)
-                        )
-                        scores_np = pred_scores.cpu().numpy()
+                        if (
+                            pred_logits is None
+                            or pred_logits.ndim < 3
+                            or pred_logits.shape[0] == 0
+                            or pred_logits.numel() == 0
+                        ):
+                            cand_masks = np.zeros((0, h_orig, w_orig), dtype=bool)
+                            scores_np = np.zeros((0,), dtype=np.float32)
+                        else:
+                            scaled_logits = ops.scale_masks(
+                                pred_logits[None].float(), (h_orig, w_orig), padding=False
+                            )[0]
+                            cand_masks = (
+                                (scaled_logits > self._predictor.model.mask_threshold)
+                                .cpu()
+                                .numpy()
+                                .astype(bool)
+                            )
+                            scores_np = pred_scores.cpu().numpy()
 
-                    if raw_only or not self.enable_candidate_filter:
+                    if cand_masks.ndim < 3 or cand_masks.shape[0] == 0:
+                        mask = np.zeros((h_orig, w_orig), dtype=bool)
+                    elif raw_only or not self.enable_candidate_filter:
                         best_idx = int(np.argmax(scores_np))
                         mask = cand_masks[best_idx]
                     else:
@@ -661,24 +719,26 @@ class MobileSAMSegmenter:
                             mask = min(valid_candidates, key=lambda m: m.sum())
                         else:
                             mask = max(candidate_list, key=lambda m: m.sum())
-                        if (mask.sum() / bbox_area) < self.min_mask_threshold:
-                            fallback_fg = self._bbox_fallback_mask(image_rgb, bbox)
-                            mask = mask | fallback_fg
+
+                    # Emergency fallback ONLY when output mask is empty or invalid shape.
+                    # Valid non-empty masks with area < min_mask_threshold are preserved verbatim.
+                    if not raw_only and not _is_valid_mask(mask):
+                        mask = _emergency_fallback("empty_or_invalid_mask", bbox, class_name, warnings)
                 except Exception as e:
                     logger.warning(f"MobileSAM predict failed for '{class_name}': {e}")
-                    mask = (
-                        np.zeros((h_orig, w_orig), dtype=bool)
-                        if raw_only
-                        else self._bbox_fallback_mask(image_rgb, bbox)
-                    )
-                    warnings.append(f"MobileSAM prediction failed: {e}")
+                    if raw_only:
+                        mask = np.zeros((h_orig, w_orig), dtype=bool)
+                        warnings.append(f"MobileSAM prediction failed: {e}")
+                    else:
+                        mask = _emergency_fallback(
+                            f"prediction_exception:{type(e).__name__}", bbox, class_name, warnings
+                        )
             else:
-                mask = (
-                    np.zeros((h_orig, w_orig), dtype=bool)
-                    if raw_only
-                    else self._bbox_fallback_mask(image_rgb, bbox)
-                )
-                warnings.append("MobileSAM not available")
+                if raw_only:
+                    mask = np.zeros((h_orig, w_orig), dtype=bool)
+                    warnings.append("MobileSAM not available")
+                else:
+                    mask = _emergency_fallback("model_unavailable", bbox, class_name, warnings)
 
             if not raw_only and self.enable_erosion and self.erode_kernel and self.erode_kernel > 0:
                 mask = erode_boundary(mask, self.erode_kernel)
@@ -703,6 +763,13 @@ class MobileSAMSegmenter:
         if merge_warnings:
             for r in results:
                 r.warnings.extend(merge_warnings)
+
+        if self.last_emergency_fallback_count > 0:
+            logger.warning(
+                f"MobileSAM emergency fallback summary: "
+                f"{self.last_emergency_fallback_count}/{len(detections)} detections "
+                f"({self.last_emergency_fallback_reasons})"
+            )
 
         if self._available and self._predictor is not None:
             self._predictor.reset_image()
