@@ -549,16 +549,16 @@ def traffic_legend(expander):
 
 
 def quickstart_bar_html() -> str:
-    """Thanh hướng dẫn nhanh 4 bước (lưới 2x2 cân đối) cho người mới bắt đầu."""
+    """Thanh hướng dẫn nhanh 4 bước ngang hàng cho người mới bắt đầu."""
     steps = [
         ("BƯỚC 01 · THỂ TRẠNG", "Nhập thông số cá nhân",
-         "Điền họ tên, tuổi, giới tính, chiều cao, cân nặng và mục tiêu để tính BMI, TDEE và xuất phiếu PDF."),
-        ("BƯỚC 02 · QUÉT MÓN ĂN", "Tải ảnh & Marker ArUco",
-         "Chọn Tải ảnh lên (1 ảnh) hoặc Đa góc chụp (2–5 ảnh) kèm marker ArUco 30 mm để đo khối lượng 3D."),
-        ("BƯỚC 03 · KẾT QUẢ", "Kiểm tra Calo & Đèn màu",
-         "Xem khối lượng (g), bảng dinh dưỡng chi tiết, mức đáp ứng TDEE và tải báo cáo CSV/JSON."),
-        ("BƯỚC 04 · TƯ VẤN", "Bù trừ Calo bữa tiếp theo",
-         "Mở tab Tư vấn dinh dưỡng để trừ calo bữa vừa ăn khỏi TDEE và nhận gợi ý thực đơn món Việt phù hợp."),
+         "Tính BMI, TDEE, nhu cầu dinh dưỡng và tải phiếu PDF."),
+        ("BƯỚC 02 · QUÉT MÓN", "Tải ảnh & Marker ArUco",
+         "Chọn 1 ảnh hoặc 2–5 ảnh đa góc (kèm marker 30 mm) rồi Dự đoán."),
+        ("BƯỚC 03 · KẾT QUẢ", "Xem Calo & Đèn màu",
+         "Kiểm tra khối lượng, % mục tiêu ngày và tải JPG / CSV / JSON."),
+        ("BƯỚC 04 · TƯ VẤN", "Bù trừ Calo bữa sau",
+         "Trừ calo vừa ăn khỏi TDEE và xem gợi ý món Việt phù hợp."),
     ]
     cards = "".join(
         f'<div class="quickstart-step">'
@@ -574,14 +574,14 @@ def quickstart_bar_html() -> str:
 def user_guide_cards() -> str:
     """Thẻ hướng dẫn sử dụng ngắn gọn 4 bước ngang hàng (kiểu pipeline Về mô hình)."""
     steps = [
-        ("BƯỚC 01", "🧬 Nhập thể trạng & PDF",
-         "Điền thông số cá nhân ở tab <b>Thể trạng</b> để tính BMI, TDEE và tải <b>Phiếu dinh dưỡng PDF</b> ở cuối trang."),
-        ("BƯỚC 02", "📸 Quét món ăn 3D",
-         "Tải 1 ảnh hoặc 2–5 ảnh đa góc kèm <b>marker ArUco 30 mm</b>, giữ <b>MobileSAM</b> và nhấn <b>Dự đoán</b>."),
-        ("BƯỚC 03", "📊 Đọc kết quả & Đèn màu",
-         "Xem tên món, khối lượng (g), thanh % mục tiêu ngày và tải nhanh kết quả <b>JPG / CSV / JSON</b>."),
-        ("BƯỚC 04", "💬 Tư vấn & Bù trừ Calo",
-         "Mở tab <b>Tư vấn dinh dưỡng</b> để trừ calo vừa ăn khỏi TDEE và nhận gợi ý món Việt cho bữa tiếp theo."),
+        ("BƯỚC 01", "🧬 Thể trạng & PDF",
+         "Nhập chỉ số ở tab Thể trạng để tính BMI, TDEE và tải phiếu PDF."),
+        ("BƯỚC 02", "📸 Quét món ăn",
+         "Tải 1 ảnh hoặc 2–5 ảnh đa góc (kèm marker 30 mm) rồi nhấn Dự đoán."),
+        ("BƯỚC 03", "📊 Đọc kết quả",
+         "Xem tên món, khối lượng, % TDEE ngày và tải JPG / CSV / JSON."),
+        ("BƯỚC 04", "💬 Tư vấn thực đơn",
+         "Mở tab Tư vấn để trừ calo vừa nạp khỏi TDEE và nhận gợi ý món Việt."),
     ]
     cards = "".join(
         f'<div class="guide-card">'

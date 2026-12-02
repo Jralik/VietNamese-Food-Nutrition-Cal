@@ -970,42 +970,39 @@ def render_about_tab():
 # ═════════════════════════════════════════════════════════════════════
 def render_guide_tab():
     st.markdown(ui.section_header(
-        "📘 Hướng dẫn sử dụng FoodDetector",
-        "Quy trình 4 bước từ nhập thể trạng, chụp ảnh bữa ăn đến xuất phiếu dinh dưỡng và nhận gợi ý thực đơn."),
+        "📘 Hướng dẫn sử dụng",
+        "Tóm tắt 4 bước sử dụng và mẹo chụp ảnh nhanh."),
         unsafe_allow_html=True)
 
     st.markdown(ui.user_guide_cards(), unsafe_allow_html=True)
 
-    st.markdown(ui.divider_dot("Lưu ý khi chụp ảnh để ước lượng khối lượng 3D"), unsafe_allow_html=True)
+    st.markdown(ui.divider_dot("Mẹo chụp ảnh chuẩn"), unsafe_allow_html=True)
     g1, g2 = st.columns(2, gap="large")
     with g1:
         with st.container(border=True):
             st.markdown("#### ✅ Nên làm")
             st.markdown("""
-            - **Đặt marker ArUco 30 mm** (`DICT_4X4_50`) phẳng trên mặt bàn ngay cạnh tô hoặc đĩa, thấy rõ cả 4 góc đen.
-            - **Chụp đủ sáng**, góc hơi nghiêng **15°–35°** để nhìn rõ chiều cao món ăn và độ sâu tô/đĩa.
-            - Với mâm nhiều món hoặc tô sâu lòng, dùng chế độ **Đa góc chụp (2–5 ảnh)** và bật **Ensemble** để đạt độ chính xác cao nhất.
-            - Để xử lý nhanh trên lần quét đầu, giữ mặc định **MobileSAM**.
+            - Đặt marker ArUco 30 mm phẳng ngay cạnh tô hoặc đĩa.
+            - Chụp đủ sáng, góc nghiêng nhẹ 15°–35° để rõ chiều cao món.
+            - Dùng Đa góc chụp (2–5 ảnh) nếu mâm có nhiều món hoặc tô sâu.
             """)
     with g2:
         with st.container(border=True):
             st.markdown("#### ⚠️ Cần tránh")
             st.markdown("""
-            - Tránh để **bóng tay, đũa muỗng hoặc ánh đèn chói** che mất marker ArUco hoặc bề mặt món ăn.
-            - Tránh chụp **thẳng đứng 90° quá cao** hoặc quá gần khiến tô/đĩa bị cắt mép ngoài khung hình.
-            - Nếu **không có marker ArUco**, app vẫn nhận diện tên món và hiển thị dinh dưỡng theo **khẩu phần tham chiếu chuẩn** để tránh sai số.
-            - Không dùng các con số ước lượng thay thế chỉ định y khoa đối với bệnh lý cần điều trị.
+            - Tránh để bóng tay, đũa muỗng hoặc ánh đèn che mất marker.
+            - Tránh chụp sát mép hoặc thẳng đứng 90° quá cao.
+            - Nếu thiếu marker, app tự quy đổi theo khẩu phần chuẩn (chỉ tham khảo).
             """)
 
-    st.markdown(ui.divider_dot("Giải thích nhanh các thông số nhập & tùy chọn"), unsafe_allow_html=True)
+    st.markdown(ui.divider_dot("Giải thích nhanh tùy chọn"), unsafe_allow_html=True)
     st.markdown("""
-| Thông số / Tùy chọn | Cần nhập / chọn gì? | Ý nghĩa trong hệ thống |
-|---|---|---|
-| **Họ tên, Tuổi, Giới tính** | Thông tin cá nhân của bạn | Hiển thị trên **Phiếu PDF** và tính BMR theo công thức Mifflin-St Jeor + chuẩn RNI 2016 |
-| **Chiều cao (cm), Cân nặng (kg)** | Số đo thực tế | Tính **BMI**, mục tiêu Protein (`1.6 g/kg`) và vẽ đường dự báo cân nặng 12 tuần |
-| **Mức vận động & Mục tiêu** | Ít/Nhẹ/Vừa/Nhiều · Giảm/Giữ/Tăng cân | Quyết định **TDEE** và **Calo mục tiêu/ngày** (`±500 kcal`) |
-| **Ngưỡng tin cậy (%)** | Mặc định `30%` | Tăng lên `≥ 50%` nếu muốn lọc bớt nhiễu; giữ `30%` khi mâm cơm có nhiều món nhỏ |
-| **MobileSAM / SAM2 / FoodSAM** | Mặc định `MobileSAM` | `MobileSAM` nhẹ & nhanh nhất; `SAM2` chi tiết; `FoodSAM` tách thêm nguyên liệu phụ (chậm hơn) |
+| Tùy chọn | Ý nghĩa ngắn gọn |
+|---|---|
+| **Thông tin thể trạng** | Tính BMI, TDEE, nhu cầu dinh dưỡng ngày và xuất Phiếu PDF |
+| **Ngưỡng tin cậy** | Mặc định 30%; tăng lên ≥ 50% khi muốn lọc bớt nhiễu |
+| **MobileSAM / SAM2 / FoodSAM** | Mặc định MobileSAM (nhanh nhất); SAM2 & FoodSAM chi tiết hơn |
+| **Ensemble** | Kết hợp 2 model YOLO giúp nhận diện ổn định hơn ở mâm nhiều món |
     """)
 
 
