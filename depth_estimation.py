@@ -200,18 +200,34 @@ class DepthEstimator:
             torch.cuda.empty_cache()
         gc.collect()
 
-        self._processor = AutoImageProcessor.from_pretrained(model_id)
+        try:
+            self._processor = AutoImageProcessor.from_pretrained(model_id, local_files_only=True)
+            model_kwargs = {"low_cpu_mem_usage": True, "local_files_only": True}
+        except Exception:
+            self._processor = AutoImageProcessor.from_pretrained(model_id)
+            model_kwargs = {"low_cpu_mem_usage": True}
+
         if self.device == "cuda" and torch.cuda.is_available():
-            self._model = AutoModelForDepthEstimation.from_pretrained(
-                model_id,
-                torch_dtype=torch.float16,
-                low_cpu_mem_usage=True,
-            ).to("cuda")
+            model_kwargs["torch_dtype"] = torch.float16
+            try:
+                self._model = AutoModelForDepthEstimation.from_pretrained(
+                    model_id, **model_kwargs
+                ).to("cuda")
+            except Exception:
+                model_kwargs.pop("local_files_only", None)
+                self._model = AutoModelForDepthEstimation.from_pretrained(
+                    model_id, **model_kwargs
+                ).to("cuda")
         else:
-            self._model = AutoModelForDepthEstimation.from_pretrained(
-                model_id,
-                low_cpu_mem_usage=True,
-            )
+            try:
+                self._model = AutoModelForDepthEstimation.from_pretrained(
+                    model_id, **model_kwargs
+                )
+            except Exception:
+                model_kwargs.pop("local_files_only", None)
+                self._model = AutoModelForDepthEstimation.from_pretrained(
+                    model_id, **model_kwargs
+                )
             self._model.to(self.device)
         self._model.eval()
         self._available = True

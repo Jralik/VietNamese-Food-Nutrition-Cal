@@ -3,6 +3,7 @@ streamlit
 google-generativeai
 requests
 pillow
+reportlab
 psutil
 numpy
 pandas

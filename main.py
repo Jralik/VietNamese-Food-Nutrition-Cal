@@ -24,8 +24,10 @@ try:
     import google.generativeai as genai
 except ImportError:
     genai = None
-import time
+import datetime
 import json
+import re
+import time
 from pathlib import Path
 
 from utils import (
@@ -34,6 +36,7 @@ from utils import (
     build_structured_facts, retrieve_context, get_secret, resolve_llm_backend
 )
 import ui_components as ui
+from report_pdf import generate_health_profile_pdf
 
 st.set_page_config(
     page_title="FoodDetector — Nhận diện & Phân tích Dinh dưỡng",
@@ -52,13 +55,30 @@ ACTIVITY_VI = {
 }
 
 DEFAULT_PROFILE = {
+    "full_name": "",
     "age": 25,
     "sex": "female",
     "weight": 65.0,
     "height": 170.0,
     "activity_factor": 1.2,
     "goal": "maintain",
+    "note": "",
 }
+
+
+@st.cache_resource(show_spinner=False)
+def _warmup_runtime() -> bool:
+    """Nạp sẵn mô hình nhận diện YOLO và khởi động nền worker 3D ngay khi mở app."""
+    try:
+        load_model()
+    except Exception:
+        pass
+    try:
+        import volume_integration as _vi
+        _vi.prewarm_volume_daemon()
+    except Exception:
+        pass
+    return True
 
 
 def compute_rda(profile: dict, tdee: float) -> dict:
@@ -115,12 +135,19 @@ def render_sidebar():
             profile["sex"], profile["activity_factor"])
         rda = st.session_state.user_rda
 
+        full_name_str = str(profile.get("full_name", "") or "").strip()
+        name_line = (
+            f'<div style="font-size:12px; font-weight:700; color: var(--amber); margin-bottom:2px;">👤 {full_name_str}</div>'
+            if full_name_str else ""
+        )
+
         st.markdown(f"""
         <div class="sidebar-stat-row">
             <div class="sidebar-stat"><span class="v">{bmi:.1f}</span><span class="l">BMI</span></div>
             <div class="sidebar-stat"><span class="v">{tdee:.0f}</span><span class="l">TDEE (kcal)</span></div>
             <div class="sidebar-stat"><span class="v">{rda['Calories']:.0f}</span><span class="l">Mục tiêu</span></div>
         </div>
+        {name_line}
         <div style="font-size:11px; color: var(--text-faint); margin-bottom: 0.4rem;">
             {SEX_VI.get(profile['sex'], profile['sex'])} · {profile['age']} tuổi ·
             {profile['weight']:.0f} kg · {profile['height']:.0f} cm · {GOAL_VI.get(profile['goal'], '')}
@@ -142,39 +169,71 @@ def render_sidebar():
 def render_health_tab():
     st.markdown(ui.section_header(
         "🧬 Thể trạng & Mục tiêu dinh dưỡng",
-        "Nhập thông tin của bạn — app tính BMI, TDEE và nhu cầu dinh dưỡng hằng ngày để "
-        "so sánh với mọi bữa ăn bạn quét."), unsafe_allow_html=True)
+        "Nhập thông tin của bạn để tính BMI, TDEE, nhu cầu dinh dưỡng hằng ngày và xuất phiếu PDF cá nhân."),
+        unsafe_allow_html=True)
+
+    with st.expander("📘 Mới sử dụng lần đầu? Xem hướng dẫn nhanh 4 bước", expanded=False):
+        st.markdown(ui.quickstart_bar_html(), unsafe_allow_html=True)
+        st.caption("💡 Xem chi tiết cách chụp ảnh với marker ArUco 30 mm và đọc kết quả ở tab **📘 Hướng dẫn**.")
 
     profile = st.session_state.user_profile
 
     with st.container(border=True):
-        c1, c2, c3 = st.columns(3, gap="medium")
-        with c1:
+        r1_c1, r1_c2, r1_c3 = st.columns([1.6, 0.7, 0.9], gap="medium")
+        with r1_c1:
+            full_name = st.text_input(
+                "Họ và tên",
+                value=str(profile.get("full_name", "")),
+                placeholder="VD: Nguyễn Văn A (hiển thị trên phiếu PDF)",
+                key="profile_full_name",
+            )
+        with r1_c2:
             age = st.number_input("Tuổi", min_value=1, max_value=120, value=int(profile["age"]), key="profile_age")
-            height = st.number_input("Chiều cao (cm)", min_value=50.0, max_value=250.0,
-                                     value=float(profile["height"]), key="profile_height")
-        with c2:
+        with r1_c3:
             sex = st.selectbox("Giới tính", ["male", "female"],
                                index=0 if profile["sex"] == "male" else 1,
                                format_func=lambda x: SEX_VI[x], key="profile_sex")
+
+        r2_c1, r2_c2, r2_c3, r2_c4 = st.columns([0.85, 0.85, 1.3, 1.0], gap="medium")
+        with r2_c1:
+            height = st.number_input("Chiều cao (cm)", min_value=50.0, max_value=250.0,
+                                     value=float(profile["height"]), key="profile_height")
+        with r2_c2:
             weight = st.number_input("Cân nặng (kg)", min_value=1.0, max_value=300.0,
                                      value=float(profile["weight"]), key="profile_weight")
-        with c3:
+        with r2_c3:
             af_keys = list(ACTIVITY_VI.keys())
             af_index = af_keys.index(profile["activity_factor"]) if profile["activity_factor"] in af_keys else 0
             activity_factor = st.selectbox("Mức độ vận động", af_keys, index=af_index,
                                            format_func=lambda x: ACTIVITY_VI[x],
                                            key="profile_activity_factor")
+        with r2_c4:
             goal = st.selectbox("Mục tiêu sức khỏe", list(GOAL_VI.keys()),
                                 index=list(GOAL_VI.keys()).index(profile["goal"]) if profile["goal"] in GOAL_VI else 1,
                                 format_func=lambda x: GOAL_VI[x], key="profile_goal")
 
-    profile = {"age": age, "sex": sex, "weight": weight, "height": height,
-               "activity_factor": activity_factor, "goal": goal}
+        user_note = st.text_input(
+            "Ghi chú chế độ ăn / tình trạng sức khỏe (không bắt buộc)",
+            value=str(profile.get("note", "")),
+            placeholder="VD: Ít ăn mặn, tập gym 3 buổi/tuần...",
+            key="profile_note",
+        )
+
+    profile = {
+        "full_name": full_name.strip(),
+        "age": age,
+        "sex": sex,
+        "weight": weight,
+        "height": height,
+        "activity_factor": activity_factor,
+        "goal": goal,
+        "note": user_note.strip(),
+    }
     st.session_state.user_profile = profile
 
     bmi = calculate_bmi(weight, height)
     tdee = calculate_tdee_mifflin_st_jeor(weight, height, age, sex, activity_factor)
+    bmr = tdee / float(activity_factor or 1.0)
     user_rda = compute_rda(profile, tdee)
     st.session_state.user_rda = user_rda
     bmi_label, bmi_color = ui.bmi_classify(bmi)
@@ -213,6 +272,46 @@ def render_health_tab():
                         '(±500 kcal/ngày ≈ ±0.45 kg/tuần)</div>', unsafe_allow_html=True)
             st.plotly_chart(ui.weight_projection_fig(weight, height, goal),
                             width="stretch")
+
+    st.markdown(ui.divider_dot("Xuất phiếu thông tin dinh dưỡng"), unsafe_allow_html=True)
+    display_name = full_name.strip() or "Khách hàng / Người dùng"
+    carb_g = max(0.0, (user_rda["Calories"] * 0.55) / 4.0)
+    with st.container(border=True):
+        st.markdown(
+            f'<div class="pdf-callout">'
+            f'<div>'
+            f'<div class="pdf-callout-title">📄 Phiếu Thông Tin & Nhu Cầu Dinh Dưỡng Cá Nhân — {display_name}</div>'
+            f'<div class="pdf-callout-sub">'
+            f'Bao gồm hồ sơ thể trạng (BMI {bmi:.1f} · BMR {bmr:.0f} · TDEE {tdee:.0f} kcal), '
+            f'bảng nhu cầu hằng ngày ({user_rda["Calories"]:.0f} kcal · {user_rda["Protein"]:.0f}g đạm · '
+            f'{carb_g:.0f}g carb · {user_rda["Fat"]:.0f}g chất béo · RNI 2016) và phân bổ 4 bữa ăn.'
+            f'</div>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        pdf_bytes = generate_health_profile_pdf(
+            profile=profile,
+            bmi=bmi,
+            bmi_label=bmi_label,
+            bmr=bmr,
+            tdee=tdee,
+            user_rda=user_rda,
+            goal_vi=GOAL_VI,
+            sex_vi=SEX_VI,
+            activity_vi=ACTIVITY_VI,
+        )
+        safe_slug = re.sub(r"[^A-Za-z0-9_-]+", "_", full_name.strip()).strip("_") or "CaNhan"
+        pdf_filename = f"Phieu_Dinh_Duong_{safe_slug}_{datetime.datetime.now().strftime('%Y%m%d')}.pdf"
+        st.download_button(
+            label="📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)",
+            data=pdf_bytes,
+            file_name=pdf_filename,
+            mime="application/pdf",
+            type="primary",
+            width="stretch",
+            key="download_health_pdf_btn",
+        )
 
 
 # ═════════════════════════════════════════════════════════════════════
@@ -838,9 +937,54 @@ def render_about_tab():
 
 
 # ═════════════════════════════════════════════════════════════════════
+# TAB 4 — HƯỚNG DẪN SỬ DỤNG
+# ═════════════════════════════════════════════════════════════════════
+def render_guide_tab():
+    st.markdown(ui.section_header(
+        "📘 Hướng dẫn sử dụng FoodDetector",
+        "Quy trình 4 bước từ nhập thể trạng, chụp ảnh bữa ăn đến xuất phiếu dinh dưỡng và nhận gợi ý thực đơn."),
+        unsafe_allow_html=True)
+
+    st.markdown(ui.user_guide_cards(), unsafe_allow_html=True)
+
+    st.markdown(ui.divider_dot("Mẹo chụp ảnh chuẩn để ước lượng khối lượng 3D chính xác"), unsafe_allow_html=True)
+    g1, g2 = st.columns(2, gap="large")
+    with g1:
+        with st.container(border=True):
+            st.markdown("#### ✅ NÊN LÀM")
+            st.markdown("""
+            - **Đặt marker ArUco 30 mm** (`DICT_4X4_50`) phẳng trên mặt bàn ngay cạnh tô/đĩa, đảm bảo thấy rõ cả 4 góc đen.
+            - **Chụp đủ sáng**, góc hơi nghiêng **15°–35°** để nhìn rõ chiều cao món ăn và độ sâu tô/đĩa.
+            - Với mâm nhiều món hoặc tô sâu lòng, dùng chế độ **📐 Đa góc chụp (2–5 ảnh)** và bật **Ensemble** để đạt độ chính xác cao nhất.
+            - Để xử lý nhanh trên lần quét đầu, giữ backend mặc định **MobileSAM**.
+            """)
+    with g2:
+        with st.container(border=True):
+            st.markdown("#### ⚠️ CẦN TRÁNH")
+            st.markdown("""
+            - Tránh để **bóng tay, đũa muỗng hoặc ánh đèn chói** che mất marker ArUco hoặc bề mặt món ăn.
+            - Tránh chụp **thẳng đứng 90° quá cao** hoặc quá gần khiến tô/đĩa bị cắt mép ngoài khung hình.
+            - Nếu **không có marker ArUco**, không cần lo: app vẫn nhận diện tên món và hiển thị dinh dưỡng theo **khẩu phần tham chiếu chuẩn** để tránh sai số.
+            - Không dùng các con số ước lượng thay thế chỉ định y khoa đối với bệnh lý cần điều trị.
+            """)
+
+    st.markdown(ui.divider_dot("Giải thích nhanh các thông số nhập & tùy chọn"), unsafe_allow_html=True)
+    st.markdown("""
+| Thông số / Tùy chọn | Cần nhập / chọn gì? | Ý nghĩa trong hệ thống |
+|---|---|---|
+| **Họ tên, Tuổi, Giới tính** | Thông tin cá nhân của bạn | Dùng làm tiêu đề trên **Phiếu PDF** và tính BMR theo công thức Mifflin-St Jeor + chuẩn RNI 2016 |
+| **Chiều cao (cm), Cân nặng (kg)** | Số đo thực tế | Tính **BMI**, mục tiêu Protein (`1.6 g/kg`) và vẽ đường dự báo cân nặng 12 tuần |
+| **Mức vận động & Mục tiêu** | Ít/Nhẹ/Vừa/Nhiều · Giảm/Giữ/Tăng cân | Quyết định **TDEE** và **Calo mục tiêu/ngày** (`±500 kcal`) |
+| **Ngưỡng tin cậy (%)** | Mặc định `30%` | Tăng lên `≥ 50%` nếu muốn lọc bớt nhiễu; giữ `30%` khi mâm cơm có nhiều món nhỏ |
+| **MobileSAM / SAM2 / FoodSAM** | Mặc định `MobileSAM` | `MobileSAM` nhẹ & nhanh nhất; `SAM2` chi tiết; `FoodSAM` tách thêm nguyên liệu phụ (chậm hơn) |
+    """)
+
+
+# ═════════════════════════════════════════════════════════════════════
 # APP SHELL
 # ═════════════════════════════════════════════════════════════════════
 def main():
+    _warmup_runtime()
     ui.inject_css()
     st.markdown('<div id="top-section"></div>', unsafe_allow_html=True)
     st.markdown(ui.navbar(), unsafe_allow_html=True)
@@ -849,8 +993,8 @@ def main():
 
     st.markdown(ui.hero(), unsafe_allow_html=True)
 
-    tab_health, tab_scan, tab_chat, tab_about = st.tabs(
-        ["🧬 Thể trạng", "🍜 Quét món ăn", "💬 Tư vấn dinh dưỡng", "📖 Về mô hình"])
+    tab_health, tab_scan, tab_chat, tab_guide, tab_about = st.tabs(
+        ["🧬 Thể trạng", "🍜 Quét món ăn", "💬 Tư vấn dinh dưỡng", "📘 Hướng dẫn", "📖 Về mô hình"])
 
     with tab_health:
         render_health_tab()
@@ -858,6 +1002,8 @@ def main():
         render_scan_tab()
     with tab_chat:
         render_chat_tab()
+    with tab_guide:
+        render_guide_tab()
     with tab_about:
         render_about_tab()
 

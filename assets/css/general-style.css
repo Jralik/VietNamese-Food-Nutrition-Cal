@@ -1017,13 +1017,24 @@ div[data-baseweb="tab-panel"] { padding-top: 1.15rem; }
     font-family: 'Material Symbols Rounded', 'Material Symbols Outlined', 'Material Icons' !important;
 }
 .stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"],
-.stForm button[kind="primary"] {
+.stForm button[kind="primary"],
+button[data-testid="stBaseButton-primary"],
+.stButton > button[kind="primary"] *, .stDownloadButton > button[kind="primary"] *,
+.stForm button[kind="primary"] *, button[data-testid="stBaseButton-primary"] * {
+    background: transparent !important;
+    border: none !important;
+    color: #14110C !important;
+}
+.stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"],
+.stForm button[kind="primary"],
+button[data-testid="stBaseButton-primary"] {
     background: var(--gradient-brand) !important;
     border: none !important;
     color: #14110C !important;
     box-shadow: 0 5px 16px rgba(254, 197, 28, 0.28);
 }
-.stButton > button[kind="primary"]:hover, .stDownloadButton > button[kind="primary"]:hover {
+.stButton > button[kind="primary"]:hover, .stDownloadButton > button[kind="primary"]:hover,
+button[data-testid="stBaseButton-primary"]:hover {
     filter: brightness(1.07);
     transform: translateY(-1px);
     box-shadow: 0 7px 22px rgba(254, 197, 28, 0.36);
@@ -1033,6 +1044,9 @@ div[data-baseweb="tab-panel"] { padding-top: 1.15rem; }
     color: var(--amber) !important;
     background: var(--amber-soft) !important;
     transform: translateY(-1px);
+}
+.stButton > button[kind="secondary"]:hover p, .stDownloadButton > button[kind="secondary"]:hover p {
+    color: var(--amber) !important;
 }
 
 /* ── File uploader / inputs polish ────────────────────────────────── */
@@ -1249,6 +1263,103 @@ div[data-baseweb="tab-panel"] { padding-top: 1.15rem; }
 [data-testid="stMarkdownContainer"] td, [data-testid="stMarkdownContainer"] th {
     border-color: var(--border) !important;
     color: var(--text-muted) !important;
+}
+
+/* ── User Guide & PDF Export Cards ─────────────────────────────────── */
+.quickstart-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin: 0.4rem 0 0.25rem 0;
+}
+.quickstart-step {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+}
+.quickstart-step .qs-num {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+.quickstart-step .qs-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+}
+.quickstart-step .qs-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 0.6rem 0 1rem 0;
+}
+.guide-card {
+    background: linear-gradient(160deg, rgba(254, 197, 28, 0.04) 0%, var(--card) 65%);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--amber-border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-soft);
+}
+.guide-num {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #14110C;
+    background: var(--gradient-brand);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 8px;
+}
+.guide-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+.guide-card ul {
+    margin: 0;
+    padding-left: 16px;
+}
+.guide-card li {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 4px;
+}
+.pdf-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(155deg, rgba(254, 197, 28, 0.07) 0%, var(--card) 65%);
+    border: 1px solid var(--amber-border);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin-bottom: 0.75rem;
+}
+.pdf-callout-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 3px;
+}
+.pdf-callout-sub {
+    font-size: 12px;
+    color: var(--text-muted);
 }
 
 @media (max-width: 768px) {

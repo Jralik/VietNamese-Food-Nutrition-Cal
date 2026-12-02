@@ -186,6 +186,7 @@ class WorkerDaemonManager:
         self.pid: Optional[int] = None
         self.lock = threading.Lock()
         self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        self._prewarm_started = False
 
     def _get_python_exe(self) -> str:
         python_exe = sys.executable
@@ -194,8 +195,10 @@ class WorkerDaemonManager:
             python_exe = venv_exe
         return python_exe
 
-    def start(self, timeout_s: int = 60) -> bool:
-        """Start or restart the daemon process and wait for ready signal."""
+    def _start_unlocked(self, timeout_s: int = 60) -> bool:
+        """Start or restart the daemon process while caller holds self.lock."""
+        if self.proc is not None and self.proc.poll() is None:
+            return True
         self.kill()
         python_exe = self._get_python_exe()
         # Ultralytics select_device("cpu") (detector runs on CPU by design)
@@ -241,11 +244,24 @@ class WorkerDaemonManager:
             self.kill()
             return False
 
+    def start(self, timeout_s: int = 60) -> bool:
+        """Thread-safe idempotent daemon startup."""
+        with self.lock:
+            return self._start_unlocked(timeout_s=timeout_s)
+
+    def prewarm_async(self) -> None:
+        """Kick off daemon pre-warming on a background thread without blocking UI boot."""
+        if self._prewarm_started or (self.proc is not None and self.proc.poll() is None):
+            return
+        self._prewarm_started = True
+        t = threading.Thread(target=self.start, kwargs={"timeout_s": 90}, daemon=True)
+        t.start()
+
     def send_request(self, job: dict, timeout_s: int = 120) -> Optional[dict]:
         """Send job to daemon via stdin and read single JSON line response."""
         with self.lock:
             if self.proc is None or self.proc.poll() is not None:
-                ok = self.start(timeout_s=60)
+                ok = self._start_unlocked(timeout_s=90)
                 if not ok:
                     return None
 
@@ -296,6 +312,12 @@ class WorkerDaemonManager:
 
 _daemon_manager = WorkerDaemonManager()
 atexit.register(_daemon_manager.kill)
+
+
+def prewarm_volume_daemon(backend: Optional[str] = None) -> None:
+    """Pre-warm the persistent volume daemon in the background at app startup."""
+    if volume_pipeline_available(backend):
+        _daemon_manager.prewarm_async()
 
 
 def _run_oneshot_fallback(
@@ -386,7 +408,7 @@ def estimate_nutrition_volume(
     try:
         fd, img_path = tempfile.mkstemp(suffix=".png", dir=tmp_dir)
         os.close(fd)
-        image.convert("RGB").save(img_path)
+        image.convert("RGB").save(img_path, format="PNG", compress_level=1)
 
         job = {
             "image_path": img_path,

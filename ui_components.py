@@ -546,3 +546,67 @@ def traffic_legend(expander):
 <p>Giá trị dinh dưỡng chỉ mang tính tham khảo. Xem thêm: <a href="https://www.nutricalc.co.uk/case-study/case-study-uk-traffic-light-front-of-pack-colour-thresholds/">NutriCalc</a>,
 <a href="https://heas.health.vic.gov.au/resources/government-guidelines/traffic-light-system/">Healthy Eating Advisory Service</a></p>
 """, unsafe_allow_html=True)
+
+
+def quickstart_bar_html() -> str:
+    """Thanh hướng dẫn nhanh 4 bước cho người mới bắt đầu."""
+    steps = [
+        ("BƯỚC 1 · THỂ TRẠNG", "Nhập thông số cá nhân",
+         "Điền họ tên, tuổi, giới tính, chiều cao, cân nặng và mục tiêu để tính BMI, TDEE và xuất phiếu PDF."),
+        ("BƯỚC 2 · QUÉT MÓN ĂN", "Tải ảnh & Marker ArUco",
+         "Chọn Ảnh đơn hoặc Đa góc chụp (2–5 ảnh) kèm marker ArUco 30 mm để đo khối lượng 3D."),
+        ("BƯỚC 3 · ĐỌC KẾT QUẢ", "Kiểm tra Calo & Đèn màu",
+         "Xem khối lượng (g), bảng dinh dưỡng chi tiết, mức đáp ứng TDEE và tải báo cáo CSV/JSON."),
+        ("BƯỚC 4 · TƯ VẤN", "Bù trừ Calo bữa tiếp theo",
+         "Mở tab Tư vấn dinh dưỡng để trừ calo bữa vừa ăn khỏi TDEE và nhận gợi ý thực đơn tiếp theo."),
+    ]
+    cards = "".join(
+        f'<div class="quickstart-step">'
+        f'<span class="qs-num">{num}</span>'
+        f'<div class="qs-title">{title}</div>'
+        f'<div class="qs-desc">{desc}</div>'
+        f'</div>'
+        for num, title, desc in steps
+    )
+    return _compact(f'<div class="quickstart-bar">{cards}</div>')
+
+
+def user_guide_cards() -> str:
+    """Thẻ hướng dẫn sử dụng chi tiết 4 bước trong tab Hướng dẫn."""
+    cards_data = [
+        ("BƯỚC 01", "🧬 Nhập thể trạng & Xuất phiếu PDF", [
+            "Mở tab <b>Thể trạng</b> và điền đầy đủ: <b>Họ và tên</b>, Tuổi, Giới tính, Chiều cao (cm), Cân nặng (kg).",
+            "Chọn đúng <b>Mức độ vận động</b> hằng ngày và <b>Mục tiêu</b> (Giảm cân / Giữ cân / Tăng cân).",
+            "Hệ thống tự động tính <b>BMI</b>, <b>TDEE</b>, lượng Protein/Carb/Chất béo/Đường/Muối cần thiết và dự báo 12 tuần.",
+            "Cuộn xuống cuối tab Thể trạng và nhấn <b>📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)</b> để lưu hoặc in phiếu cá nhân.",
+        ]),
+        ("BƯỚC 02", "📸 Chụp ảnh & Quét món ăn 3D", [
+            "Mở tab <b>Quét món ăn</b>: chọn <b>📁 Tải ảnh lên</b> (1 ảnh) hoặc <b>📐 Đa góc chụp (2–5 ảnh)</b> để tăng độ chính xác.",
+            "Đặt <b>marker ArUco 30 mm</b> phẳng trên mặt bàn bên cạnh tô/đĩa để hệ thống quy đổi chính xác thể tích (cm³) sang gam (g).",
+            "Nếu ảnh không có marker ArUco, hệ thống sẽ giữ an toàn bằng cách hiển thị theo <b>khẩu phần tham chiếu chuẩn</b>.",
+            "Nhấn nút <b>🔍 Dự đoán</b> hoặc <b>🔍 Phân tích đa góc chụp</b>. Giữ mặc định <b>MobileSAM</b> để có tốc độ nhanh nhất.",
+        ]),
+        ("BƯỚC 03", "📊 Đọc bảng dinh dưỡng & Đèn giao thông", [
+            "Kiểm tra khung nhận diện tên món ăn, <b>bản đồ chiều sâu</b> và <b>mặt nạ phân đoạn</b> bên dưới kết quả.",
+            "Theo dõi thanh <b>So với nhu cầu hằng ngày</b> để biết bữa ăn chiếm bao nhiêu % calo mục tiêu từ Tab 1.",
+            "Màu sắc dinh dưỡng: <b style='color:#85BB2F'>Xanh</b> (thấp/an toàn) · <b style='color:#FECB02'>Vàng</b> (trung bình) · <b style='color:#FB4D44'>Đỏ</b> (cao, nên cân đối).",
+            "Có thể tải nhanh kết quả bữa ăn dưới dạng <b>JPG / CSV / JSON</b>.",
+        ]),
+        ("BƯỚC 04", "💬 Tư vấn & Lên thực đơn bữa tiếp theo", [
+            "Sau khi quét xong bữa ăn, chuyển sang tab <b>Tư vấn dinh dưỡng</b>.",
+            "Nhấn ngay câu hỏi gợi ý đầu tiên để hệ thống tự <b>trừ calo bữa vừa ăn khỏi TDEE ngày</b> của bạn.",
+            "Nhận đề xuất cụ thể 1–2 món ăn Việt Nam phù hợp cho bữa tối/bữa phụ để bù đủ lượng đạm và năng lượng còn thiếu.",
+            "Bạn cũng có thể hỏi tự do về cách phối hợp món ăn Việt sao cho phù hợp mục tiêu cá nhân.",
+        ]),
+    ]
+    cards = []
+    for num, title, bullets in cards_data:
+        li_html = "".join(f"<li>{b}</li>" for b in bullets)
+        cards.append(
+            f'<div class="guide-card">'
+            f'<span class="guide-num">{num}</span>'
+            f'<div class="guide-card-title">{title}</div>'
+            f'<ul>{li_html}</ul>'
+            f'</div>'
+        )
+    return _compact(f'<div class="guide-grid">{"".join(cards)}</div>')

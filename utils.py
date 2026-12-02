@@ -2463,6 +2463,10 @@ def detect_multi_view_images(conf, uploaded_files, model):
     count_dict_names = {it["name"]: 1 for it in consensus_items}
     st.session_state.last_detected_dishes = count_dict_names
     st.session_state.last_total_nutrition = full_12_nutrients
+    st.session_state.last_nutrition_items = [
+        {"name": it["name"], "mass": it["mass_g"], "nutrition": it["nutrition"]}
+        for it in consensus_items
+    ]
     generate_nutrition_advice(count_dict_names, full_12_nutrients)
 
 
