@@ -29,9 +29,9 @@ import json
 from pathlib import Path
 
 from utils import (
-    _display_detected_frame, detect_camera, detect_image, detect_multi_view_images,
-    detect_video, detect_webcam, load_model, calculate_bmi, calculate_tdee_mifflin_st_jeor,
-    build_structured_facts, retrieve_context
+    detect_image, detect_multi_view_images,
+    load_model, calculate_bmi, calculate_tdee_mifflin_st_jeor,
+    build_structured_facts, retrieve_context, get_secret
 )
 import ui_components as ui
 
@@ -162,8 +162,8 @@ def get_ollama_models(host="http://localhost:11434"):
 
 
 def render_sidebar_ai_config():
-    st.markdown(ui.section_header("🔑 Cấu hình Trợ lý AI",
-                                  "API key chỉ lưu trong phiên làm việc của bạn."), unsafe_allow_html=True)
+    st.markdown(ui.section_header("🤖 Cấu hình Trợ lý AI",
+                                  "Chọn nhà cung cấp và mô hình AI."), unsafe_allow_html=True)
 
     llm_provider = st.selectbox(
         "Chọn nhà cung cấp AI",
@@ -184,61 +184,47 @@ def render_sidebar_ai_config():
         st.session_state.ollama_model = st.selectbox(
             "Mô hình Ollama (GPU RTX 3060)", available_models, index=0
         )
-        st.success(f"✅ Đã kết nối Ollama Local (`{st.session_state.ollama_model}`)", icon=None)
+        st.markdown(ui.status_pill(f"Ollama Local · {st.session_state.ollama_model}", ok=True),
+                    unsafe_allow_html=True)
     elif llm_provider == "Gemini":
-        # Auto-load key from .streamlit/secrets.toml if not yet set in session
-        if not st.session_state.get("gemini_api_key"):
-            try:
-                _sec_key = st.secrets.get("GEMINI_API_KEY", "")
-                if _sec_key:
-                    st.session_state.gemini_api_key = _sec_key
-            except Exception:
-                pass
-        api_key_input = st.text_input("Gemini API Key", type="password",
-                                      help="Nhận key miễn phí từ Google AI Studio (tự nạp từ .streamlit/secrets.toml nếu có)")
-        if api_key_input:
-            st.session_state.gemini_api_key = api_key_input
-        if st.session_state.get("gemini_api_key"):
-            st.success("✅ Đã sẵn sàng", icon=None)
+        gemini_api_key = get_secret("GEMINI_API_KEY")
+        if gemini_api_key:
+            st.markdown(ui.status_pill("Gemini · Đã sẵn sàng", ok=True), unsafe_allow_html=True)
+        else:
+            st.markdown(ui.status_pill("Thiếu GEMINI_API_KEY trong secrets.toml", ok=False),
+                        unsafe_allow_html=True)
     elif llm_provider == "Cerebras":
-        cerebras_api_key_input = st.text_input("Cerebras API Key", type="password",
-                                               help="Key miễn phí từ Cerebras Cloud Console — tốc độ siêu nhanh!")
-        if cerebras_api_key_input:
-            st.session_state.cerebras_api_key = cerebras_api_key_input
-        cerebras_api_key = st.session_state.get("cerebras_api_key", "")
+        cerebras_api_key = get_secret("CEREBRAS_API_KEY")
         if cerebras_api_key:
             available_models = get_cerebras_models(cerebras_api_key)
             st.session_state.cerebras_model = st.selectbox(
                 "Mô hình Cerebras", available_models, index=0)
-            st.success("✅ Đã sẵn sàng", icon=None)
+            st.markdown(ui.status_pill("Cerebras · Đã sẵn sàng", ok=True), unsafe_allow_html=True)
+        else:
+            st.markdown(ui.status_pill("Thiếu CEREBRAS_API_KEY trong secrets.toml", ok=False),
+                        unsafe_allow_html=True)
     elif llm_provider == "OpenRouter":
-        openrouter_api_key_input = st.text_input("OpenRouter API Key", type="password",
-                                                 help="Truy cập hàng trăm mô hình AI (có bản miễn phí)!")
-        if openrouter_api_key_input:
-            st.session_state.openrouter_api_key = openrouter_api_key_input
-        openrouter_api_key = st.session_state.get("openrouter_api_key", "")
+        openrouter_api_key = get_secret("OPENROUTER_API_KEY")
         if openrouter_api_key:
             available_models = get_openrouter_models(openrouter_api_key)
             st.session_state.openrouter_model = st.selectbox(
                 "Mô hình OpenRouter", available_models, index=0)
-            st.success("✅ Đã sẵn sàng", icon=None)
+            st.markdown(ui.status_pill("OpenRouter · Đã sẵn sàng", ok=True), unsafe_allow_html=True)
+        else:
+            st.markdown(ui.status_pill("Thiếu OPENROUTER_API_KEY trong secrets.toml", ok=False),
+                        unsafe_allow_html=True)
     else:  # Cloudflare
-        cloudflare_account_id_input = st.text_input(
-            "Cloudflare Account ID", type="password",
-            help="Lấy từ Cloudflare Dashboard → Workers & Pages")
-        cloudflare_api_token_input = st.text_input(
-            "Cloudflare API Token", type="password",
-            help="Tạo Token có quyền Workers AI từ My Profile → API Tokens")
-        if cloudflare_account_id_input:
-            st.session_state.cloudflare_account_id = cloudflare_account_id_input
-        if cloudflare_api_token_input:
-            st.session_state.cloudflare_api_token = cloudflare_api_token_input
-        if st.session_state.get("cloudflare_account_id") and st.session_state.get("cloudflare_api_token"):
-            available_models = get_cloudflare_models(
-                st.session_state.cloudflare_account_id, st.session_state.cloudflare_api_token)
+        cf_account_id = get_secret("CLOUDFLARE_ACCOUNT_ID")
+        cf_api_token = get_secret("CLOUDFLARE_API_TOKEN")
+        if cf_account_id and cf_api_token:
+            available_models = get_cloudflare_models(cf_account_id, cf_api_token)
             st.session_state.cloudflare_model = st.selectbox(
                 "Mô hình Cloudflare Workers AI", available_models, index=0)
-            st.success("✅ Đã sẵn sàng", icon=None)
+            st.markdown(ui.status_pill("Cloudflare Workers AI · Đã sẵn sàng", ok=True),
+                        unsafe_allow_html=True)
+        else:
+            st.markdown(ui.status_pill("Thiếu cấu hình Cloudflare trong secrets.toml", ok=False),
+                        unsafe_allow_html=True)
 
 
 def get_cerebras_models(api_key):
@@ -323,26 +309,27 @@ def render_health_tab():
 
     profile = st.session_state.user_profile
 
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        age = st.number_input("Tuổi", min_value=1, max_value=120, value=int(profile["age"]), key="profile_age")
-        height = st.number_input("Chiều cao (cm)", min_value=50.0, max_value=250.0,
-                                 value=float(profile["height"]), key="profile_height")
-    with c2:
-        sex = st.selectbox("Giới tính", ["male", "female"],
-                           index=0 if profile["sex"] == "male" else 1,
-                           format_func=lambda x: SEX_VI[x], key="profile_sex")
-        weight = st.number_input("Cân nặng (kg)", min_value=1.0, max_value=300.0,
-                                 value=float(profile["weight"]), key="profile_weight")
-    with c3:
-        af_keys = list(ACTIVITY_VI.keys())
-        af_index = af_keys.index(profile["activity_factor"]) if profile["activity_factor"] in af_keys else 0
-        activity_factor = st.selectbox("Mức độ vận động", af_keys, index=af_index,
-                                       format_func=lambda x: ACTIVITY_VI[x],
-                                       key="profile_activity_factor")
-        goal = st.selectbox("Mục tiêu sức khỏe", list(GOAL_VI.keys()),
-                            index=list(GOAL_VI.keys()).index(profile["goal"]) if profile["goal"] in GOAL_VI else 1,
-                            format_func=lambda x: GOAL_VI[x], key="profile_goal")
+    with st.container(border=True):
+        c1, c2, c3 = st.columns(3, gap="medium")
+        with c1:
+            age = st.number_input("Tuổi", min_value=1, max_value=120, value=int(profile["age"]), key="profile_age")
+            height = st.number_input("Chiều cao (cm)", min_value=50.0, max_value=250.0,
+                                     value=float(profile["height"]), key="profile_height")
+        with c2:
+            sex = st.selectbox("Giới tính", ["male", "female"],
+                               index=0 if profile["sex"] == "male" else 1,
+                               format_func=lambda x: SEX_VI[x], key="profile_sex")
+            weight = st.number_input("Cân nặng (kg)", min_value=1.0, max_value=300.0,
+                                     value=float(profile["weight"]), key="profile_weight")
+        with c3:
+            af_keys = list(ACTIVITY_VI.keys())
+            af_index = af_keys.index(profile["activity_factor"]) if profile["activity_factor"] in af_keys else 0
+            activity_factor = st.selectbox("Mức độ vận động", af_keys, index=af_index,
+                                           format_func=lambda x: ACTIVITY_VI[x],
+                                           key="profile_activity_factor")
+            goal = st.selectbox("Mục tiêu sức khỏe", list(GOAL_VI.keys()),
+                                index=list(GOAL_VI.keys()).index(profile["goal"]) if profile["goal"] in GOAL_VI else 1,
+                                format_func=lambda x: GOAL_VI[x], key="profile_goal")
 
     profile = {"age": age, "sex": sex, "weight": weight, "height": height,
                "activity_factor": activity_factor, "goal": goal}
@@ -382,11 +369,12 @@ def render_health_tab():
                     f'{ui.bmi_gauge(bmi)}</div>', unsafe_allow_html=True)
         st.markdown(ui.macro_target_panel(user_rda, user_rda["Calories"]), unsafe_allow_html=True)
     with right:
-        st.markdown('<div class="section-title">📈 Dự báo cân nặng 12 tuần</div>'
-                    'Nếu duy trì mức thặng hụt/thặng dư calo của mục tiêu hiện tại '
-                    '(±500 kcal/ngày ≈ ±0.45 kg/tuần):', unsafe_allow_html=True)
-        st.plotly_chart(ui.weight_projection_fig(weight, height, goal),
-                        width="stretch")
+        with st.container(border=True):
+            st.markdown('<div class="section-title">📈 Dự báo cân nặng 12 tuần</div>'
+                        '<div class="section-sub" style="margin-bottom:0.4rem;">Nếu duy trì mức thặng hụt/thặng dư calo của mục tiêu hiện tại '
+                        '(±500 kcal/ngày ≈ ±0.45 kg/tuần)</div>', unsafe_allow_html=True)
+            st.plotly_chart(ui.weight_projection_fig(weight, height, goal),
+                            width="stretch")
 
 
 # ═════════════════════════════════════════════════════════════════════
@@ -395,29 +383,13 @@ def render_health_tab():
 def render_scan_tab():
     st.markdown(ui.section_header(
         "🍜 Quét món ăn",
-        "Chọn một món ăn mẫu để thử ngay, hoặc tải ảnh/video từ thiết bị của bạn."),
+        "Tải ảnh món ăn (ảnh đơn hoặc đa góc chụp) từ thiết bị của bạn để nhận diện và phân tích dinh dưỡng."),
         unsafe_allow_html=True)
-
-    col_conf, col_note = st.columns([1.1, 1.6], gap="large")
-    with col_conf:
-        confidence = float(st.slider(
-            "Ngưỡng tin cậy (confidence threshold)",
-            min_value=10, max_value=100, value=30,
-            help="Cao hơn → dự đoán chính xác hơn nhưng có thể bỏ sót món. "
-                 "Thấp hơn → phát hiện được nhiều vật thể hơn.")) / 100
-    with col_note:
-        with st.expander("🚩 Nên chọn ngưỡng tin cậy bao nhiêu?"):
-            st.markdown("""
-            - **Ngưỡng cao (≥ 50%)**: mô hình chỉ báo những món chắc chắn — độ chính xác cao, ít báo nhầm, nhưng có thể bỏ sót món khó nhận diện.
-            - **Ngưỡng thấp (< 50%)**: phát hiện được nhiều vật thể hơn (độ bao phủ cao), nhưng dễ báo nhầm món không có trong ảnh.
-            - **📊 Màu dinh dưỡng**: giá trị được đánh giá theo **hệ thống đèn giao thông** — xem giải thích bên dưới.
-            """)
 
     import volume_integration as _vi
     import pipeline_config as _pc
     _foodsam_ok = os.path.isdir(os.path.join(_pc.FOODSAM_REPO, "env"))
     _config_default = getattr(_pc, "SEGMENTATION_BACKEND", "sam2")
-
     _backend_options = ["mobilesam", "sam2", "foodsam"]
 
     def _backend_label(b):
@@ -428,7 +400,7 @@ def render_scan_tab():
         else:
             label = "FoodSAM — SAM2 + SETR FoodSeg103 + ingredient"
         if b == _config_default:
-            label += "  ★ mặc định (pipeline_config)"
+            label += "  ★ mặc định"
         return label
 
     _default_idx = (
@@ -436,95 +408,71 @@ def render_scan_tab():
         if _config_default in _backend_options
         else 0
     )
-
-    seg_backend = st.selectbox(
-        "Backend phân đoạn (ước lượng khẩu phần)",
-        _backend_options,
-        format_func=_backend_label,
-        index=_default_idx,
-        help=("MobileSAM: phân đoạn theo bbox YOLO (TinyViT, nhẹ và nhanh nhất). "
-              "SAM2: phân đoạn theo bbox YOLO (Hiera-Small). FoodSAM: chạy trong môi "
-              "trường riêng, thêm nhãn ngữ nghĩa món và tách nguyên liệu "
-              "(trứng, rau...) ngoài bbox món — chậm hơn (~1-3 phút/ảnh). "
-              "Giá trị ban đầu lấy từ SEGMENTATION_BACKEND trong pipeline_config.py."
-              + ("" if _foodsam_ok else " ⚠️ Môi trường FoodSAM chưa sẵn sàng — "
-                 "chọn FoodSAM sẽ fallback về dinh dưỡng phần chuẩn.")),
-    )
-    st.session_state.seg_backend = seg_backend
-
     _yolo26_onnx_ok = os.path.exists(os.path.join(".", "model", "yolov26", "best.onnx"))
-    use_ensemble = st.checkbox(
-        "🤝 Bật Ensemble phát hiện (YOLOv10b + YOLO26m ONNX — độ chính xác cao)",
-        value=bool(st.session_state.get("use_yolo_ensemble", False)),
-        disabled=not _yolo26_onnx_ok,
-        help=(
-            "Kết hợp 2 mô hình phát hiện độc lập trên VietFood67 (0 tham số tinh chỉnh): "
-            "tăng độ chính xác nhận diện đúng lớp (+5,6%), giảm hơn nửa ảnh bỏ sót 0-box (18 → 8), "
-            "đặc biệt hiệu quả khi dùng cùng chế độ Đa góc chụp (Multi-View Median). "
-            "Tốn thêm ~1,2 giây/ảnh trên CPU; tắt để giữ chế độ Nhanh mặc định."
-            + ("" if _yolo26_onnx_ok else " ⚠️ Chưa tìm thấy model/yolov26/best.onnx.")
-        ),
-    )
-    st.session_state.use_yolo_ensemble = bool(use_ensemble and _yolo26_onnx_ok)
 
-    with st.expander("🚦 Hệ thống màu giao thông cho giá trị dinh dưỡng"):
-        ui.traffic_legend(st)
+    with st.container(border=True):
+        col_left, col_right = st.columns([1, 1.2], gap="large")
+        with col_left:
+            confidence = float(st.slider(
+                "Ngưỡng tin cậy (confidence threshold)",
+                min_value=10, max_value=100, value=30,
+                help="Cao hơn → dự đoán chính xác hơn nhưng có thể bỏ sót món. "
+                     "Thấp hơn → phát hiện được nhiều vật thể hơn.")) / 100
+            use_ensemble = st.checkbox(
+                "🤝 Bật Ensemble (YOLOv10b + YOLO26m ONNX)",
+                value=bool(st.session_state.get("use_yolo_ensemble", False)),
+                disabled=not _yolo26_onnx_ok,
+                help=(
+                    "Kết hợp 2 mô hình phát hiện độc lập trên VietFood67 (0 tham số tinh chỉnh): "
+                    "tăng độ chính xác nhận diện đúng lớp (+5,6%), giảm hơn nửa ảnh bỏ sót 0-box (18 → 8), "
+                    "đặc biệt hiệu quả khi dùng cùng chế độ Đa góc chụp (Multi-View Median). "
+                    "Tốn thêm ~1,2 giây/ảnh trên CPU; tắt để giữ chế độ Nhanh mặc định."
+                    + ("" if _yolo26_onnx_ok else " ⚠️ Chưa tìm thấy model/yolov26/best.onnx.")
+                ),
+            )
+            st.session_state.use_yolo_ensemble = bool(use_ensemble and _yolo26_onnx_ok)
+        with col_right:
+            seg_backend = st.selectbox(
+                "Backend phân đoạn (ước lượng khẩu phần)",
+                _backend_options,
+                format_func=_backend_label,
+                index=_default_idx,
+                help=("MobileSAM: phân đoạn theo bbox YOLO (TinyViT, nhẹ và nhanh nhất). "
+                      "SAM2: phân đoạn theo bbox YOLO (Hiera-Small). FoodSAM: chạy trong môi "
+                      "trường riêng, thêm nhãn ngữ nghĩa món và tách nguyên liệu "
+                      "(trứng, rau...) ngoài bbox món — chậm hơn (~1-3 phút/ảnh). "
+                      "Giá trị ban đầu lấy từ SEGMENTATION_BACKEND trong pipeline_config.py."
+                      + ("" if _foodsam_ok else " ⚠️ Môi trường FoodSAM chưa sẵn sàng — "
+                         "chọn FoodSAM sẽ fallback về dinh dưỡng phần chuẩn.")),
+            )
+            st.session_state.seg_backend = seg_backend
 
-    st.markdown(ui.divider_dot("Chọn nguồn đầu vào"), unsafe_allow_html=True)
+            exp_c1, exp_c2 = st.columns(2, gap="small")
+            with exp_c1:
+                with st.expander("🚩 Ngưỡng tin cậy"):
+                    st.markdown("""
+                    - **≥ 50%**: chính xác cao, ít báo nhầm, dễ bỏ sót món khó.
+                    - **< 50%**: độ bao phủ cao hơn, phù hợp ảnh nhiều món nhỏ.
+                    """)
+            with exp_c2:
+                with st.expander("🚦 Màu dinh dưỡng"):
+                    ui.traffic_legend(st)
+
+    st.markdown(ui.divider_dot("Chọn chế độ quét ảnh"), unsafe_allow_html=True)
 
     model1 = load_model()
 
     input_mode = st.radio(
-        "Nguồn ảnh / video",
-        ["🖼️ Ảnh mẫu (Demo)", "📁 Tải ảnh lên", "📐 Đa góc chụp (Multi-View)", "🎥 Video", "📷 Webcam", "📡 IP Camera"],
+        "Chế độ quét ảnh",
+        ["📁 Tải ảnh lên", "📐 Đa góc chụp (Multi-View)"],
         horizontal=True,
         label_visibility="collapsed",
     )
 
-    if input_mode == "🖼️ Ảnh mẫu (Demo)":
-        _render_demo_mode(confidence, model1)
-    elif input_mode == "📁 Tải ảnh lên":
+    if input_mode == "📁 Tải ảnh lên":
         _render_image_mode(confidence, model1)
-    elif input_mode == "📐 Đa góc chụp (Multi-View)":
+    else:
         _render_multiview_mode(confidence, model1)
-    elif input_mode == "🎥 Video":
-        _render_video_mode(confidence, model1)
-    elif input_mode == "📷 Webcam":
-        _render_webcam_mode(confidence, model1)
-    else:
-        _render_ip_camera_mode(confidence, model1)
-
-
-def _render_demo_mode(confidence, model1):
-    """Chọn ảnh mẫu có sẵn và phân tích ngay — không cần upload."""
-    demo_images = sorted(ui.DEMO_DIR.glob("*.jpg")) + sorted(ui.DEMO_DIR.glob("*.png"))
-    if not demo_images:
-        st.info("📁 Chưa có ảnh mẫu trong thư mục `assets/demo/`. "
-                "Hãy thêm ảnh món ăn (đặt tên theo món, vd `pho.jpg`) để tạo bộ demo.")
-        return
-
-    st.markdown("**Chọn một món ăn mẫu bên dưới:**", unsafe_allow_html=True)
-    cols = st.columns(min(len(demo_images), 6))
-    choice = st.session_state.get("demo_choice")
-    for idx, img_path in enumerate(demo_images):
-        with cols[idx % len(cols)]:
-            st.image(str(img_path), width="stretch")
-            label = img_path.stem.replace("_", " ").title()
-            is_selected = choice == str(img_path)
-            if st.button(label, key=f"demo_{img_path.stem}",
-                         width="stretch",
-                         type="primary" if is_selected else "secondary"):
-                st.session_state.demo_choice = str(img_path)
-                choice = str(img_path)
-
-    if choice:
-        st.success(f"✅ Đã chọn: **{Path(choice).stem.replace('_', ' ').title()}** — "
-                   "nhấn **Dự đoán** bên dưới để phân tích.")
-        # Gọi mỗi lần rerun (giống chế độ upload) để luồng Dự đoán/Đặt lại
-        # trong detect_image giữ được trạng thái.
-        detect_image(confidence, uploaded_file=Path(choice), model=model1)
-    else:
-        st.info("👆 Bấm vào một món ăn để chọn, sau đó nhấn **Dự đoán** để phân tích.")
 
 
 def _render_image_mode(confidence, model1):
@@ -532,7 +480,7 @@ def _render_image_mode(confidence, model1):
         st.markdown("""
         - Tải ảnh món ăn từ máy (**PNG/JPG/JPEG**) — ảnh chụp ngang, đủ sáng cho kết quả tốt nhất.
         - Sau khi dự đoán: ảnh có khung nhận diện, bảng dinh dưỡng từng món, biểu đồ macro và các nút tải xuống (ảnh / CSV / JSON).
-        - Nếu ảnh có cảnh quan đủ tốt, app sẽ ước lượng **khối lượng thực tế** bằng SAM2 + bản đồ chiều sâu (mất thêm ~1 phút).
+        - Nếu ảnh có cảnh quan đủ tốt, app sẽ ước lượng **khối lượng thực tế** bằng phân đoạn + bản đồ chiều sâu.
         """)
     uploaded_file = st.file_uploader("Chọn ảnh món ăn", accept_multiple_files=False,
                                      type=["png", "jpg", "jpeg"])
@@ -560,69 +508,6 @@ def _render_multiview_mode(confidence, model1):
         detect_multi_view_images(confidence, uploaded_files=uploaded_files, model=model1)
 
 
-def _render_video_mode(confidence, model1):
-    with st.expander("📖 Hướng dẫn: video & YouTube"):
-        st.markdown("""
-        - Tải video (**MP4**) từ máy, hoặc dán liên kết **YouTube / YouTube Shorts** để dự đoán trực tiếp.
-        - Kết quả: tổng dinh dưỡng các món xuất hiện trong video + file CSV.
-        """)
-    uploaded_clip = st.file_uploader("Chọn video", accept_multiple_files=False, type=["mp4"])
-    if uploaded_clip:
-        detect_video(conf=confidence, uploaded_file=uploaded_clip, model=model1)
-    else:
-        st.markdown("##### 🔗 Hoặc dán liên kết YouTube")
-        with st.form("youtube_form"):
-            col1, col2 = st.columns([0.8, 0.2], gap="medium")
-            with col1:
-                youtube_url = st.text_input("URL", label_visibility="collapsed",
-                                            placeholder="https://youtu.be/LNwODJXcvt4")
-            with col2:
-                submitted = st.form_submit_button("Dự đoán", width="stretch", type="primary")
-        if submitted and youtube_url:
-            _display_detected_frame(conf=confidence, model=model1, youtube_url=youtube_url)
-
-
-def _render_webcam_mode(confidence, model1):
-    with st.expander("📖 Hướng dẫn: webcam"):
-        st.markdown("""
-        - Dùng [streamlit-webrtc](https://github.com/whitphx/streamlit-webrtc) để kết nối webcam thực tế.
-        - Chọn nguồn camera rồi bật **START** — món ăn sẽ được nhận diện trực tiếp.
-        - Không tạo file kết quả vì quá trình chạy liên tục.
-        """)
-    detect_webcam(confidence, model=model1)
-
-
-def _render_ip_camera_mode(confidence, model1):
-    with st.expander("📖 Hướng dẫn: IP Camera (RTSP)"):
-        st.markdown("""
-        - Nhập địa chỉ **RTSP** của camera (đã mở truy cập từ mạng ngoài).
-        - Định dạng: `user:mật khẩu@địa-chỉ-ip:554/...`
-        """)
-    with st.form("ip_camera_form"):
-        st.text("Nhập địa chỉ RTSP của camera:")
-        col1, col2 = st.columns([2, 8])
-        with col1:
-            st.write("rtsp://admin:")
-        with col2:
-            address = st.text_input("Địa chỉ RTSP", label_visibility="collapsed",
-                                    placeholder="hd543211@192.168.14.106:554/Streaming/channels/101")
-        col1, col2 = st.columns([2, 1.35])
-        with col1:
-            submitted = st.form_submit_button("Kết nối", type="primary")
-        with col2:
-            cancel = st.form_submit_button("Ngắt kết nối")
-
-        if submitted:
-            if address:
-                detect_camera(confidence, model1, address=address)
-            else:
-                st.error("Vui lòng nhập địa chỉ RTSP hợp lệ")
-        if cancel:
-            if address:
-                detect_camera(confidence, model1, address="")
-                st.toast("Đã ngắt kết nối", icon="✅")
-
-
 # ═════════════════════════════════════════════════════════════════════
 # TAB 3 — AI NUTRITIONIST (CHAT)
 # ═════════════════════════════════════════════════════════════════════
@@ -633,39 +518,45 @@ def render_chat_tab():
         "vừa quét và thể trạng của bạn."), unsafe_allow_html=True)
 
     provider = st.session_state.get("llm_provider", "Ollama (Local)")
+    api_key = get_secret("GEMINI_API_KEY")
+    cerebras_api_key = get_secret("CEREBRAS_API_KEY")
+    openrouter_api_key = get_secret("OPENROUTER_API_KEY")
+    cloudflare_account_id = get_secret("CLOUDFLARE_ACCOUNT_ID")
+    cloudflare_api_token = get_secret("CLOUDFLARE_API_TOKEN")
+
     key_status = {
         "Ollama (Local)": True,
-        "Gemini": bool(st.session_state.get("gemini_api_key")),
-        "Cerebras": bool(st.session_state.get("cerebras_api_key")),
-        "OpenRouter": bool(st.session_state.get("openrouter_api_key")),
-        "Cloudflare": bool(st.session_state.get("cloudflare_account_id")
-                           and st.session_state.get("cloudflare_api_token")),
+        "Gemini": bool(api_key),
+        "Cerebras": bool(cerebras_api_key),
+        "OpenRouter": bool(openrouter_api_key),
+        "Cloudflare": bool(cloudflare_account_id and cloudflare_api_token),
     }
     chips = [f'Nhà cung cấp: <b>{provider}</b>']
-    chips.append("✅ Đã kết nối" if key_status.get(provider) else "🔒 Chưa nhập API key (Sidebar)")
+    chips.append("✅ Đã kết nối" if key_status.get(provider) else "🔒 Chưa cấu hình API key")
     chips_html = "".join(f'<span class="metric-chip">{c}</span>' for c in chips)
-    st.markdown(f'<div class="metric-chip-row">{chips_html}</div>', unsafe_allow_html=True)
+
+    hdr_c1, hdr_c2 = st.columns([5, 1.3], vertical_alignment="center")
+    with hdr_c1:
+        st.markdown(f'<div class="metric-chip-row">{chips_html}</div>', unsafe_allow_html=True)
+    with hdr_c2:
+        if st.session_state.get("chat_messages"):
+            if st.button("🗑️ Xóa hội thoại", key="clear_chat_btn", width="stretch"):
+                st.session_state.chat_messages = []
+                st.rerun()
 
     llm_provider = provider
-    api_key = st.session_state.get("gemini_api_key", "")
-    cerebras_api_key = st.session_state.get("cerebras_api_key", "")
-    openrouter_api_key = st.session_state.get("openrouter_api_key", "")
-    cloudflare_account_id = st.session_state.get("cloudflare_account_id", "")
-    cloudflare_api_token = st.session_state.get("cloudflare_api_token", "")
 
     if llm_provider == "Ollama (Local)":
         pass  # Không cần API key
     elif llm_provider == "Gemini":
         if not api_key:
-            st.info("💡 **Gợi ý**: nhập **Gemini API Key** ở thanh bên để kích hoạt trợ lý. "
-                    "Lấy key miễn phí từ [Google AI Studio](https://aistudio.google.com/).")
+            st.info("💡 **Gợi ý**: Chưa cấu hình `GEMINI_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
                 "Xin chào! Tôi là Trợ lý Dinh dưỡng AI. 🥗\n\n"
-                "Sau khi bạn cấu hình khóa API ở thanh bên, tôi có thể giúp bạn:\n"
+                "Sau khi cấu hình `GEMINI_API_KEY` trong `.streamlit/secrets.toml`, tôi có thể giúp bạn:\n"
                 "- Phân tích hàm lượng calo và dinh dưỡng trong thực đơn của bạn.\n"
                 "- Đưa ra lời khuyên ăn uống lành mạnh phù hợp với các món ăn Việt Nam.\n"
-                "- Thiết kế chế độ ăn kiêng, tăng cơ, giảm mỡ,...\n\n"
-                "*Hãy nhập API Key ở thanh bên để bắt đầu trò chuyện nhé!*")
+                "- Thiết kế chế độ ăn kiêng, tăng cơ, giảm mỡ,...")
             return
         try:
             genai.configure(api_key=api_key)
@@ -674,37 +565,31 @@ def render_chat_tab():
             return
     elif llm_provider == "Cerebras":
         if not cerebras_api_key:
-            st.info("💡 **Gợi ý**: nhập **Cerebras API Key** ở thanh bên để kích hoạt trợ lý.")
+            st.info("💡 **Gợi ý**: Chưa cấu hình `CEREBRAS_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
                 "Xin chào! Tôi là Trợ lý Dinh dưỡng AI (sử dụng Cerebras). 🥗\n\n"
-                "Sau khi bạn cấu hình khóa API ở thanh bên, tôi có thể tư vấn dinh dưỡng "
-                "cho bạn với tốc độ cực nhanh!\n"
-                "*Hãy nhập Cerebras API Key ở thanh bên để bắt đầu trò chuyện nhé!*")
+                "Hãy cấu hình `CEREBRAS_API_KEY` trong `.streamlit/secrets.toml` để kích hoạt trợ lý.")
             return
     elif llm_provider == "OpenRouter":
         if not openrouter_api_key:
-            st.info("💡 **Gợi ý**: nhập **OpenRouter API Key** ở thanh bên để kích hoạt trợ lý.")
+            st.info("💡 **Gợi ý**: Chưa cấu hình `OPENROUTER_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
                 "Xin chào! Tôi là Trợ lý Dinh dưỡng AI (sử dụng OpenRouter). 🥗\n\n"
-                "Sau khi bạn cấu hình khóa API ở thanh bên, tôi có thể tư vấn dinh dưỡng "
-                "cho bạn bằng hàng trăm mô hình AI khác nhau!\n"
-                "*Hãy nhập OpenRouter API Key ở thanh bên để bắt đầu trò chuyện nhé!*")
+                "Hãy cấu hình `OPENROUTER_API_KEY` trong `.streamlit/secrets.toml` để kích hoạt trợ lý.")
             return
     elif llm_provider == "Cloudflare":
         if cloudflare_account_id and cloudflare_account_id.strip().startswith("cfut_"):
-            st.error("⚠️ **Nhập nhầm**: chuỗi `cfut_...` là **Cloudflare API Token**, không phải "
-                     "**Account ID**! Vui lòng nhập đúng chuỗi 32 ký tự **Account ID** "
-                     "(Cloudflare Dashboard → Workers & Pages, cột bên phải).")
+            st.error("⚠️ **Cấu hình nhầm**: chuỗi `cfut_...` là **Cloudflare API Token**, không phải "
+                     "**Account ID**! Vui lòng cập nhật đúng chuỗi 32 ký tự `CLOUDFLARE_ACCOUNT_ID` "
+                     "trong `.streamlit/secrets.toml`.")
             return
         if not cloudflare_account_id or not cloudflare_api_token:
-            st.info("💡 **Gợi ý**: nhập **Cloudflare Account ID** và **API Token** ở thanh bên "
-                    "để kích hoạt Cloudflare Workers AI.")
+            st.info("💡 **Gợi ý**: Chưa cấu hình `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` "
+                    "trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
                 "Xin chào! Tôi là Trợ lý Dinh dưỡng AI (sử dụng Cloudflare Workers AI). 🥗\n\n"
-                "Sau khi bạn cấu hình Account ID và API Token ở thanh bên, tôi có thể tư vấn "
-                "dinh dưỡng bằng các mô hình AI chạy trên mạng lưới toàn cầu của Cloudflare "
-                "(miễn phí 10,000 neurons/ngày)!\n"
-                "*Hãy nhập thông tin ở thanh bên để bắt đầu trò chuyện nhé!*")
+                "Hãy cấu hình `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` trong `.streamlit/secrets.toml` "
+                "để kích hoạt trợ lý.")
             return
 
     if "chat_messages" not in st.session_state:
@@ -724,6 +609,7 @@ def render_chat_tab():
 
         selected_suggestion = None
         if not st.session_state.chat_messages:
+            st.markdown(ui.chat_empty_hero(), unsafe_allow_html=True)
             st.markdown("**💡 Câu hỏi gợi ý:**")
             suggestions = [
                 "Món phở bò chứa bao nhiêu calo và protein?",
@@ -928,8 +814,8 @@ def render_chat_tab():
                                 message_placeholder.markdown(f"❌ Lỗi từ OpenRouter API (Mã lỗi {res.status_code}): {res.text}")
                             return
                         if llm_provider == "Cloudflare":
-                            cf_account_id = st.session_state.get("cloudflare_account_id", "").strip()
-                            cf_api_token = st.session_state.get("cloudflare_api_token", "").strip()
+                            cf_account_id = cloudflare_account_id.strip()
+                            cf_api_token = cloudflare_api_token.strip()
                             model_id = st.session_state.get("cloudflare_model", "@cf/meta/llama-3.1-8b-instruct").strip()
                             import requests
                             headers = {
@@ -1062,14 +948,15 @@ def render_about_tab():
 
     st.markdown("""
     <div class="about-callout">
-        <p><b>🍜 FoodDetector AI</b> là hệ thống hoàn chỉnh gồm 4 giai đoạn: <b>nhận diện</b> món ăn bằng
-        YOLOv26 fine-tuned trên bộ dữ liệu VietFood67 → <b>phân đoạn</b> vùng món ăn bằng SAM 2 →
-        <b>ước lượng thể tích & khối lượng</b> bằng bản đồ chiều sâu (Depth Anything V2) →
-        <b>tính dinh dưỡng và tư vấn</b> cá nhân hóa bằng AI (RAG + LLM).</p>
-        <p>Ứng dụng hỗ trợ quét từ <b>ảnh, video, webcam và IP camera</b>, đánh giá dinh dưỡng theo
-        <b>hệ thống đèn giao thông</b> và so sánh với nhu cầu hằng ngày (RDA) được tính từ BMI/TDEE của người dùng.</p>
+        <p><b>🍜 FoodDetector AI</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
+        với công nghệ <b>RAG + LLM</b> để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
+        <p>Ứng dụng hỗ trợ phân tích <b>ảnh đơn và đa góc chụp (Multi-View)</b>, đánh giá dinh dưỡng theo
+        <b>hệ thống đèn giao thông</b> và so sánh với nhu cầu hằng ngày (RDA) tính từ BMI/TDEE của người dùng.</p>
     </div>
     """, unsafe_allow_html=True)
+
+    st.markdown(ui.divider_dot("Kiến trúc xử lý 4 giai đoạn"), unsafe_allow_html=True)
+    st.markdown(ui.pipeline_steps(), unsafe_allow_html=True)
 
     st.markdown(ui.metric_chips([
         ("30,360", "ảnh trong dataset"),
@@ -1078,54 +965,51 @@ def render_about_tab():
         ("mAP50 · 0.95", "độ chính xác"),
     ]), unsafe_allow_html=True)
 
-    st.divider()
-    st.markdown("#### 🗃️ Bộ dữ liệu VietFood67")
+    st.markdown(ui.divider_dot("Bộ dữ liệu VietFood67"), unsafe_allow_html=True)
     st.markdown("""
-    Bộ dữ liệu gồm **30,360 ảnh** với **68 lớp**, bao gồm thêm một lớp nhận diện **con người** —
-    giúp hệ thống theo dõi hoạt động ăn uống và cho kết quả toàn diện hơn (thời lượng ăn có thể
-    suy ra từ việc phát hiện người cùng với các món ăn).
-
-    Bộ dữ liệu được chia **70% / 20% / 10%**: **21,264** ảnh train · **6,074** ảnh test · **3,022** ảnh valid.
+    Bộ dữ liệu gồm **30,360 ảnh** với **68 lớp** (67 món ăn Việt Nam + 1 lớp nhận diện **con người**),
+    chia theo tỉ lệ **70% / 20% / 10%**: **21,264** ảnh train · **6,074** ảnh test · **3,022** ảnh valid.
     """)
 
     import class_names as cn_module
-    rows = "\n".join(
-        f"| {i} | {c['name']} |" for i, c in enumerate(cn_module.class_names[:34]))
-    rows2 = "\n".join(
-        f"| {i + 34} | {c['name']} |" for i, c in enumerate(cn_module.class_names[34:]))
-    header = "| ID | Món ăn |\n|----|--------|"
-    col1, col2 = st.columns(2, gap="large")
-    with col1:
-        st.markdown(header + "\n" + rows)
-    with col2:
-        st.markdown(header + "\n" + rows2)
+    with st.expander("📋 Xem danh sách đầy đủ 68 lớp món ăn (VietFood67)"):
+        rows = "\n".join(
+            f"| {i} | {c['name']} |" for i, c in enumerate(cn_module.class_names[:34]))
+        rows2 = "\n".join(
+            f"| {i + 34} | {c['name']} |" for i, c in enumerate(cn_module.class_names[34:]))
+        header = "| ID | Món ăn |\n|----|--------|"
+        col1, col2 = st.columns(2, gap="large")
+        with col1:
+            st.markdown(header + "\n" + rows)
+        with col2:
+            st.markdown(header + "\n" + rows2)
 
-    st.divider()
-    st.markdown("#### 🔍 Thu thập dữ liệu")
-    st.markdown("""
-    Ảnh được thu thập từ nhiều nguồn khác nhau để đảm bảo tính đa dạng và phức tạp:
-    - **Google, Facebook, ShopeeFood**: phần lớn ảnh được tìm theo tên món với từ khóa như "review đồ ăn", "nấu ăn".
-    - **YouTube**: trích xuất khung hình từ video/shorts với sự hỗ trợ của công cụ [Roboflow](https://roboflow.com/).
-    - **Bộ sưu tập cá nhân**: một số ảnh chụp bằng điện thoại để mô phỏng điều kiện nhận diện thực tế.
-    """)
-
-    st.markdown("#### ✍️ Gán nhãn dữ liệu")
-    st.markdown("""
-    Quá trình gán nhãn khung giới hạn (bounding box) sử dụng công cụ [Roboflow](https://roboflow.com/).
-    Để tăng tốc, một mô hình YOLOv10m được huấn luyện trên một phần dữ liệu rồi dùng tính năng
-    **Auto Label** để gán nhãn tự động phần còn lại, sau đó kiểm tra thủ công.
-    """)
-
-    st.markdown("#### ⚙️ Xử lý & tăng cường dữ liệu")
-    st.markdown("""
-    Các kỹ thuật tăng cường được áp dụng để mô hình tổng quát tốt và giải quyết mất cân bằng giữa các lớp:
-    - **Cắt bounding box**: zoom tối thiểu 5%, tối đa 20%.
-    - **Lật bounding box**: lật theo chiều dọc.
-    - **Chỉnh độ sáng**: từ −15% đến +15%.
-    - **Augmentation Mosaic**.
-
-    Tổng cộng thu được **123,644 ảnh** sau quá trình tăng cường để huấn luyện mô hình.
-    """)
+    st.markdown(ui.divider_dot("Quy trình xây dựng dữ liệu"), unsafe_allow_html=True)
+    ic1, ic2, ic3 = st.columns(3, gap="medium")
+    with ic1:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-card-title">🔍 Thu thập dữ liệu</div>
+            <p>Ảnh đa dạng góc chụp từ <b>Google, Facebook, ShopeeFood</b>, khung hình trích xuất từ
+            <b>YouTube / Shorts</b> (Roboflow) và ảnh chụp thực tế bằng điện thoại.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    with ic2:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-card-title">✍️ Gán nhãn dữ liệu</div>
+            <p>Gán nhãn bounding box trên <b>Roboflow</b>. Huấn luyện trước mô hình YOLOv10m rồi
+            kết hợp <b>Auto Label</b> và rà soát thủ công toàn bộ tập dữ liệu.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    with ic3:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-card-title">⚙️ Tăng cường dữ liệu</div>
+            <p>Áp dụng cắt bbox (zoom 5–20%), lật dọc, chỉnh sáng (±15%) và <b>Mosaic</b>,
+            nâng tổng quy mô lên <b>123,644 ảnh</b> huấn luyện.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 # ═════════════════════════════════════════════════════════════════════

@@ -75,10 +75,55 @@ def navbar():
             <span class="brand-name">Food<b>Detector</b> AI</span>
         </a>
         <div class="navbar-right">
+            <span class="navbar-status"><span class="nav-dot"></span>VietFood67 · AI Sẵn sàng</span>
             <a class="navbar-pill" href="{GITHUB_URL}" target="_blank">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
                 <span class="pill-text">GitHub</span>
             </a>
+        </div>
+    </div>
+    """)
+
+
+def status_pill(text: str, ok: bool = True) -> str:
+    """Pill trạng thái nhỏ gọn cho sidebar hoặc thanh trạng thái."""
+    cls = "ok" if ok else "warn"
+    return _compact(f"""
+    <div class="status-pill {cls}">
+        <span class="status-dot"></span>
+        <span>{text}</span>
+    </div>
+    """)
+
+
+def pipeline_steps() -> str:
+    """4 thẻ mô tả kiến trúc xử lý của hệ thống trong tab Về mô hình."""
+    steps = [
+        ("BƯỚC 01", "🔍 Nhận diện món ăn", "YOLOv26 / Ensemble fine-tuned trên 68 lớp của bộ dữ liệu VietFood67."),
+        ("BƯỚC 02", "✂️ Phân đoạn vùng món", "MobileSAM / SAM 2 / FoodSAM tách chính xác đường viền từng món và nguyên liệu."),
+        ("BƯỚC 03", "📐 Chiều sâu & Thể tích", "Depth Anything V2 + chuẩn tỉ lệ ArUco 30 mm tính thể tích 3D và khối lượng (g)."),
+        ("BƯỚC 04", "🥗 Dinh dưỡng & AI RAG", "Quy đổi dinh dưỡng theo khối lượng, so sánh RDA và tư vấn cá nhân hóa bằng LLM."),
+    ]
+    cards = "".join(
+        f'<div class="pipeline-step">'
+        f'<span class="pipeline-num">{num}</span>'
+        f'<div class="pipeline-title">{title}</div>'
+        f'<div class="pipeline-desc">{desc}</div>'
+        f'</div>'
+        for num, title, desc in steps
+    )
+    return _compact(f'<div class="pipeline-grid">{cards}</div>')
+
+
+def chat_empty_hero() -> str:
+    """Khung chào mừng gọn đẹp khi hội thoại trống."""
+    return _compact("""
+    <div class="chat-empty-hero">
+        <div class="chat-empty-icon">🥗</div>
+        <div class="chat-empty-title">Trợ lý Dinh dưỡng AI sẵn sàng hỗ trợ</div>
+        <div class="chat-empty-sub">
+            Hỏi về calo, protein, thực đơn giảm cân hoặc phân tích trực tiếp bữa ăn bạn vừa quét.
+            Chọn nhanh một câu hỏi gợi ý bên dưới hoặc nhập câu hỏi của riêng bạn.
         </div>
     </div>
     """)

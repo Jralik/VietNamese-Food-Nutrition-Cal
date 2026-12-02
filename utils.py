@@ -29,6 +29,17 @@ import ui_components as ui
 
 from class_names import class_names
 
+def get_secret(key: str) -> str:
+    """Đọc khóa cấu hình từ .streamlit/secrets.toml hoặc biến môi trường."""
+    try:
+        val = st.secrets.get(key, "")
+        if val:
+            return str(val).strip()
+    except Exception:
+        pass
+    return os.environ.get(key, "").strip()
+
+
 # RAG: lazy import — only loaded when chatbot is active
 # Import FoodKnowledgeBase via get_knowledge_base() to avoid heavy startup cost
 def _get_rag_kb():
@@ -559,9 +570,9 @@ def generate_nutrition_advice(count_dict_names, total_nutrition):
         return
 
     if provider.startswith("Cerebras"):
-        cerebras_api_key = st.session_state.get("cerebras_api_key", "")
+        cerebras_api_key = get_secret("CEREBRAS_API_KEY")
         if not cerebras_api_key:
-            st.info("💡 **Gợi ý**: Hãy cấu hình **Cerebras API Key** ở thanh bên (Sidebar) để nhận tư vấn bằng Cerebras.")
+            st.info("💡 **Gợi ý**: Chưa cấu hình `CEREBRAS_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường để nhận tư vấn bằng Cerebras.")
             advice_placeholder.empty()
             return
 
@@ -591,9 +602,9 @@ def generate_nutrition_advice(count_dict_names, total_nutrition):
             advice_placeholder.markdown(f"❌ Đã xảy ra lỗi khi kết nối với Cerebras API: {e}")
         return
     if provider == "OpenRouter":
-        openrouter_api_key = st.session_state.get("openrouter_api_key", "")
+        openrouter_api_key = get_secret("OPENROUTER_API_KEY")
         if not openrouter_api_key:
-            st.info("💡 **Gợi ý**: Hãy cấu hình **OpenRouter API Key** ở thanh bên (Sidebar) để nhận tư vấn bằng OpenRouter.")
+            st.info("💡 **Gợi ý**: Chưa cấu hình `OPENROUTER_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường để nhận tư vấn bằng OpenRouter.")
             advice_placeholder.empty()
             return
 
@@ -632,17 +643,10 @@ def generate_nutrition_advice(count_dict_names, total_nutrition):
             advice_placeholder.markdown(f"❌ Đã xảy ra lỗi khi kết nối với OpenRouter API: {e}")
         return
 
-    # Fall back to Gemini (check session_state first, then Streamlit secrets)
-    api_key = st.session_state.get("gemini_api_key", "")
+    # Fall back to Gemini (read from Streamlit secrets or environment variable)
+    api_key = get_secret("GEMINI_API_KEY")
     if not api_key:
-        try:
-            api_key = st.secrets.get("GEMINI_API_KEY", "")
-            if api_key:
-                st.session_state.gemini_api_key = api_key
-        except Exception:
-            api_key = ""
-    if not api_key:
-        st.info("💡 **Gợi ý**: Hãy nhập **Gemini API Key** ở thanh bên (Sidebar) để nhận đánh giá món ăn và phân tích dinh dưỡng tự động từ AI!")
+        st.info("💡 **Gợi ý**: Chưa cấu hình `GEMINI_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường để nhận đánh giá món ăn và phân tích dinh dưỡng tự động từ AI!")
         advice_placeholder.empty()
         return
 

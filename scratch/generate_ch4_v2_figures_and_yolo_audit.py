@@ -1,6 +1,6 @@
 """
 Generate Publication-Quality Chapter 4 Figures & Deep YOLO TH2/FN Audit Report
-for the expanded 418-image / 552-instance / 500-mass-group / 55-class benchmark.
+for the expanded 418-image / 552-instance / 500-mass-group / 53-class benchmark.
 
 Outputs:
   - results/thesis_figures_v2/fig1_ablation_progression_v2.png
@@ -87,7 +87,7 @@ def make_fig1_ablation():
         ax2.text(xi, v + 2.2, f"{v:.1f}g", ha="center", va="bottom", fontsize=8.5, color="#1a252f", fontweight="bold")
 
     ax1.set_title(
-        "Quá trình giảm sai số ước lượng khối lượng qua các giai đoạn cải tiến hình học\n(418 ảnh / 500 nhóm khối lượng / 55 lớp — Oracle GT Mask)",
+        "Quá trình giảm sai số ước lượng khối lượng qua các giai đoạn cải tiến hình học\n(418 ảnh / 500 nhóm khối lượng / 53 lớp — Oracle GT Mask)",
         fontsize=12.5, fontweight="bold", pad=12,
     )
     h1, l1 = ax1.get_legend_handles_labels()
@@ -146,7 +146,7 @@ def make_fig2_scatter(ms_groups):
     ax.set_ylim(0, 1050)
     ax.set_xlabel("Khối lượng cân thực tế — GT Mass (g)", fontsize=11, fontweight="bold")
     ax.set_ylabel("Khối lượng dự đoán — MobileSAM Config C (g)", fontsize=11, fontweight="bold")
-    ax.set_title("Tương quan Khối lượng thực tế vs Dự đoán (418 ảnh / 500 nhóm / 55 lớp)", fontsize=12, fontweight="bold", pad=10)
+    ax.set_title("Tương quan Khối lượng thực tế vs Dự đoán (418 ảnh / 500 nhóm / 53 lớp)", fontsize=12, fontweight="bold", pad=10)
     ax.grid(True, linestyle=":", alpha=0.45)
     ax.legend(loc="lower right", fontsize=8.3, frameon=True)
     fig.tight_layout()
