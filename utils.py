@@ -40,6 +40,57 @@ def get_secret(key: str) -> str:
     return os.environ.get(key, "").strip()
 
 
+def resolve_llm_backend() -> str:
+    """Tự động chọn backend tư vấn khả dụng trong nền mà không hiển thị cấu hình trên UI."""
+    existing = st.session_state.get("llm_provider")
+    if existing:
+        return existing
+
+    ollama_host = st.session_state.get("ollama_host", "http://localhost:11434").rstrip("/")
+    preferred_models = (
+        "dinhduong-ai:latest",
+        "dinhduong-ai",
+        "Qwen3.5-4B:latest",
+        "Qwen3.5-4B",
+        "llama3.2:latest",
+        "tbay-ai:latest",
+    )
+    try:
+        import requests
+        resp = requests.get(f"{ollama_host}/api/tags", timeout=1.5)
+        if resp.status_code == 200:
+            models = [m["name"] for m in resp.json().get("models", []) if "name" in m]
+            if models:
+                chosen = next((p for p in preferred_models if p in models), models[0])
+                st.session_state.llm_provider = "Ollama (Local)"
+                st.session_state.ollama_host = ollama_host
+                st.session_state.ollama_model = chosen
+                return "Ollama (Local)"
+    except Exception:
+        pass
+
+    if get_secret("GEMINI_API_KEY"):
+        st.session_state.llm_provider = "Gemini"
+        return "Gemini"
+    if get_secret("CEREBRAS_API_KEY"):
+        st.session_state.llm_provider = "Cerebras"
+        st.session_state.setdefault("cerebras_model", "gpt-oss-120b")
+        return "Cerebras"
+    if get_secret("OPENROUTER_API_KEY"):
+        st.session_state.llm_provider = "OpenRouter"
+        st.session_state.setdefault("openrouter_model", "google/gemini-2.5-flash:free")
+        return "OpenRouter"
+    if get_secret("CLOUDFLARE_ACCOUNT_ID") and get_secret("CLOUDFLARE_API_TOKEN"):
+        st.session_state.llm_provider = "Cloudflare"
+        st.session_state.setdefault("cloudflare_model", "@cf/meta/llama-3.1-8b-instruct")
+        return "Cloudflare"
+
+    st.session_state.llm_provider = "Ollama (Local)"
+    st.session_state.ollama_host = ollama_host
+    st.session_state.setdefault("ollama_model", "dinhduong-ai:latest")
+    return "Ollama (Local)"
+
+
 # RAG: lazy import — only loaded when chatbot is active
 # Import FoodKnowledgeBase via get_knowledge_base() to avoid heavy startup cost
 def _get_rag_kb():
@@ -503,11 +554,11 @@ def retrieve_context(query: str, detected_foods: dict = None, top_k: int = 3) ->
 
 
 def generate_nutrition_advice(count_dict_names, total_nutrition):
-    provider = st.session_state.get("llm_provider", "Gemini")
+    provider = resolve_llm_backend()
     
-    st.markdown("### 🥗 AI Đánh Giá Dinh Dưỡng Bữa Ăn")
+    st.markdown("### 🥗 Đánh Giá Dinh Dưỡng Bữa Ăn")
     advice_placeholder = st.empty()
-    advice_placeholder.markdown("*Đang kết nối với AI để phân tích dinh dưỡng...*")
+    advice_placeholder.markdown("*Đang phân tích dữ liệu dinh dưỡng bữa ăn...*")
 
     # Fetch profile and rda
     user_profile = st.session_state.get("user_profile")
@@ -634,7 +685,7 @@ def generate_nutrition_advice(count_dict_names, total_nutrition):
                 reasoning_details = assistant_msg.get("reasoning_details")
                 
                 if reasoning_details:
-                    with st.expander("💭 Suy nghĩ của AI (Reasoning)"):
+                    with st.expander("💭 Phân tích chi tiết"):
                         st.write(reasoning_details)
                 advice_placeholder.markdown(response_text)
             else:

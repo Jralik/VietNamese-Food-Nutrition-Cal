@@ -31,12 +31,12 @@ from pathlib import Path
 from utils import (
     detect_image, detect_multi_view_images,
     load_model, calculate_bmi, calculate_tdee_mifflin_st_jeor,
-    build_structured_facts, retrieve_context, get_secret
+    build_structured_facts, retrieve_context, get_secret, resolve_llm_backend
 )
 import ui_components as ui
 
 st.set_page_config(
-    page_title="FoodDetector AI — Nhận diện & Tư vấn Dinh dưỡng",
+    page_title="FoodDetector — Nhận diện & Phân tích Dinh dưỡng",
     page_icon="🍜",
     layout="wide",
 )
@@ -94,15 +94,16 @@ if "user_rda" not in st.session_state:
 
 
 # ═════════════════════════════════════════════════════════════════════
-# SIDEBAR — thương hiệu + tóm tắt thể trạng + cấu hình AI
+# SIDEBAR — thương hiệu + tóm tắt thể trạng
 # ═════════════════════════════════════════════════════════════════════
 def render_sidebar():
+    resolve_llm_backend()
     with st.sidebar:
         st.markdown(f"""
         <div class="sidebar-brand">
             <span class="brand-badge">🍜</span>
-            <div class="sidebar-brand-name">FoodDetector AI
-                <small>Nhận diện món Việt · Dinh dưỡng cá nhân hóa</small>
+            <div class="sidebar-brand-name">FoodDetector
+                <small>Nhận diện món Việt · Đo lường dinh dưỡng</small>
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -127,175 +128,12 @@ def render_sidebar():
         """, unsafe_allow_html=True)
 
         st.divider()
-        render_sidebar_ai_config()
-
-        st.divider()
         ui.render_medical_disclaimer()
         st.markdown(
             f'<div style="font-size:11px; color: var(--text-faint); line-height:1.7;">'
-            f'🍜 FoodDetector AI — đồ án tốt nghiệp<br>'
+            f'🍜 FoodDetector — Khóa luận tốt nghiệp<br>'
             f'<a href="{ui.GITHUB_URL}" target="_blank">Mã nguồn trên GitHub</a></div>',
             unsafe_allow_html=True)
-
-
-def get_ollama_models(host="http://localhost:11434"):
-    try:
-        import requests
-        response = requests.get(f"{host.rstrip('/')}/api/tags", timeout=3)
-        if response.status_code == 200:
-            data = response.json()
-            models = [model["name"] for model in data.get("models", [])]
-            if models:
-                favorites = [
-                    "dinhduong-ai:latest", "dinhduong-ai",
-                    "Qwen3.5-4B:latest", "Qwen3.5-4B",
-                    "llama3.2:latest", "tbay-ai:latest"
-                ]
-                for fav in reversed(favorites):
-                    if fav in models:
-                        models.remove(fav)
-                        models.insert(0, fav)
-                return models
-    except Exception:
-        pass
-    return ["dinhduong-ai:latest", "Qwen3.5-4B:latest", "llama3.2:latest"]
-
-
-def render_sidebar_ai_config():
-    st.markdown(ui.section_header("🤖 Cấu hình Trợ lý AI",
-                                  "Chọn nhà cung cấp và mô hình AI."), unsafe_allow_html=True)
-
-    llm_provider = st.selectbox(
-        "Chọn nhà cung cấp AI",
-        ["Ollama (Local)", "Gemini", "Cerebras", "OpenRouter", "Cloudflare"],
-        index=0,
-        help="Đánh giá bữa ăn và chat tư vấn sẽ dùng nhà cung cấp này.",
-    )
-    st.session_state.llm_provider = llm_provider
-
-    if llm_provider == "Ollama (Local)":
-        ollama_host_input = st.text_input(
-            "Ollama Host URL",
-            value=st.session_state.get("ollama_host", "http://localhost:11434"),
-            help="Địa chỉ Ollama API chạy trên máy local của bạn (mặc định: http://localhost:11434)"
-        )
-        st.session_state.ollama_host = ollama_host_input
-        available_models = get_ollama_models(ollama_host_input)
-        st.session_state.ollama_model = st.selectbox(
-            "Mô hình Ollama (GPU RTX 3060)", available_models, index=0
-        )
-        st.markdown(ui.status_pill(f"Ollama Local · {st.session_state.ollama_model}", ok=True),
-                    unsafe_allow_html=True)
-    elif llm_provider == "Gemini":
-        gemini_api_key = get_secret("GEMINI_API_KEY")
-        if gemini_api_key:
-            st.markdown(ui.status_pill("Gemini · Đã sẵn sàng", ok=True), unsafe_allow_html=True)
-        else:
-            st.markdown(ui.status_pill("Thiếu GEMINI_API_KEY trong secrets.toml", ok=False),
-                        unsafe_allow_html=True)
-    elif llm_provider == "Cerebras":
-        cerebras_api_key = get_secret("CEREBRAS_API_KEY")
-        if cerebras_api_key:
-            available_models = get_cerebras_models(cerebras_api_key)
-            st.session_state.cerebras_model = st.selectbox(
-                "Mô hình Cerebras", available_models, index=0)
-            st.markdown(ui.status_pill("Cerebras · Đã sẵn sàng", ok=True), unsafe_allow_html=True)
-        else:
-            st.markdown(ui.status_pill("Thiếu CEREBRAS_API_KEY trong secrets.toml", ok=False),
-                        unsafe_allow_html=True)
-    elif llm_provider == "OpenRouter":
-        openrouter_api_key = get_secret("OPENROUTER_API_KEY")
-        if openrouter_api_key:
-            available_models = get_openrouter_models(openrouter_api_key)
-            st.session_state.openrouter_model = st.selectbox(
-                "Mô hình OpenRouter", available_models, index=0)
-            st.markdown(ui.status_pill("OpenRouter · Đã sẵn sàng", ok=True), unsafe_allow_html=True)
-        else:
-            st.markdown(ui.status_pill("Thiếu OPENROUTER_API_KEY trong secrets.toml", ok=False),
-                        unsafe_allow_html=True)
-    else:  # Cloudflare
-        cf_account_id = get_secret("CLOUDFLARE_ACCOUNT_ID")
-        cf_api_token = get_secret("CLOUDFLARE_API_TOKEN")
-        if cf_account_id and cf_api_token:
-            available_models = get_cloudflare_models(cf_account_id, cf_api_token)
-            st.session_state.cloudflare_model = st.selectbox(
-                "Mô hình Cloudflare Workers AI", available_models, index=0)
-            st.markdown(ui.status_pill("Cloudflare Workers AI · Đã sẵn sàng", ok=True),
-                        unsafe_allow_html=True)
-        else:
-            st.markdown(ui.status_pill("Thiếu cấu hình Cloudflare trong secrets.toml", ok=False),
-                        unsafe_allow_html=True)
-
-
-def get_cerebras_models(api_key):
-    try:
-        import requests
-        headers = {"Authorization": f"Bearer {api_key}"}
-        response = requests.get("https://api.cerebras.ai/v1/models", headers=headers, timeout=5)
-
-        if response.status_code == 200:
-            data = response.json()
-            models = [model["id"] for model in data.get("data", [])]
-            if models:
-                return models
-
-    except Exception:
-        pass
-
-    # Trả về danh sách mặc định nếu API lỗi hoặc không có quyền truy cập
-    return ["gpt-oss-120b", "gemma-4-31b", "zai-glm-4.7"]
-
-
-def get_openrouter_models(api_key):
-    try:
-        import requests
-        headers = {"Authorization": f"Bearer {api_key}"}
-        response = requests.get("https://openrouter.ai/api/v1/models", headers=headers, timeout=5)
-        if response.status_code == 200:
-            data = response.json()
-            models = [model["id"] for model in data.get("data", [])]
-            if models:
-                # Put some common models first
-                favorites = ["google/gemini-2.5-flash", "google/gemini-2.5-flash:free", "openrouter/auto"]
-                for fav in reversed(favorites):
-                    if fav in models:
-                        models.remove(fav)
-                        models.insert(0, fav)
-                return models
-    except Exception:
-        pass
-    return ["google/gemini-2.5-flash:free", "meta-llama/llama-3-8b-instruct:free", "openrouter/auto"]
-
-
-def get_cloudflare_models(account_id="", api_token=""):
-    free_defaults = [
-        "@cf/meta/llama-3.1-8b-instruct",
-        "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
-        "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-        "@cf/meta/llama-3-8b-instruct",
-        "@cf/qwen/qwen1.5-7b-chat-awq",
-        "@cf/mistral/mistral-7b-instruct-v0.2"
-    ]
-    if account_id and api_token:
-        try:
-            import requests
-            headers = {"Authorization": f"Bearer {api_token}"}
-            response = requests.get(
-                f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/models/search?task=Text%20Generation",
-                headers=headers, timeout=5)
-            if response.status_code == 200:
-                data = response.json()
-                fetched = [model["name"] for model in data.get("result", []) if "name" in model]
-                # Filter out paid-only models
-                filtered = [m for m in fetched if not any(p in m.lower() for p in ["glm-5", "claude", "gpt-4"])]
-                if filtered:
-                    if "@cf/meta/llama-3.1-8b-instruct" in filtered:
-                        filtered.remove("@cf/meta/llama-3.1-8b-instruct")
-                        filtered.insert(0, "@cf/meta/llama-3.1-8b-instruct")
-                    return filtered
-        except Exception:
-            pass
-    return free_defaults
 
 
 # ═════════════════════════════════════════════════════════════════════
@@ -509,40 +347,27 @@ def _render_multiview_mode(confidence, model1):
 
 
 # ═════════════════════════════════════════════════════════════════════
-# TAB 3 — AI NUTRITIONIST (CHAT)
+# TAB 3 — TƯ VẤN DINH DƯỠNG (CHAT)
 # ═════════════════════════════════════════════════════════════════════
 def render_chat_tab():
-    st.markdown(ui.section_header(
-        "💬 Trợ lý Dinh dưỡng AI",
-        "Hỏi về calo, chất béo, thực đơn lành mạnh — trợ lý hiểu bối cảnh bữa ăn "
-        "vừa quét và thể trạng của bạn."), unsafe_allow_html=True)
-
-    provider = st.session_state.get("llm_provider", "Ollama (Local)")
-    api_key = get_secret("GEMINI_API_KEY")
-    cerebras_api_key = get_secret("CEREBRAS_API_KEY")
-    openrouter_api_key = get_secret("OPENROUTER_API_KEY")
-    cloudflare_account_id = get_secret("CLOUDFLARE_ACCOUNT_ID")
-    cloudflare_api_token = get_secret("CLOUDFLARE_API_TOKEN")
-
-    key_status = {
-        "Ollama (Local)": True,
-        "Gemini": bool(api_key),
-        "Cerebras": bool(cerebras_api_key),
-        "OpenRouter": bool(openrouter_api_key),
-        "Cloudflare": bool(cloudflare_account_id and cloudflare_api_token),
-    }
-    chips = [f'Nhà cung cấp: <b>{provider}</b>']
-    chips.append("✅ Đã kết nối" if key_status.get(provider) else "🔒 Chưa cấu hình API key")
-    chips_html = "".join(f'<span class="metric-chip">{c}</span>' for c in chips)
-
+    provider = resolve_llm_backend()
     hdr_c1, hdr_c2 = st.columns([5, 1.3], vertical_alignment="center")
     with hdr_c1:
-        st.markdown(f'<div class="metric-chip-row">{chips_html}</div>', unsafe_allow_html=True)
+        st.markdown(ui.section_header(
+            "💬 Tư vấn Dinh dưỡng",
+            "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn lành mạnh dựa trên bữa ăn "
+            "vừa quét và thể trạng của bạn."), unsafe_allow_html=True)
     with hdr_c2:
         if st.session_state.get("chat_messages"):
             if st.button("🗑️ Xóa hội thoại", key="clear_chat_btn", width="stretch"):
                 st.session_state.chat_messages = []
                 st.rerun()
+
+    api_key = get_secret("GEMINI_API_KEY")
+    cerebras_api_key = get_secret("CEREBRAS_API_KEY")
+    openrouter_api_key = get_secret("OPENROUTER_API_KEY")
+    cloudflare_account_id = get_secret("CLOUDFLARE_ACCOUNT_ID")
+    cloudflare_api_token = get_secret("CLOUDFLARE_API_TOKEN")
 
     llm_provider = provider
 
@@ -552,11 +377,11 @@ def render_chat_tab():
         if not api_key:
             st.info("💡 **Gợi ý**: Chưa cấu hình `GEMINI_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
-                "Xin chào! Tôi là Trợ lý Dinh dưỡng AI. 🥗\n\n"
-                "Sau khi cấu hình `GEMINI_API_KEY` trong `.streamlit/secrets.toml`, tôi có thể giúp bạn:\n"
+                "Xin chào! Đây là mục Tư vấn Dinh dưỡng. 🥗\n\n"
+                "Sau khi cấu hình `GEMINI_API_KEY` trong `.streamlit/secrets.toml`, hệ thống có thể hỗ trợ bạn:\n"
                 "- Phân tích hàm lượng calo và dinh dưỡng trong thực đơn của bạn.\n"
-                "- Đưa ra lời khuyên ăn uống lành mạnh phù hợp với các món ăn Việt Nam.\n"
-                "- Thiết kế chế độ ăn kiêng, tăng cơ, giảm mỡ,...")
+                "- Đưa ra gợi ý ăn uống cân đối phù hợp với các món ăn Việt Nam.\n"
+                "- Lập thực đơn giảm cân, tăng cơ hoặc giữ dáng theo TDEE.")
             return
         try:
             genai.configure(api_key=api_key)
@@ -567,15 +392,15 @@ def render_chat_tab():
         if not cerebras_api_key:
             st.info("💡 **Gợi ý**: Chưa cấu hình `CEREBRAS_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
-                "Xin chào! Tôi là Trợ lý Dinh dưỡng AI (sử dụng Cerebras). 🥗\n\n"
-                "Hãy cấu hình `CEREBRAS_API_KEY` trong `.streamlit/secrets.toml` để kích hoạt trợ lý.")
+                "Xin chào! Đây là mục Tư vấn Dinh dưỡng. 🥗\n\n"
+                "Hãy cấu hình `CEREBRAS_API_KEY` trong `.streamlit/secrets.toml` để kích hoạt.")
             return
     elif llm_provider == "OpenRouter":
         if not openrouter_api_key:
             st.info("💡 **Gợi ý**: Chưa cấu hình `OPENROUTER_API_KEY` trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
-                "Xin chào! Tôi là Trợ lý Dinh dưỡng AI (sử dụng OpenRouter). 🥗\n\n"
-                "Hãy cấu hình `OPENROUTER_API_KEY` trong `.streamlit/secrets.toml` để kích hoạt trợ lý.")
+                "Xin chào! Đây là mục Tư vấn Dinh dưỡng. 🥗\n\n"
+                "Hãy cấu hình `OPENROUTER_API_KEY` trong `.streamlit/secrets.toml` để kích hoạt.")
             return
     elif llm_provider == "Cloudflare":
         if cloudflare_account_id and cloudflare_account_id.strip().startswith("cfut_"):
@@ -587,9 +412,9 @@ def render_chat_tab():
             st.info("💡 **Gợi ý**: Chưa cấu hình `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` "
                     "trong `.streamlit/secrets.toml` hoặc biến môi trường.")
             _render_chat_welcome(
-                "Xin chào! Tôi là Trợ lý Dinh dưỡng AI (sử dụng Cloudflare Workers AI). 🥗\n\n"
+                "Xin chào! Đây là mục Tư vấn Dinh dưỡng. 🥗\n\n"
                 "Hãy cấu hình `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` trong `.streamlit/secrets.toml` "
-                "để kích hoạt trợ lý.")
+                "để kích hoạt.")
             return
 
     if "chat_messages" not in st.session_state:
@@ -603,7 +428,7 @@ def render_chat_tab():
             if content_str and content_str.strip() and content_str.strip().lower() != "none":
                 with st.chat_message(message["role"]):
                     if message.get("reasoning_details"):
-                        with st.expander("💭 Suy nghĩ của AI (Reasoning)"):
+                        with st.expander("💭 Phân tích chi tiết"):
                             st.write(message["reasoning_details"])
                     st.markdown(content_str)
 
@@ -741,13 +566,13 @@ def render_chat_tab():
                                             
                                             if token:
                                                 response_text += token
-                                                disp = (f"> 💭 *Suy nghĩ: {thinking_text[:120]}...*\n\n" if thinking_text else "") + response_text
+                                                disp = (f"> 💭 *Phân tích trung gian: {thinking_text[:120]}...*\n\n" if thinking_text else "") + response_text
                                                 message_placeholder.markdown(disp + "▌")
                                             elif thinking:
                                                 thinking_text += thinking
-                                                message_placeholder.markdown(f"💭 *AI đang suy nghĩ ({len(thinking_text)} ký tự)...*")
+                                                message_placeholder.markdown(f"⏳ *Đang tổng hợp phân tích ({len(thinking_text)} ký tự)...*")
                                                 
-                                    final_disp = (f"> 💭 *Suy nghĩ: {thinking_text[:120]}...*\n\n" if thinking_text else "") + response_text
+                                    final_disp = (f"> 💭 *Phân tích trung gian: {thinking_text[:120]}...*\n\n" if thinking_text else "") + response_text
                                     output = final_disp if final_disp.strip() else (thinking_text if thinking_text.strip() else "*(Không nhận được phản hồi từ mô hình)*")
                                     message_placeholder.markdown(output)
                                     st.session_state.chat_messages.append({"role": "assistant", "content": output})
@@ -802,7 +627,7 @@ def render_chat_tab():
                                 response_text = assistant_msg.get("content", "")
                                 reasoning_details = assistant_msg.get("reasoning_details")
                                 if reasoning_details:
-                                    with st.expander("💭 Suy nghĩ của AI (Reasoning)"):
+                                    with st.expander("💭 Phân tích chi tiết"):
                                         st.write(reasoning_details)
                                 message_placeholder.markdown(response_text)
                                 st.session_state.chat_messages.append({
@@ -943,13 +768,13 @@ def _render_chat_welcome(welcome_text):
 # ═════════════════════════════════════════════════════════════════════
 def render_about_tab():
     st.markdown(ui.section_header(
-        "📖 Về FoodDetector AI",
+        "📖 Về FoodDetector",
         "Hệ thống nhận diện món ăn Việt Nam và phân tích dinh dưỡng tự động."), unsafe_allow_html=True)
 
     st.markdown("""
     <div class="about-callout">
-        <p><b>🍜 FoodDetector AI</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
-        với công nghệ <b>RAG + LLM</b> để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
+        <p><b>🍜 FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
+        với dữ liệu dinh dưỡng chuẩn quốc gia (Viện Dinh dưỡng — NIN) để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
         <p>Ứng dụng hỗ trợ phân tích <b>ảnh đơn và đa góc chụp (Multi-View)</b>, đánh giá dinh dưỡng theo
         <b>hệ thống đèn giao thông</b> và so sánh với nhu cầu hằng ngày (RDA) tính từ BMI/TDEE của người dùng.</p>
     </div>
@@ -1025,7 +850,7 @@ def main():
     st.markdown(ui.hero(), unsafe_allow_html=True)
 
     tab_health, tab_scan, tab_chat, tab_about = st.tabs(
-        ["🧬 Thể trạng", "🍜 Quét món ăn", "💬 AI Nutritionist", "📖 Về mô hình"])
+        ["🧬 Thể trạng", "🍜 Quét món ăn", "💬 Tư vấn dinh dưỡng", "📖 Về mô hình"])
 
     with tab_health:
         render_health_tab()
@@ -1053,8 +878,8 @@ def main():
     """, unsafe_allow_html=True)
 
     st.markdown('<div style="text-align:center; font-size:11px; color: var(--text-faint); '
-                'padding: 1.2rem 0 2rem 0;">🍜 FoodDetector AI — Nhận diện món Việt & '
-                'tư vấn dinh dưỡng cá nhân hóa · Giá trị dinh dưỡng chỉ mang tính tham khảo</div>',
+                'padding: 1.2rem 0 2rem 0;">🍜 FoodDetector — Nhận diện món Việt & '
+                'phân tích dinh dưỡng cá nhân hóa · Giá trị dinh dưỡng chỉ mang tính tham khảo</div>',
                 unsafe_allow_html=True)
 
 
