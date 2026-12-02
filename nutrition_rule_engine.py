@@ -444,6 +444,25 @@ def build_structured_facts(
             "provenance_status": provenance_status
         })
 
+    target_protein_g = float(
+        actual_rda["Protein"]
+        if (actual_rda and actual_rda.get("Protein") is not None)
+        else ref_values.get("Protein_g", 50.0)
+    )
+    rem_kcal = max(0.0, round(daily_energy_target_kcal - calories, 1))
+    rem_protein = max(0.0, round(target_protein_g - protein, 1))
+    exclude_names = {
+        (it.get("class_name") or it.get("name") or "")
+        for it in item_input_list
+    }
+    next_meal_suggestions = suggest_next_meals(
+        remaining_kcal=rem_kcal,
+        remaining_protein_g=rem_protein,
+        goal=user_profile.get("goal", "maintain"),
+        exclude_dishes=exclude_names,
+        limit=3,
+    )
+
     # Construct the final Structured Facts schema
     structured_facts = {
         "schema_version": "5.0.0",
@@ -459,11 +478,12 @@ def build_structured_facts(
         "remaining_daily_budget": {
             "daily_target_kcal": daily_energy_target_kcal,
             "consumed_kcal": round(calories, 1),
-            "remaining_kcal": max(0.0, round(daily_energy_target_kcal - calories, 1)),
-            "remaining_protein_g": max(0.0, round(ref_values.get("Protein_g", 50.0) - protein, 1)),
-            "target_protein_g": ref_values.get("Protein_g", 50.0),
+            "remaining_kcal": rem_kcal,
+            "remaining_protein_g": rem_protein,
+            "target_protein_g": round(target_protein_g, 1),
             "user_goal": user_profile.get("goal", "maintain")
         },
+        "next_meal_suggestions": next_meal_suggestions,
         "meal_summary": {
             "energy_kcal": round(calories, 1),
             "energy_coverage_pct": energy_coverage_pct,
@@ -513,30 +533,139 @@ def build_structured_facts(
     return structured_facts
 
 
+# Authentic Vietnamese meal templates backed strictly by class_names.py (NIN DB).
+# Format: (display_name_vi, [(class_name_key, grams), ...], category_tag)
+_VIET_MEAL_TEMPLATES: List[Tuple[str, List[Tuple[str, float]], str]] = [
+    ("Cơm + Cá + Canh rau", [("Com (Rice)", 150.0), ("Ca (Fish)", 150.0), ("Canh (Soup)", 250.0)], "balanced"),
+    ("Cơm + Thịt gà + Rau xanh", [("Com (Rice)", 150.0), ("Thit ga (Chicken)", 150.0), ("Rau (Vegetables)", 100.0)], "high_protein"),
+    ("Cơm + Thịt bò + Bông cải", [("Com (Rice)", 150.0), ("Thit bo (Beef)", 150.0), ("Bong cai (Cauliflower)", 100.0)], "high_protein"),
+    ("Cơm + Thịt heo nạc + Canh", [("Com (Rice)", 150.0), ("Thit heo (Pork)", 150.0), ("Canh (Soup)", 250.0)], "balanced"),
+    ("Phở (1 tô 450g)", [("Pho (Vietnamese noodle soup)", 450.0)], "noodle_soup"),
+    ("Bún bò Huế (1 tô 450g)", [("Bun bo Hue (Hue beef noodle soup)", 450.0)], "noodle_soup"),
+    ("Bún riêu cua (1 tô 450g)", [("Bun rieu (Crab noodle soup)", 450.0)], "noodle_soup"),
+    ("Hủ tiếu (1 tô 450g)", [("Hu tieu (Clear rice noodle soup)", 450.0)], "noodle_soup"),
+    ("Bún chả cá (1 tô 450g)", [("Bun cha ca (Fish cake noodle soup)", 450.0)], "noodle_soup"),
+    ("Cơm tấm (300g)", [("Com tam (Broken rice)", 300.0)], "rice_plate"),
+    ("Bún chả (300g)", [("Bun cha (Grilled pork with vermicelli)", 300.0)], "rice_plate"),
+    ("Canh khổ qua nhồi thịt (1 tô 450g)", [("Kho qua thit (Stuffed bitter melon soup)", 450.0)], "light_protein"),
+    ("Súp cua (1 tô 450g)", [("Sup cua (Crab soup)", 450.0)], "light_protein"),
+    ("Gỏi cuốn (150g)", [("Goi cuon (Fresh spring rolls)", 150.0)], "light"),
+    ("Đậu hũ + Rau xanh", [("Dau hu (Tofu)", 150.0), ("Rau (Vegetables)", 150.0)], "light_protein"),
+    ("Salad + Trứng luộc", [("Salad (Salad)", 150.0), ("Trung (Egg)", 100.0)], "light"),
+    ("Rau luộc + Canh thanh đạm", [("Rau (Vegetables)", 150.0), ("Canh (Soup)", 250.0)], "ultra_light"),
+]
+
+
+def suggest_next_meals(
+    remaining_kcal: float,
+    remaining_protein_g: float,
+    goal: str = "maintain",
+    exclude_dishes: Optional[set] = None,
+    limit: int = 3,
+) -> List[Dict[str, Any]]:
+    """Deterministically select authentic Vietnamese dishes from class_names.py
+    that fit the remaining daily calorie and protein budget."""
+    try:
+        from class_names import class_names
+    except ImportError:
+        return []
+
+    cn_lookup = {c["name"]: c for c in class_names}
+    excluded = {str(x).strip().lower() for x in (exclude_dishes or set()) if x}
+
+    if remaining_kcal <= 80:
+        return [{
+            "name": "Rau xanh luộc / Dưa leo ăn nhẹ",
+            "portion_g": 150,
+            "calories_kcal": 35.0,
+            "protein_g": 3.0,
+            "fat_g": 0.3,
+            "carbs_g": 5.0,
+            "note": "Ngân sách calo còn lại rất ít — chỉ nên bổ sung rau xanh và nước lọc.",
+        }]
+
+    # Target calories for a single upcoming meal
+    target_meal_kcal = (
+        min(580.0, max(320.0, remaining_kcal * 0.42))
+        if remaining_kcal >= 850.0
+        else min(remaining_kcal * 0.95, 550.0)
+    )
+    max_meal_kcal = min(remaining_kcal, target_meal_kcal + 180.0)
+
+    scored: List[Tuple[float, Dict[str, Any]]] = []
+    for title_vi, parts, tag in _VIET_MEAL_TEMPLATES:
+        if any(p_cls.lower() in excluded for p_cls, _ in parts):
+            continue
+
+        tot_g = tot_kcal = tot_p = tot_f = tot_c = 0.0
+        valid = True
+        for p_cls, grams in parts:
+            c_info = cn_lookup.get(p_cls)
+            if not c_info:
+                valid = False
+                break
+            n100 = c_info.get("nutrition_per_100g") or {}
+            if not n100:
+                serv_g = float(c_info.get("serving_size_g") or 100.0)
+                n_serv = c_info.get("nutrition") or {}
+                scale = grams / max(serv_g, 1.0)
+                tot_kcal += float(n_serv.get("Calories", 0.0) or 0.0) * scale
+                tot_p += float(n_serv.get("Protein", 0.0) or 0.0) * scale
+                tot_f += float(n_serv.get("Fat", 0.0) or 0.0) * scale
+                tot_c += float(n_serv.get("Carbs", 0.0) or 0.0) * scale
+            else:
+                factor = grams / 100.0
+                tot_kcal += float(n100.get("Calories", 0.0) or 0.0) * factor
+                tot_p += float(n100.get("Protein", 0.0) or 0.0) * factor
+                tot_f += float(n100.get("Fat", 0.0) or 0.0) * factor
+                tot_c += float(n100.get("Carbs", 0.0) or 0.0) * factor
+            tot_g += grams
+
+        if not valid or tot_kcal <= 0 or tot_kcal > max_meal_kcal:
+            continue
+
+        kcal_diff = abs(tot_kcal - target_meal_kcal) / max(target_meal_kcal, 1.0)
+        prot_bonus = min(tot_p, max(remaining_protein_g, 10.0)) * (0.04 if remaining_protein_g >= 20 else 0.02)
+        goal_bonus = 0.0
+        if goal == "lose" and tot_f <= 14.0 and tag in ("light_protein", "balanced", "light"):
+            goal_bonus += 0.35
+        elif goal == "gain" and tot_p >= 22.0:
+            goal_bonus += 0.35
+        elif goal == "maintain" and tag in ("balanced", "high_protein", "noodle_soup"):
+            goal_bonus += 0.25
+
+        score = (1.0 - kcal_diff) + prot_bonus + goal_bonus
+        scored.append((score, {
+            "name": title_vi,
+            "portion_g": int(round(tot_g)),
+            "calories_kcal": round(tot_kcal, 1),
+            "protein_g": round(tot_p, 1),
+            "fat_g": round(tot_f, 1),
+            "carbs_g": round(tot_c, 1),
+        }))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [item for _, item in scored[:limit]]
+
+
 def get_llm_advisory_contract() -> str:
     """
     Returns the strict system prompt defining the LLM's role contract.
     Strictly decouples narrative explanation from deterministic calculations.
     """
     return (
-        "Bạn là một chuyên gia tư vấn dinh dưỡng AI chuyên nghiệp về ẩm thực Việt Nam.\n\n"
+        "Bạn là chuyên gia tư vấn dinh dưỡng ẩm thực Việt Nam.\n\n"
         "KIẾN TRÚC PHÂN TÁCH:\n"
-        "Hệ thống áp dụng kiến trúc phân tách nghiêm ngặt giữa phép tính định lượng và mô-đun ngôn ngữ: "
-        "toàn bộ số liệu dinh dưỡng, tỷ lệ khuyến nghị và cảnh báo vượt ngưỡng được tính toán xác định "
-        "bằng Python Rule Engine trước khi chuyển giao context cho bạn; LLM không tham gia vào quá trình tính toán "
-        "và không được xem là nguồn dữ liệu chân lý.\n\n"
-        "BẠN NHẬN ĐƯỢC (LLM RECEIVES):\n"
-        "- Nutrition facts (số liệu dinh dưỡng chính thức từ CSDL NIN)\n"
-        "- Reference values & energy coverage (nhu cầu khuyến nghị RNI 2016 & mục tiêu TDEE)\n"
-        "- System-defined rule warnings (các cảnh báo vượt ngưỡng do Rule Engine kích hoạt)\n"
-        "- User profile context (thông tin cá nhân cần thiết: BMI, mục tiêu cân nặng)\n\n"
-        "TRÁCH NHIỆM CỦA BẠN (LLM RESPONSIBILITY) - TRẢ LỜI NGẮN GỌN THEO 3 PHẦN:\n"
-        "1. Đánh giá bữa vừa ăn: Nêu rõ tên món, khối lượng thực tế và con số calo (energy_kcal). Nhận xét nhanh về cân bằng dinh dưỡng.\n"
-        "2. Nêu rõ phép trừ ngân sách calo cả ngày: Lấy mục tiêu ngày (daily_target_kcal) trừ đi bữa vừa ăn (consumed_kcal) để chỉ ra người dùng CÒN LẠI chính xác bao nhiêu calo (remaining_kcal) và protein (remaining_protein_g) cho các bữa tiếp theo trong ngày.\n"
-        "3. Gợi ý cụ thể thực đơn bữa ăn tiếp theo: Dựa vào số calo còn lại (remaining_kcal), hãy đề xuất cụ thể 1-2 thực đơn món ăn Việt Nam lành mạnh (nêu rõ tên món và ước tính calo) cho bữa tiếp theo (ví dụ bữa tối/bữa phụ) để bù đắp dinh dưỡng còn thiếu.\n\n"
-        "GIỚI HẠN & PHONG CÁCH:\n"
-        "- Trả lời súc tích, ngắn gọn (tổng dưới 200 từ), đi thẳng vào số liệu và tên món cụ thể.\n"
-        "- TUYỆT ĐỐI KHÔNG đưa ra lời khuyên chung chung sáo rỗng (như 'thêm hạt điều', 'bớt nước lèo').\n"
-        "- KHÔNG tự ý tính toán lại các con số đã được cung cấp trong remaining_daily_budget.\n"
-        "- LƯU Ý Y TẾ: Số liệu mang tính tham khảo dinh dưỡng. Khi người dùng hỏi bệnh lý nặng, khuyên họ tham khảo bác sĩ."
+        "Toàn bộ số liệu dinh dưỡng, tỷ lệ khuyến nghị, phép trừ calo còn lại và danh sách thực đơn gợi ý "
+        "từ CSDL Viện Dinh dưỡng Quốc gia (NIN) đã được tính toán xác định trước bằng Python Rule Engine.\n\n"
+        "TRÁCH NHIỆM CỦA BẠN - TRẢ LỜI NGẮN GỌN ĐÚNG 3 PHẦN:\n"
+        "1. Đánh giá bữa vừa ăn: Nêu rõ tên món, khối lượng thực tế và con số calo (energy_kcal). Nhận xét ngắn gọn 1 câu về cân bằng dinh dưỡng.\n"
+        "2. Ngân sách calo còn lại: Trình bày đúng phép trừ daily_target_kcal - consumed_kcal = remaining_kcal (và remaining_protein_g) cho các bữa còn lại.\n"
+        "3. Gợi ý thực đơn bữa tiếp theo: CHỈ ĐƯỢC CHỌN 2 món trong danh sách 'next_meal_suggestions' đã được cung cấp sẵn trong JSON, "
+        "trích dẫn chính xác tên món, khẩu phần (g), calo (kcal) và protein (g) của từng món.\n\n"
+        "GIỚI HẠN BẮT BUỘC:\n"
+        "- TUYỆT ĐỐI KHÔNG tự bịa tên món ăn ngoài 'next_meal_suggestions' (không tự ghép món lạ như 'gỏi cuốn cá chép', 'bún riêu gà').\n"
+        "- KHÔNG tự tính toán lại hoặc sửa đổi các con số trong remaining_daily_budget và next_meal_suggestions.\n"
+        "- Trả lời súc tích dưới 180 từ, định dạng Markdown rõ ràng.\n"
+        "- LƯU Ý Y TẾ: Số liệu mang tính tham khảo dinh dưỡng. Khi hỏi về bệnh lý, khuyên người dùng tham khảo bác sĩ."
     )

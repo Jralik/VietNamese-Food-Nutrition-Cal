@@ -99,10 +99,10 @@ def status_pill(text: str, ok: bool = True) -> str:
 def pipeline_steps() -> str:
     """4 thẻ mô tả kiến trúc xử lý của hệ thống trong tab Về mô hình."""
     steps = [
-        ("BƯỚC 01", "🔍 Nhận diện món ăn", "YOLOv26 / Ensemble fine-tuned trên 68 lớp của bộ dữ liệu VietFood67."),
-        ("BƯỚC 02", "✂️ Phân đoạn vùng món", "MobileSAM / SAM 2 / FoodSAM tách chính xác đường viền từng món và nguyên liệu."),
-        ("BƯỚC 03", "📐 Chiều sâu & Thể tích", "Depth Anything V2 + chuẩn tỉ lệ ArUco 30 mm tính thể tích 3D và khối lượng (g)."),
-        ("BƯỚC 04", "🥗 Dinh dưỡng & Tư vấn", "Quy đổi dinh dưỡng theo khối lượng thật, đối chiếu RNI 2016/TDEE và gợi ý khẩu phần."),
+        ("BƯỚC 01", "Nhận diện món ăn", "YOLOv26 / Ensemble fine-tuned trên 68 lớp của bộ dữ liệu VietFood67."),
+        ("BƯỚC 02", "Phân đoạn vùng món", "MobileSAM / SAM 2 / FoodSAM tách chính xác đường viền từng món và nguyên liệu."),
+        ("BƯỚC 03", "Chiều sâu & Thể tích", "Depth Anything V2 + chuẩn tỉ lệ ArUco 30 mm tính thể tích 3D và khối lượng (g)."),
+        ("BƯỚC 04", "Dinh dưỡng & Tư vấn", "Quy đổi dinh dưỡng theo khối lượng thật, đối chiếu RNI 2016/TDEE và gợi ý khẩu phần."),
     ]
     cards = "".join(
         f'<div class="pipeline-step">'
@@ -119,7 +119,6 @@ def chat_empty_hero() -> str:
     """Khung chào mừng gọn đẹp khi hội thoại trống."""
     return _compact("""
     <div class="chat-empty-hero">
-        <div class="chat-empty-icon">🥗</div>
         <div class="chat-empty-title">Tư vấn Dinh dưỡng Bữa Ăn</div>
         <div class="chat-empty-sub">
             Hỏi về calo, protein, thực đơn cân đối hoặc phân tích trực tiếp bữa ăn bạn vừa quét.
@@ -549,16 +548,16 @@ def traffic_legend(expander):
 
 
 def quickstart_bar_html() -> str:
-    """Thanh hướng dẫn nhanh 4 bước cho người mới bắt đầu."""
+    """Thanh hướng dẫn nhanh 4 bước (lưới 2x2 cân đối) cho người mới bắt đầu."""
     steps = [
-        ("BƯỚC 1 · THỂ TRẠNG", "Nhập thông số cá nhân",
+        ("BƯỚC 01 · THỂ TRẠNG", "Nhập thông số cá nhân",
          "Điền họ tên, tuổi, giới tính, chiều cao, cân nặng và mục tiêu để tính BMI, TDEE và xuất phiếu PDF."),
-        ("BƯỚC 2 · QUÉT MÓN ĂN", "Tải ảnh & Marker ArUco",
-         "Chọn Ảnh đơn hoặc Đa góc chụp (2–5 ảnh) kèm marker ArUco 30 mm để đo khối lượng 3D."),
-        ("BƯỚC 3 · ĐỌC KẾT QUẢ", "Kiểm tra Calo & Đèn màu",
+        ("BƯỚC 02 · QUÉT MÓN ĂN", "Tải ảnh & Marker ArUco",
+         "Chọn Tải ảnh lên (1 ảnh) hoặc Đa góc chụp (2–5 ảnh) kèm marker ArUco 30 mm để đo khối lượng 3D."),
+        ("BƯỚC 03 · KẾT QUẢ", "Kiểm tra Calo & Đèn màu",
          "Xem khối lượng (g), bảng dinh dưỡng chi tiết, mức đáp ứng TDEE và tải báo cáo CSV/JSON."),
-        ("BƯỚC 4 · TƯ VẤN", "Bù trừ Calo bữa tiếp theo",
-         "Mở tab Tư vấn dinh dưỡng để trừ calo bữa vừa ăn khỏi TDEE và nhận gợi ý thực đơn tiếp theo."),
+        ("BƯỚC 04 · TƯ VẤN", "Bù trừ Calo bữa tiếp theo",
+         "Mở tab Tư vấn dinh dưỡng để trừ calo bữa vừa ăn khỏi TDEE và nhận gợi ý thực đơn món Việt phù hợp."),
     ]
     cards = "".join(
         f'<div class="quickstart-step">'
@@ -572,31 +571,31 @@ def quickstart_bar_html() -> str:
 
 
 def user_guide_cards() -> str:
-    """Thẻ hướng dẫn sử dụng chi tiết 4 bước trong tab Hướng dẫn."""
+    """Thẻ hướng dẫn sử dụng chi tiết 4 bước (lưới 2x2 cân đối) trong tab Hướng dẫn."""
     cards_data = [
-        ("BƯỚC 01", "🧬 Nhập thể trạng & Xuất phiếu PDF", [
+        ("BƯỚC 01", "Nhập thể trạng & Xuất phiếu PDF", [
             "Mở tab <b>Thể trạng</b> và điền đầy đủ: <b>Họ và tên</b>, Tuổi, Giới tính, Chiều cao (cm), Cân nặng (kg).",
             "Chọn đúng <b>Mức độ vận động</b> hằng ngày và <b>Mục tiêu</b> (Giảm cân / Giữ cân / Tăng cân).",
             "Hệ thống tự động tính <b>BMI</b>, <b>TDEE</b>, lượng Protein/Carb/Chất béo/Đường/Muối cần thiết và dự báo 12 tuần.",
-            "Cuộn xuống cuối tab Thể trạng và nhấn <b>📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)</b> để lưu hoặc in phiếu cá nhân.",
+            "Cuộn xuống cuối tab Thể trạng và nhấn <b>Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)</b> để lưu hoặc in phiếu cá nhân.",
         ]),
-        ("BƯỚC 02", "📸 Chụp ảnh & Quét món ăn 3D", [
-            "Mở tab <b>Quét món ăn</b>: chọn <b>📁 Tải ảnh lên</b> (1 ảnh) hoặc <b>📐 Đa góc chụp (2–5 ảnh)</b> để tăng độ chính xác.",
+        ("BƯỚC 02", "Chụp ảnh & Quét món ăn 3D", [
+            "Mở tab <b>Quét món ăn</b>: chọn <b>Tải ảnh lên</b> (1 ảnh) hoặc <b>Đa góc chụp (2–5 ảnh)</b> để tăng độ chính xác.",
             "Đặt <b>marker ArUco 30 mm</b> phẳng trên mặt bàn bên cạnh tô/đĩa để hệ thống quy đổi chính xác thể tích (cm³) sang gam (g).",
-            "Nếu ảnh không có marker ArUco, hệ thống sẽ giữ an toàn bằng cách hiển thị theo <b>khẩu phần tham chiếu chuẩn</b>.",
-            "Nhấn nút <b>🔍 Dự đoán</b> hoặc <b>🔍 Phân tích đa góc chụp</b>. Giữ mặc định <b>MobileSAM</b> để có tốc độ nhanh nhất.",
+            "Nếu ảnh không có marker ArUco, hệ thống sẽ hiển thị dinh dưỡng theo <b>khẩu phần tham chiếu chuẩn</b>.",
+            "Nhấn nút <b>Dự đoán</b> hoặc <b>Phân tích đa góc chụp</b>. Giữ mặc định <b>MobileSAM</b> để đạt tốc độ xử lý nhanh nhất.",
         ]),
-        ("BƯỚC 03", "📊 Đọc bảng dinh dưỡng & Đèn giao thông", [
+        ("BƯỚC 03", "Đọc bảng dinh dưỡng & Đèn giao thông", [
             "Kiểm tra khung nhận diện tên món ăn, <b>bản đồ chiều sâu</b> và <b>mặt nạ phân đoạn</b> bên dưới kết quả.",
-            "Theo dõi thanh <b>So với nhu cầu hằng ngày</b> để biết bữa ăn chiếm bao nhiêu % calo mục tiêu từ Tab 1.",
+            "Theo dõi thanh <b>So với nhu cầu hằng ngày</b> để biết bữa ăn chiếm bao nhiêu % calo mục tiêu từ tab Thể trạng.",
             "Màu sắc dinh dưỡng: <b style='color:#85BB2F'>Xanh</b> (thấp/an toàn) · <b style='color:#FECB02'>Vàng</b> (trung bình) · <b style='color:#FB4D44'>Đỏ</b> (cao, nên cân đối).",
             "Có thể tải nhanh kết quả bữa ăn dưới dạng <b>JPG / CSV / JSON</b>.",
         ]),
-        ("BƯỚC 04", "💬 Tư vấn & Lên thực đơn bữa tiếp theo", [
+        ("BƯỚC 04", "Tư vấn & Lên thực đơn bữa tiếp theo", [
             "Sau khi quét xong bữa ăn, chuyển sang tab <b>Tư vấn dinh dưỡng</b>.",
-            "Nhấn ngay câu hỏi gợi ý đầu tiên để hệ thống tự <b>trừ calo bữa vừa ăn khỏi TDEE ngày</b> của bạn.",
-            "Nhận đề xuất cụ thể 1–2 món ăn Việt Nam phù hợp cho bữa tối/bữa phụ để bù đủ lượng đạm và năng lượng còn thiếu.",
-            "Bạn cũng có thể hỏi tự do về cách phối hợp món ăn Việt sao cho phù hợp mục tiêu cá nhân.",
+            "Nhấn câu hỏi gợi ý đầu tiên để hệ thống tự <b>trừ calo bữa vừa ăn khỏi TDEE ngày</b> của bạn.",
+            "Nhận đề xuất các món ăn Việt Nam chuẩn từ CSDL Dinh dưỡng Quốc gia phù hợp với lượng calo và đạm còn thiếu.",
+            "Bạn cũng có thể hỏi thêm về cách phối hợp thực đơn hằng ngày sao cho bám sát mục tiêu cá nhân.",
         ]),
     ]
     cards = []

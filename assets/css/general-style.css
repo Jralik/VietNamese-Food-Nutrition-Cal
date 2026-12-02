@@ -1268,76 +1268,79 @@ button[data-testid="stBaseButton-primary"]:hover {
 /* ── User Guide & PDF Export Cards ─────────────────────────────────── */
 .quickstart-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 10px;
-    margin: 0.4rem 0 0.25rem 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0.45rem 0 0.35rem 0;
 }
 .quickstart-step {
     background: var(--card-soft);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 11px 13px;
+    padding: 14px 16px;
 }
 .quickstart-step .qs-num {
     display: inline-block;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--amber);
     text-transform: uppercase;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 .quickstart-step .qs-title {
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--text);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 .quickstart-step .qs-desc {
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--text-muted);
-    line-height: 1.45;
+    line-height: 1.55;
 }
 .guide-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin: 0.6rem 0 1rem 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0.75rem 0 1.25rem 0;
 }
 .guide-card {
     background: linear-gradient(160deg, rgba(254, 197, 28, 0.04) 0%, var(--card) 65%);
     border: 1px solid var(--border);
     border-top: 2px solid var(--amber-border);
     border-radius: var(--radius-md);
-    padding: 16px 18px;
+    padding: 22px 24px;
     box-shadow: var(--shadow-soft);
 }
 .guide-num {
     display: inline-block;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: #14110C;
     background: var(--gradient-brand);
     border-radius: 999px;
-    padding: 2px 10px;
-    margin-bottom: 8px;
+    padding: 3px 12px;
+    margin-bottom: 10px;
 }
 .guide-card-title {
-    font-size: 14.5px;
+    font-size: 17px;
     font-weight: 800;
     color: var(--text);
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 .guide-card ul {
     margin: 0;
-    padding-left: 16px;
+    padding-left: 18px;
 }
 .guide-card li {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-muted);
-    line-height: 1.55;
-    margin-bottom: 4px;
+    line-height: 1.68;
+    margin-bottom: 7px;
+}
+.guide-card li:last-child {
+    margin-bottom: 0;
 }
 .pdf-callout {
     display: flex;
@@ -1352,17 +1355,18 @@ button[data-testid="stBaseButton-primary"]:hover {
     margin-bottom: 0.75rem;
 }
 .pdf-callout-title {
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--text);
     margin-bottom: 3px;
 }
 .pdf-callout-sub {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
 }
 
 @media (max-width: 768px) {
+    .guide-grid, .quickstart-bar { grid-template-columns: 1fr; }
     .kpi-card { min-width: calc(50% - 6px); }
     .top-navbar { padding: 0 0.8rem; }
     .navbar-pill span.pill-text { display: none; }

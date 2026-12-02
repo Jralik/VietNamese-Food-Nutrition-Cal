@@ -168,13 +168,13 @@ def render_sidebar():
 # ═════════════════════════════════════════════════════════════════════
 def render_health_tab():
     st.markdown(ui.section_header(
-        "🧬 Thể trạng & Mục tiêu dinh dưỡng",
+        "Thể trạng & Mục tiêu dinh dưỡng",
         "Nhập thông tin của bạn để tính BMI, TDEE, nhu cầu dinh dưỡng hằng ngày và xuất phiếu PDF cá nhân."),
         unsafe_allow_html=True)
 
-    with st.expander("📘 Mới sử dụng lần đầu? Xem hướng dẫn nhanh 4 bước", expanded=False):
+    with st.expander("Hướng dẫn sử dụng nhanh (4 bước)", expanded=False):
         st.markdown(ui.quickstart_bar_html(), unsafe_allow_html=True)
-        st.caption("💡 Xem chi tiết cách chụp ảnh với marker ArUco 30 mm và đọc kết quả ở tab **📘 Hướng dẫn**.")
+        st.caption("Xem hướng dẫn chi tiết ở tab **Hướng dẫn** ở cuối thanh điều hướng.")
 
     profile = st.session_state.user_profile
 
@@ -242,32 +242,32 @@ def render_health_tab():
 
     st.markdown(ui.kpi_row([
         ui.kpi_card("BMI", f"{bmi:.1f}", unit="kg/m²", sub=f"Phân loại: {bmi_label}",
-                    icon="⚖️", accent="amber"),
+                    icon="", accent="amber"),
         ui.kpi_card("TDEE", f"{tdee:.0f}", unit="kcal/ngày", sub="Tổng năng lượng tiêu hao",
-                    icon="🔥", accent="red"),
+                    icon="", accent="red"),
         ui.kpi_card("Calo mục tiêu", f"{user_rda['Calories']:.0f}", unit="kcal/ngày",
-                    sub=f"Mục tiêu: {GOAL_VI[goal]}", icon="🎯", accent="green"),
+                    sub=f"Mục tiêu: {GOAL_VI[goal]}", icon="", accent="green"),
     ]), unsafe_allow_html=True)
 
     st.markdown(ui.kpi_row([
         ui.kpi_card("Protein mục tiêu", f"{user_rda['Protein']:.0f}", unit="g/ngày",
-                    sub="1.6 g/kg cân nặng", icon="🍗", accent="blue"),
+                    sub="1.6 g/kg cân nặng", icon="", accent="blue"),
         ui.kpi_card("Chất béo", f"{user_rda['Fat']:.0f}", unit="g/ngày",
-                    sub="25% năng lượng", icon="🥑", accent="purple"),
+                    sub="25% năng lượng", icon="", accent="purple"),
         ui.kpi_card("Đường (giới hạn)", f"{user_rda['Sugar']:.0f}", unit="g/ngày",
-                    sub="khuyến nghị tối đa", icon="🍬", accent="teal"),
+                    sub="khuyến nghị tối đa", icon="", accent="teal"),
         ui.kpi_card("Muối (giới hạn)", f"{user_rda['Salt']:.0f}", unit="g/ngày",
-                    sub="khuyến nghị tối đa", icon="🧂", accent="red"),
+                    sub="khuyến nghị tối đa", icon="", accent="red"),
     ]), unsafe_allow_html=True)
 
     left, right = st.columns([1.05, 1], gap="large")
     with left:
-        st.markdown(f'<div class="result-panel"><div class="section-title">📏 Thước đo BMI</div>'
+        st.markdown(f'<div class="result-panel"><div class="section-title">Thước đo BMI</div>'
                     f'{ui.bmi_gauge(bmi)}</div>', unsafe_allow_html=True)
         st.markdown(ui.macro_target_panel(user_rda, user_rda["Calories"]), unsafe_allow_html=True)
     with right:
         with st.container(border=True):
-            st.markdown('<div class="section-title">📈 Dự báo cân nặng 12 tuần</div>'
+            st.markdown('<div class="section-title">Dự báo cân nặng 12 tuần</div>'
                         '<div class="section-sub" style="margin-bottom:0.4rem;">Nếu duy trì mức thặng hụt/thặng dư calo của mục tiêu hiện tại '
                         '(±500 kcal/ngày ≈ ±0.45 kg/tuần)</div>', unsafe_allow_html=True)
             st.plotly_chart(ui.weight_projection_fig(weight, height, goal),
@@ -280,7 +280,7 @@ def render_health_tab():
         st.markdown(
             f'<div class="pdf-callout">'
             f'<div>'
-            f'<div class="pdf-callout-title">📄 Phiếu Thông Tin & Nhu Cầu Dinh Dưỡng Cá Nhân — {display_name}</div>'
+            f'<div class="pdf-callout-title">Phiếu Thông Tin & Nhu Cầu Dinh Dưỡng Cá Nhân — {display_name}</div>'
             f'<div class="pdf-callout-sub">'
             f'Bao gồm hồ sơ thể trạng (BMI {bmi:.1f} · BMR {bmr:.0f} · TDEE {tdee:.0f} kcal), '
             f'bảng nhu cầu hằng ngày ({user_rda["Calories"]:.0f} kcal · {user_rda["Protein"]:.0f}g đạm · '
@@ -304,7 +304,7 @@ def render_health_tab():
         safe_slug = re.sub(r"[^A-Za-z0-9_-]+", "_", full_name.strip()).strip("_") or "CaNhan"
         pdf_filename = f"Phieu_Dinh_Duong_{safe_slug}_{datetime.datetime.now().strftime('%Y%m%d')}.pdf"
         st.download_button(
-            label="📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)",
+            label="Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)",
             data=pdf_bytes,
             file_name=pdf_filename,
             mime="application/pdf",
@@ -319,7 +319,7 @@ def render_health_tab():
 # ═════════════════════════════════════════════════════════════════════
 def render_scan_tab():
     st.markdown(ui.section_header(
-        "🍜 Quét món ăn",
+        "Quét món ăn",
         "Tải ảnh món ăn (ảnh đơn hoặc đa góc chụp) từ thiết bị của bạn để nhận diện và phân tích dinh dưỡng."),
         unsafe_allow_html=True)
 
@@ -337,7 +337,7 @@ def render_scan_tab():
         else:
             label = "FoodSAM — SAM2 + SETR FoodSeg103 + ingredient"
         if b == _config_default:
-            label += "  ★ mặc định"
+            label += "  (mặc định)"
         return label
 
     _default_idx = (
@@ -356,7 +356,7 @@ def render_scan_tab():
                 help="Cao hơn → dự đoán chính xác hơn nhưng có thể bỏ sót món. "
                      "Thấp hơn → phát hiện được nhiều vật thể hơn.")) / 100
             use_ensemble = st.checkbox(
-                "🤝 Bật Ensemble (YOLOv10b + YOLO26m ONNX)",
+                "Bật Ensemble (YOLOv10b + YOLO26m ONNX)",
                 value=bool(st.session_state.get("use_yolo_ensemble", False)),
                 disabled=not _yolo26_onnx_ok,
                 help=(
@@ -364,7 +364,7 @@ def render_scan_tab():
                     "tăng độ chính xác nhận diện đúng lớp (+5,6%), giảm hơn nửa ảnh bỏ sót 0-box (18 → 8), "
                     "đặc biệt hiệu quả khi dùng cùng chế độ Đa góc chụp (Multi-View Median). "
                     "Tốn thêm ~1,2 giây/ảnh trên CPU; tắt để giữ chế độ Nhanh mặc định."
-                    + ("" if _yolo26_onnx_ok else " ⚠️ Chưa tìm thấy model/yolov26/best.onnx.")
+                    + ("" if _yolo26_onnx_ok else " Chưa tìm thấy model/yolov26/best.onnx.")
                 ),
             )
             st.session_state.use_yolo_ensemble = bool(use_ensemble and _yolo26_onnx_ok)
@@ -379,20 +379,20 @@ def render_scan_tab():
                       "trường riêng, thêm nhãn ngữ nghĩa món và tách nguyên liệu "
                       "(trứng, rau...) ngoài bbox món — chậm hơn (~1-3 phút/ảnh). "
                       "Giá trị ban đầu lấy từ SEGMENTATION_BACKEND trong pipeline_config.py."
-                      + ("" if _foodsam_ok else " ⚠️ Môi trường FoodSAM chưa sẵn sàng — "
+                      + ("" if _foodsam_ok else " Môi trường FoodSAM chưa sẵn sàng — "
                          "chọn FoodSAM sẽ fallback về dinh dưỡng phần chuẩn.")),
             )
             st.session_state.seg_backend = seg_backend
 
             exp_c1, exp_c2 = st.columns(2, gap="small")
             with exp_c1:
-                with st.expander("🚩 Ngưỡng tin cậy"):
+                with st.expander("Ngưỡng tin cậy"):
                     st.markdown("""
                     - **≥ 50%**: chính xác cao, ít báo nhầm, dễ bỏ sót món khó.
                     - **< 50%**: độ bao phủ cao hơn, phù hợp ảnh nhiều món nhỏ.
                     """)
             with exp_c2:
-                with st.expander("🚦 Màu dinh dưỡng"):
+                with st.expander("Màu dinh dưỡng"):
                     ui.traffic_legend(st)
 
     st.markdown(ui.divider_dot("Chọn chế độ quét ảnh"), unsafe_allow_html=True)
@@ -401,23 +401,23 @@ def render_scan_tab():
 
     input_mode = st.radio(
         "Chế độ quét ảnh",
-        ["📁 Tải ảnh lên", "📐 Đa góc chụp (Multi-View)"],
+        ["Tải ảnh lên", "Đa góc chụp (Multi-View)"],
         horizontal=True,
         label_visibility="collapsed",
     )
 
-    if input_mode == "📁 Tải ảnh lên":
+    if input_mode == "Tải ảnh lên":
         _render_image_mode(confidence, model1)
     else:
         _render_multiview_mode(confidence, model1)
 
 
 def _render_image_mode(confidence, model1):
-    with st.expander("📖 Hướng dẫn: tải ảnh lên"):
+    with st.expander("Hướng dẫn: tải ảnh lên"):
         st.markdown("""
         - Tải ảnh món ăn từ máy (**PNG/JPG/JPEG**) — ảnh chụp ngang, đủ sáng cho kết quả tốt nhất.
         - Sau khi dự đoán: ảnh có khung nhận diện, bảng dinh dưỡng từng món, biểu đồ macro và các nút tải xuống (ảnh / CSV / JSON).
-        - Nếu ảnh có cảnh quan đủ tốt, app sẽ ước lượng **khối lượng thực tế** bằng phân đoạn + bản đồ chiều sâu.
+        - Nếu ảnh có marker ArUco 30 mm, hệ thống sẽ ước lượng **khối lượng thực tế** bằng phân đoạn + bản đồ chiều sâu.
         """)
     uploaded_file = st.file_uploader("Chọn ảnh món ăn", accept_multiple_files=False,
                                      type=["png", "jpg", "jpeg"])
@@ -426,7 +426,7 @@ def _render_image_mode(confidence, model1):
 
 
 def _render_multiview_mode(confidence, model1):
-    with st.expander("📖 Hướng dẫn: phân tích đa góc chụp (Multi-View Median)"):
+    with st.expander("Hướng dẫn: phân tích đa góc chụp (Multi-View Median)"):
         st.markdown("""
         - Tải lên **2–5 ảnh** (khuyến nghị **3 góc chụp khác nhau**, nghiêng nhẹ ~15°–35°) của **cùng một bữa ăn** có đặt **marker ArUco 30 mm**.
         - Hệ thống tự động ước lượng từng góc rồi **gộp trung vị (0 tham số)** để khử nhiễu góc chụp 3D và lọc bỏ phát hiện nhiễu đơn góc (giảm sai số E2E trọn bữa ~6–10 điểm %).
@@ -440,7 +440,7 @@ def _render_multiview_mode(confidence, model1):
     )
     if uploaded_files:
         if len(uploaded_files) > 5:
-            st.warning("⚠️ Chỉ xử lý tối đa 5 ảnh đầu tiên để đảm bảo tốc độ phản hồi.")
+            st.warning("Chỉ xử lý tối đa 5 ảnh đầu tiên để đảm bảo tốc độ phản hồi.")
             uploaded_files = uploaded_files[:5]
         detect_multi_view_images(confidence, uploaded_files=uploaded_files, model=model1)
 
@@ -453,12 +453,12 @@ def render_chat_tab():
     hdr_c1, hdr_c2 = st.columns([5, 1.3], vertical_alignment="center")
     with hdr_c1:
         st.markdown(ui.section_header(
-            "💬 Tư vấn Dinh dưỡng",
+            "Tư vấn Dinh dưỡng",
             "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn lành mạnh dựa trên bữa ăn "
             "vừa quét và thể trạng của bạn."), unsafe_allow_html=True)
     with hdr_c2:
         if st.session_state.get("chat_messages"):
-            if st.button("🗑️ Xóa hội thoại", key="clear_chat_btn", width="stretch"):
+            if st.button("Xóa hội thoại", key="clear_chat_btn", width="stretch"):
                 st.session_state.chat_messages = []
                 st.rerun()
 
@@ -534,7 +534,7 @@ def render_chat_tab():
         selected_suggestion = None
         if not st.session_state.chat_messages:
             st.markdown(ui.chat_empty_hero(), unsafe_allow_html=True)
-            st.markdown("**💡 Câu hỏi gợi ý:**")
+            st.markdown("**Câu hỏi gợi ý:**")
             suggestions = [
                 "Món phở bò chứa bao nhiêu calo và protein?",
                 "Gợi ý thực đơn tăng cơ với các món ăn Việt",
@@ -554,7 +554,7 @@ def render_chat_tab():
                 if col.button(sug, key=f"sug_{idx}", width="stretch"):
                     selected_suggestion = sug
 
-    prompt = st.chat_input("Hỏi tôi bất cứ điều gì về dinh dưỡng món Việt...")
+    prompt = st.chat_input("Hỏi về calo, tỷ lệ dinh dưỡng hoặc thực đơn món Việt...")
 
     if selected_suggestion:
         prompt = selected_suggestion
@@ -567,7 +567,7 @@ def render_chat_tab():
 
             with st.chat_message("assistant"):
                 message_placeholder = st.empty()
-                with st.spinner("Đang suy nghĩ..."):
+                with st.spinner("Đang tổng hợp phân tích..."):
                     try:
                         last_dishes = st.session_state.get("last_detected_dishes")
                         last_nutri = st.session_state.get("last_total_nutrition")
@@ -575,6 +575,7 @@ def render_chat_tab():
                         user_profile = st.session_state.get("user_profile")
                         user_rda = st.session_state.get("user_rda")
                         meal_context = ""
+                        from nutrition_rule_engine import suggest_next_meals
                         if last_nutri:
                             items_str = []
                             for it in last_items:
@@ -584,7 +585,7 @@ def render_chat_tab():
                                 p_g = n_d.get("Protein", 0)
                                 f_g = n_d.get("Fat", 0)
                                 cb_g = n_d.get("Carbs", 0)
-                                items_str.append(f"- {it.get('name')}: khối lượng đo được từ camera là {m_g}g ({c_kcal} kcal, {p_g}g đạm, {f_g}g chất béo, {cb_g}g carb)")
+                                items_str.append(f"- {it.get('name')}: khối lượng đo được là {m_g}g ({c_kcal} kcal, {p_g}g đạm, {f_g}g chất béo, {cb_g}g carb)")
                             
                             items_desc = "\n".join(items_str) if items_str else (", ".join(last_dishes.keys()) if last_dishes else "")
                             tot_kcal = float(last_nutri.get("Calories", 0.0))
@@ -594,31 +595,59 @@ def render_chat_tab():
 
                             target_kcal = float(user_rda.get("Calories", 2000.0)) if user_rda else 2000.0
                             target_protein = float(user_rda.get("Protein", 60.0)) if user_rda else 60.0
-                            goal_str = user_profile.get("goal", "Giữ cân") if user_profile else "Giữ cân"
+                            goal_key = user_profile.get("goal", "maintain") if user_profile else "maintain"
+                            goal_str = GOAL_VI.get(goal_key, str(goal_key))
                             rem_kcal = max(0.0, round(target_kcal - tot_kcal, 1))
                             rem_protein = max(0.0, round(target_protein - tot_p, 1))
 
+                            exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
+                            cand_meals = suggest_next_meals(
+                                remaining_kcal=rem_kcal,
+                                remaining_protein_g=rem_protein,
+                                goal=goal_key,
+                                exclude_dishes=exclude_set,
+                                limit=3,
+                            )
+                            cand_lines = "\n".join(
+                                f"- {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
+                                for m in cand_meals
+                            ) or "- Rau luộc + Canh thanh đạm (~400g): 129.5 kcal, Protein 11.1g"
+
                             meal_context = (
-                                f"\n\n[DỮ LIỆU ĐỊNH LƯỢNG THỰC TẾ BỮA ĂN VỪA QUÉT TỪ CAMERA]:\n"
+                                f"\n\n[DỮ LIỆU ĐỊNH LƯỢNG THỰC TẾ BỮA ĂN VỪA QUÉT]:\n"
                                 f"{items_desc}\n"
                                 f"• Năng lượng bữa vừa ăn: {tot_kcal:.1f} kcal (Protein: {tot_p:.1f}g, Fat: {tot_f:.1f}g, Carb: {tot_c:.1f}g).\n\n"
                                 f"[MỤC TIÊU THỂ TRẠNG VÀ PHÉP TRỪ CALO CỦA NGƯỜI DÙNG]:\n"
-                                f"• Mục tiêu: {goal_str} | Nhu cầu năng lượng cả ngày (TDEE): {target_kcal:.0f} kcal, {target_protein:.1f}g Protein.\n"
-                                f"• PHÉP TÍNH TRỪ CALO CỤ THỂ: {target_kcal:.0f} kcal (Mục tiêu ngày) - {tot_kcal:.1f} kcal (Đã nạp) = CÒN LẠI {rem_kcal:.1f} kcal cho các bữa tiếp theo (Protein còn thiếu: {rem_protein:.1f}g).\n\n"
+                                f"• Mục tiêu: {goal_str} | Mục tiêu cả ngày: {target_kcal:.0f} kcal, {target_protein:.1f}g Protein.\n"
+                                f"• PHÉP TÍNH TRỪ CALO CỤ THỂ: {target_kcal:.0f} kcal - {tot_kcal:.1f} kcal = CÒN LẠI {rem_kcal:.1f} kcal cho các bữa tiếp theo (Protein còn thiếu: {rem_protein:.1f}g).\n\n"
+                                f"[THỰC ĐƠN VIỆT NAM CHUẨN CSDL NIN ĐƯỢC GỢI Ý CHO BỮA TIẾP THEO]:\n"
+                                f"{cand_lines}\n\n"
                                 f"[QUY TẮC PHẢN HỒI BẮT BUỘC - LUÔN TRẢ LỜI ĐẦY ĐỦ 3 PHẦN DƯỚI ĐÂY]:\n"
                                 f"**Phần 1: Đánh giá bữa ăn vừa quét** - Nêu rõ tên món, khối lượng thực tế và con số {tot_kcal:.1f} kcal đo được. Nhận xét ngắn gọn 1 câu về tỷ lệ dinh dưỡng.\n"
-                                f"**Phần 2: Phép trừ calo trong ngày** - Trình bày rõ phép trừ: Mục tiêu ngày {target_kcal:.0f} kcal - Bữa vừa ăn {tot_kcal:.1f} kcal = Bạn còn lại chính xác **{rem_kcal:.1f} kcal** (và {rem_protein:.1f}g protein) cho các bữa còn lại.\n"
-                                f"**Phần 3: Gợi ý thực đơn cho bữa ăn tiếp theo** - Dựa vào mức calo còn lại ({rem_kcal:.1f} kcal), hãy đề xuất cụ thể 1-2 thực đơn món ăn Việt Nam lành mạnh phù hợp cho bữa tiếp theo (ví dụ: bữa tối hoặc bữa phụ), chỉ rõ tên món và ước lượng calo/protein để bù đắp dinh dưỡng còn thiếu.\n"
-                                f"TUYỆT ĐỐI KHÔNG đưa ra lời khuyên chung chung sáo rỗng (như 'thêm hạt điều', 'bớt nước lèo'). Đi thẳng vào số liệu và gợi ý thực đơn cụ thể."
+                                f"**Phần 2: Phép trừ calo trong ngày** - Trình bày rõ phép trừ: {target_kcal:.0f} kcal (Mục tiêu ngày) - {tot_kcal:.1f} kcal (Bữa vừa ăn) = Bạn còn lại **{rem_kcal:.1f} kcal** (và {rem_protein:.1f}g protein) cho các bữa còn lại.\n"
+                                f"**Phần 3: Gợi ý thực đơn cho bữa ăn tiếp theo** - CHỈ ĐƯỢC CHỌN 2 món trong danh sách [THỰC ĐƠN VIỆT NAM CHUẨN CSDL NIN] ở trên, giữ nguyên chính xác tên món, khối lượng (g), calo (kcal) và protein (g).\n"
+                                f"TUYỆT ĐỐI KHÔNG tự bịa tên món lạ ngoài danh sách trên (ví dụ không bịa 'gỏi cuốn cá chép', 'bún riêu gà'). Không sửa đổi số liệu."
                             )
                         elif user_rda:
                             target_kcal = float(user_rda.get("Calories", 2000.0))
                             target_protein = float(user_rda.get("Protein", 60.0))
-                            goal_str = user_profile.get("goal", "Giữ cân") if user_profile else "Giữ cân"
+                            goal_key = user_profile.get("goal", "maintain") if user_profile else "maintain"
+                            goal_str = GOAL_VI.get(goal_key, str(goal_key))
+                            cand_meals = suggest_next_meals(
+                                remaining_kcal=target_kcal * 0.4,
+                                remaining_protein_g=target_protein * 0.4,
+                                goal=goal_key,
+                                limit=3,
+                            )
+                            cand_lines = "\n".join(
+                                f"- {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+                                for m in cand_meals
+                            )
                             meal_context = (
                                 f"\n\n[MỤC TIÊU THỂ TRẠNG NGƯỜI DÙNG]:\n"
-                                f"• Mục tiêu: {goal_str} | TDEE mục tiêu: {target_kcal:.0f} kcal/ngày, {target_protein:.0f}g Protein.\n"
-                                f"• Hãy dựa vào mục tiêu này để gợi ý các món ăn Việt Nam cụ thể, định lượng rõ calo và protein cho từng bữa ăn."
+                                f"• Mục tiêu: {goal_str} | Mục tiêu ngày: {target_kcal:.0f} kcal/ngày, {target_protein:.0f}g Protein.\n"
+                                f"[THỰC ĐƠN MÓN VIỆT CHUẨN CSDL NIN THAM KHẢO]:\n{cand_lines}\n"
+                                f"• Khi gợi ý món ăn, ưu tiên dùng đúng tên món và số liệu từ CSDL NIN ở trên, không bịa tên món lạ."
                             )
 
                         rag_context = retrieve_context(
@@ -628,10 +657,10 @@ def render_chat_tab():
                         )
 
                         system_context = (
-                            "Bạn là Chuyên gia Dinh dưỡng AI chuyên sâu về ẩm thực Việt Nam.\n"
-                            "Nhiệm vụ: Tư vấn dinh dưỡng cá nhân hóa, bám sát các số liệu đo lường thực tế, thực hiện trừ calo theo TDEE và gợi ý cụ thể món ăn Việt cho bữa tiếp theo.\n"
-                            "Phong cách: Đi thẳng vào vấn đề, khoa học, súc tích, thực tế, tuyệt đối không dùng lời khuyên rập khuôn chung chung, không lặp lại câu chữ.\n"
-                            "LƯU Ý Y TẾ: Số liệu mang tính tham khảo dinh dưỡng. Khi người dùng hỏi bệnh lý nặng, khuyên họ tham khảo bác sĩ.\n"
+                            "Bạn là chuyên gia tư vấn dinh dưỡng chuyên sâu về ẩm thực Việt Nam.\n"
+                            "Nhiệm vụ: Phân tích chính xác số liệu bữa ăn, trừ calo theo mục tiêu ngày và đề xuất món ăn Việt từ danh sách CSDL NIN được cung cấp.\n"
+                            "Phong cách: Đi thẳng vào vấn đề, khoa học, súc tích, không dùng lời khuyên rập khuôn, tuyệt đối không bịa đặt tên món ăn.\n"
+                            "LƯU Ý Y TẾ: Số liệu mang tính tham khảo dinh dưỡng. Khi hỏi về bệnh lý nặng, khuyên tham khảo bác sĩ.\n"
                             f"{rag_context}"
                             f"{meal_context}"
                         )
@@ -645,7 +674,7 @@ def render_chat_tab():
                                 "messages": [{"role": "system", "content": system_context}] + st.session_state.chat_messages,
                                 "stream": True,
                                 "options": {
-                                    "temperature": 0.3,
+                                    "temperature": 0.15,
                                     "top_p": 0.85,
                                     "repeat_penalty": 1.15,
                                     "num_predict": 500
@@ -867,12 +896,12 @@ def _render_chat_welcome(welcome_text):
 # ═════════════════════════════════════════════════════════════════════
 def render_about_tab():
     st.markdown(ui.section_header(
-        "📖 Về FoodDetector",
+        "Về FoodDetector",
         "Hệ thống nhận diện món ăn Việt Nam và phân tích dinh dưỡng tự động."), unsafe_allow_html=True)
 
     st.markdown("""
     <div class="about-callout">
-        <p><b>🍜 FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
+        <p><b>FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
         với dữ liệu dinh dưỡng chuẩn quốc gia (Viện Dinh dưỡng — NIN) để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
         <p>Ứng dụng hỗ trợ phân tích <b>ảnh đơn và đa góc chụp (Multi-View)</b>, đánh giá dinh dưỡng theo
         <b>hệ thống đèn giao thông</b> và so sánh với nhu cầu hằng ngày (RDA) tính từ BMI/TDEE của người dùng.</p>
@@ -896,7 +925,7 @@ def render_about_tab():
     """)
 
     import class_names as cn_module
-    with st.expander("📋 Xem danh sách đầy đủ 68 lớp món ăn (VietFood67)"):
+    with st.expander("Xem danh sách đầy đủ 68 lớp món ăn (VietFood67)"):
         rows = "\n".join(
             f"| {i} | {c['name']} |" for i, c in enumerate(cn_module.class_names[:34]))
         rows2 = "\n".join(
@@ -913,7 +942,7 @@ def render_about_tab():
     with ic1:
         st.markdown("""
         <div class="info-card">
-            <div class="info-card-title">🔍 Thu thập dữ liệu</div>
+            <div class="info-card-title">Thu thập dữ liệu</div>
             <p>Ảnh đa dạng góc chụp từ <b>Google, Facebook, ShopeeFood</b>, khung hình trích xuất từ
             <b>YouTube / Shorts</b> (Roboflow) và ảnh chụp thực tế bằng điện thoại.</p>
         </div>
@@ -921,7 +950,7 @@ def render_about_tab():
     with ic2:
         st.markdown("""
         <div class="info-card">
-            <div class="info-card-title">✍️ Gán nhãn dữ liệu</div>
+            <div class="info-card-title">Gán nhãn dữ liệu</div>
             <p>Gán nhãn bounding box trên <b>Roboflow</b>. Huấn luyện trước mô hình YOLOv10m rồi
             kết hợp <b>Auto Label</b> và rà soát thủ công toàn bộ tập dữ liệu.</p>
         </div>
@@ -929,7 +958,7 @@ def render_about_tab():
     with ic3:
         st.markdown("""
         <div class="info-card">
-            <div class="info-card-title">⚙️ Tăng cường dữ liệu</div>
+            <div class="info-card-title">Tăng cường dữ liệu</div>
             <p>Áp dụng cắt bbox (zoom 5–20%), lật dọc, chỉnh sáng (±15%) và <b>Mosaic</b>,
             nâng tổng quy mô lên <b>123,644 ảnh</b> huấn luyện.</p>
         </div>
@@ -937,34 +966,34 @@ def render_about_tab():
 
 
 # ═════════════════════════════════════════════════════════════════════
-# TAB 4 — HƯỚNG DẪN SỬ DỤNG
+# TAB 5 — HƯỚNG DẪN SỬ DỤNG (CUỐI THANH ĐIỀU HƯỚNG)
 # ═════════════════════════════════════════════════════════════════════
 def render_guide_tab():
     st.markdown(ui.section_header(
-        "📘 Hướng dẫn sử dụng FoodDetector",
+        "Hướng dẫn sử dụng",
         "Quy trình 4 bước từ nhập thể trạng, chụp ảnh bữa ăn đến xuất phiếu dinh dưỡng và nhận gợi ý thực đơn."),
         unsafe_allow_html=True)
 
     st.markdown(ui.user_guide_cards(), unsafe_allow_html=True)
 
-    st.markdown(ui.divider_dot("Mẹo chụp ảnh chuẩn để ước lượng khối lượng 3D chính xác"), unsafe_allow_html=True)
+    st.markdown(ui.divider_dot("Lưu ý khi chụp ảnh để ước lượng khối lượng 3D"), unsafe_allow_html=True)
     g1, g2 = st.columns(2, gap="large")
     with g1:
         with st.container(border=True):
-            st.markdown("#### ✅ NÊN LÀM")
+            st.markdown("#### Nên làm")
             st.markdown("""
-            - **Đặt marker ArUco 30 mm** (`DICT_4X4_50`) phẳng trên mặt bàn ngay cạnh tô/đĩa, đảm bảo thấy rõ cả 4 góc đen.
+            - **Đặt marker ArUco 30 mm** (`DICT_4X4_50`) phẳng trên mặt bàn ngay cạnh tô hoặc đĩa, thấy rõ cả 4 góc đen.
             - **Chụp đủ sáng**, góc hơi nghiêng **15°–35°** để nhìn rõ chiều cao món ăn và độ sâu tô/đĩa.
-            - Với mâm nhiều món hoặc tô sâu lòng, dùng chế độ **📐 Đa góc chụp (2–5 ảnh)** và bật **Ensemble** để đạt độ chính xác cao nhất.
-            - Để xử lý nhanh trên lần quét đầu, giữ backend mặc định **MobileSAM**.
+            - Với mâm nhiều món hoặc tô sâu lòng, dùng chế độ **Đa góc chụp (2–5 ảnh)** và bật **Ensemble** để đạt độ chính xác cao nhất.
+            - Để xử lý nhanh trên lần quét đầu, giữ mặc định **MobileSAM**.
             """)
     with g2:
         with st.container(border=True):
-            st.markdown("#### ⚠️ CẦN TRÁNH")
+            st.markdown("#### Cần tránh")
             st.markdown("""
             - Tránh để **bóng tay, đũa muỗng hoặc ánh đèn chói** che mất marker ArUco hoặc bề mặt món ăn.
             - Tránh chụp **thẳng đứng 90° quá cao** hoặc quá gần khiến tô/đĩa bị cắt mép ngoài khung hình.
-            - Nếu **không có marker ArUco**, không cần lo: app vẫn nhận diện tên món và hiển thị dinh dưỡng theo **khẩu phần tham chiếu chuẩn** để tránh sai số.
+            - Nếu **không có marker ArUco**, app vẫn nhận diện tên món và hiển thị dinh dưỡng theo **khẩu phần tham chiếu chuẩn** để tránh sai số.
             - Không dùng các con số ước lượng thay thế chỉ định y khoa đối với bệnh lý cần điều trị.
             """)
 
@@ -972,7 +1001,7 @@ def render_guide_tab():
     st.markdown("""
 | Thông số / Tùy chọn | Cần nhập / chọn gì? | Ý nghĩa trong hệ thống |
 |---|---|---|
-| **Họ tên, Tuổi, Giới tính** | Thông tin cá nhân của bạn | Dùng làm tiêu đề trên **Phiếu PDF** và tính BMR theo công thức Mifflin-St Jeor + chuẩn RNI 2016 |
+| **Họ tên, Tuổi, Giới tính** | Thông tin cá nhân của bạn | Hiển thị trên **Phiếu PDF** và tính BMR theo công thức Mifflin-St Jeor + chuẩn RNI 2016 |
 | **Chiều cao (cm), Cân nặng (kg)** | Số đo thực tế | Tính **BMI**, mục tiêu Protein (`1.6 g/kg`) và vẽ đường dự báo cân nặng 12 tuần |
 | **Mức vận động & Mục tiêu** | Ít/Nhẹ/Vừa/Nhiều · Giảm/Giữ/Tăng cân | Quyết định **TDEE** và **Calo mục tiêu/ngày** (`±500 kcal`) |
 | **Ngưỡng tin cậy (%)** | Mặc định `30%` | Tăng lên `≥ 50%` nếu muốn lọc bớt nhiễu; giữ `30%` khi mâm cơm có nhiều món nhỏ |
@@ -993,8 +1022,8 @@ def main():
 
     st.markdown(ui.hero(), unsafe_allow_html=True)
 
-    tab_health, tab_scan, tab_chat, tab_guide, tab_about = st.tabs(
-        ["🧬 Thể trạng", "🍜 Quét món ăn", "💬 Tư vấn dinh dưỡng", "📘 Hướng dẫn", "📖 Về mô hình"])
+    tab_health, tab_scan, tab_chat, tab_about, tab_guide = st.tabs(
+        ["Thể trạng", "Quét món ăn", "Tư vấn dinh dưỡng", "Về mô hình", "Hướng dẫn"])
 
     with tab_health:
         render_health_tab()
@@ -1002,10 +1031,10 @@ def main():
         render_scan_tab()
     with tab_chat:
         render_chat_tab()
-    with tab_guide:
-        render_guide_tab()
     with tab_about:
         render_about_tab()
+    with tab_guide:
+        render_guide_tab()
 
     # Nút cuộn lên đầu trang
     st.markdown(f"""

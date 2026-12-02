@@ -556,7 +556,7 @@ def retrieve_context(query: str, detected_foods: dict = None, top_k: int = 3) ->
 def generate_nutrition_advice(count_dict_names, total_nutrition):
     provider = resolve_llm_backend()
     
-    st.markdown("### 🥗 Đánh Giá Dinh Dưỡng Bữa Ăn")
+    st.markdown("### Đánh Giá Dinh Dưỡng Bữa Ăn")
     advice_placeholder = st.empty()
     advice_placeholder.markdown("*Đang phân tích dữ liệu dinh dưỡng bữa ăn...*")
 
@@ -593,7 +593,7 @@ def generate_nutrition_advice(count_dict_names, total_nutrition):
             ],
             "stream": True,
             "options": {
-                "temperature": 0.3,
+                "temperature": 0.15,
                 "top_p": 0.85,
                 "repeat_penalty": 1.15,
                 "num_predict": 500
@@ -2176,7 +2176,7 @@ def detect_multi_view_images(conf, uploaded_files, model):
         with prev_cols[idx % len(prev_cols)]:
             st.image(img, caption=f"Góc {idx + 1}", width="stretch")
 
-    run_btn = st.button("🔍 Phân tích đa góc chụp (Multi-View Median)", type="primary", width="stretch")
+    run_btn = st.button("Phân tích đa góc chụp (Multi-View Median)", type="primary", width="stretch")
     if not run_btn:
         return
 
@@ -2528,9 +2528,9 @@ def detect_image(conf, uploaded_file, model, url=False):
                     st.markdown("**📸 Ảnh dự đoán**")
             with col2:
                 if not st.session_state.button_clicked:
-                    predict_button = st.button("🔍 Dự đoán", width="stretch", type="primary", on_click=toggle_button)
+                    predict_button = st.button("Dự đoán", width="stretch", type="primary", on_click=toggle_button)
                 else:
-                    reset_button = st.button("🔄 Đặt lại", width="stretch", type="primary", on_click=toggle_button, args=[True])
+                    reset_button = st.button("Đặt lại", width="stretch", type="primary", on_click=toggle_button, args=[True])
                     uploaded_file = None
         if st.session_state.show_image and st.session_state.is_reset and not st.session_state.button_clicked:
             st.session_state.is_reset = False
