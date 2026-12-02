@@ -168,13 +168,13 @@ def render_sidebar():
 # ═════════════════════════════════════════════════════════════════════
 def render_health_tab():
     st.markdown(ui.section_header(
-        "Thể trạng & Mục tiêu dinh dưỡng",
+        "🧬 Thể trạng & Mục tiêu dinh dưỡng",
         "Nhập thông tin của bạn để tính BMI, TDEE, nhu cầu dinh dưỡng hằng ngày và xuất phiếu PDF cá nhân."),
         unsafe_allow_html=True)
 
-    with st.expander("Hướng dẫn sử dụng nhanh (4 bước)", expanded=False):
+    with st.expander("📘 Mới sử dụng lần đầu? Xem hướng dẫn nhanh 4 bước", expanded=False):
         st.markdown(ui.quickstart_bar_html(), unsafe_allow_html=True)
-        st.caption("Xem hướng dẫn chi tiết ở tab **Hướng dẫn** ở cuối thanh điều hướng.")
+        st.caption("💡 Xem chi tiết cách chụp ảnh với marker ArUco 30 mm và đọc kết quả ở tab **📘 Hướng dẫn** ở cuối thanh điều hướng.")
 
     profile = st.session_state.user_profile
 
@@ -242,32 +242,32 @@ def render_health_tab():
 
     st.markdown(ui.kpi_row([
         ui.kpi_card("BMI", f"{bmi:.1f}", unit="kg/m²", sub=f"Phân loại: {bmi_label}",
-                    icon="", accent="amber"),
+                    icon="⚖️", accent="amber"),
         ui.kpi_card("TDEE", f"{tdee:.0f}", unit="kcal/ngày", sub="Tổng năng lượng tiêu hao",
-                    icon="", accent="red"),
+                    icon="🔥", accent="red"),
         ui.kpi_card("Calo mục tiêu", f"{user_rda['Calories']:.0f}", unit="kcal/ngày",
-                    sub=f"Mục tiêu: {GOAL_VI[goal]}", icon="", accent="green"),
+                    sub=f"Mục tiêu: {GOAL_VI[goal]}", icon="🎯", accent="green"),
     ]), unsafe_allow_html=True)
 
     st.markdown(ui.kpi_row([
         ui.kpi_card("Protein mục tiêu", f"{user_rda['Protein']:.0f}", unit="g/ngày",
-                    sub="1.6 g/kg cân nặng", icon="", accent="blue"),
+                    sub="1.6 g/kg cân nặng", icon="🍗", accent="blue"),
         ui.kpi_card("Chất béo", f"{user_rda['Fat']:.0f}", unit="g/ngày",
-                    sub="25% năng lượng", icon="", accent="purple"),
+                    sub="25% năng lượng", icon="🥑", accent="purple"),
         ui.kpi_card("Đường (giới hạn)", f"{user_rda['Sugar']:.0f}", unit="g/ngày",
-                    sub="khuyến nghị tối đa", icon="", accent="teal"),
+                    sub="khuyến nghị tối đa", icon="🍬", accent="teal"),
         ui.kpi_card("Muối (giới hạn)", f"{user_rda['Salt']:.0f}", unit="g/ngày",
-                    sub="khuyến nghị tối đa", icon="", accent="red"),
+                    sub="khuyến nghị tối đa", icon="🧂", accent="red"),
     ]), unsafe_allow_html=True)
 
     left, right = st.columns([1.05, 1], gap="large")
     with left:
-        st.markdown(f'<div class="result-panel"><div class="section-title">Thước đo BMI</div>'
+        st.markdown(f'<div class="result-panel"><div class="section-title">📏 Thước đo BMI</div>'
                     f'{ui.bmi_gauge(bmi)}</div>', unsafe_allow_html=True)
         st.markdown(ui.macro_target_panel(user_rda, user_rda["Calories"]), unsafe_allow_html=True)
     with right:
         with st.container(border=True):
-            st.markdown('<div class="section-title">Dự báo cân nặng 12 tuần</div>'
+            st.markdown('<div class="section-title">📈 Dự báo cân nặng 12 tuần</div>'
                         '<div class="section-sub" style="margin-bottom:0.4rem;">Nếu duy trì mức thặng hụt/thặng dư calo của mục tiêu hiện tại '
                         '(±500 kcal/ngày ≈ ±0.45 kg/tuần)</div>', unsafe_allow_html=True)
             st.plotly_chart(ui.weight_projection_fig(weight, height, goal),
@@ -280,7 +280,7 @@ def render_health_tab():
         st.markdown(
             f'<div class="pdf-callout">'
             f'<div>'
-            f'<div class="pdf-callout-title">Phiếu Thông Tin & Nhu Cầu Dinh Dưỡng Cá Nhân — {display_name}</div>'
+            f'<div class="pdf-callout-title">📄 Phiếu Thông Tin & Nhu Cầu Dinh Dưỡng Cá Nhân — {display_name}</div>'
             f'<div class="pdf-callout-sub">'
             f'Bao gồm hồ sơ thể trạng (BMI {bmi:.1f} · BMR {bmr:.0f} · TDEE {tdee:.0f} kcal), '
             f'bảng nhu cầu hằng ngày ({user_rda["Calories"]:.0f} kcal · {user_rda["Protein"]:.0f}g đạm · '
@@ -304,7 +304,7 @@ def render_health_tab():
         safe_slug = re.sub(r"[^A-Za-z0-9_-]+", "_", full_name.strip()).strip("_") or "CaNhan"
         pdf_filename = f"Phieu_Dinh_Duong_{safe_slug}_{datetime.datetime.now().strftime('%Y%m%d')}.pdf"
         st.download_button(
-            label="Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)",
+            label="📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)",
             data=pdf_bytes,
             file_name=pdf_filename,
             mime="application/pdf",
@@ -319,7 +319,7 @@ def render_health_tab():
 # ═════════════════════════════════════════════════════════════════════
 def render_scan_tab():
     st.markdown(ui.section_header(
-        "Quét món ăn",
+        "🍜 Quét món ăn",
         "Tải ảnh món ăn (ảnh đơn hoặc đa góc chụp) từ thiết bị của bạn để nhận diện và phân tích dinh dưỡng."),
         unsafe_allow_html=True)
 
@@ -337,7 +337,7 @@ def render_scan_tab():
         else:
             label = "FoodSAM — SAM2 + SETR FoodSeg103 + ingredient"
         if b == _config_default:
-            label += "  (mặc định)"
+            label += "  ★ mặc định"
         return label
 
     _default_idx = (
@@ -356,7 +356,7 @@ def render_scan_tab():
                 help="Cao hơn → dự đoán chính xác hơn nhưng có thể bỏ sót món. "
                      "Thấp hơn → phát hiện được nhiều vật thể hơn.")) / 100
             use_ensemble = st.checkbox(
-                "Bật Ensemble (YOLOv10b + YOLO26m ONNX)",
+                "🤝 Bật Ensemble (YOLOv10b + YOLO26m ONNX)",
                 value=bool(st.session_state.get("use_yolo_ensemble", False)),
                 disabled=not _yolo26_onnx_ok,
                 help=(
@@ -364,7 +364,7 @@ def render_scan_tab():
                     "tăng độ chính xác nhận diện đúng lớp (+5,6%), giảm hơn nửa ảnh bỏ sót 0-box (18 → 8), "
                     "đặc biệt hiệu quả khi dùng cùng chế độ Đa góc chụp (Multi-View Median). "
                     "Tốn thêm ~1,2 giây/ảnh trên CPU; tắt để giữ chế độ Nhanh mặc định."
-                    + ("" if _yolo26_onnx_ok else " Chưa tìm thấy model/yolov26/best.onnx.")
+                    + ("" if _yolo26_onnx_ok else " ⚠️ Chưa tìm thấy model/yolov26/best.onnx.")
                 ),
             )
             st.session_state.use_yolo_ensemble = bool(use_ensemble and _yolo26_onnx_ok)
@@ -379,20 +379,20 @@ def render_scan_tab():
                       "trường riêng, thêm nhãn ngữ nghĩa món và tách nguyên liệu "
                       "(trứng, rau...) ngoài bbox món — chậm hơn (~1-3 phút/ảnh). "
                       "Giá trị ban đầu lấy từ SEGMENTATION_BACKEND trong pipeline_config.py."
-                      + ("" if _foodsam_ok else " Môi trường FoodSAM chưa sẵn sàng — "
+                      + ("" if _foodsam_ok else " ⚠️ Môi trường FoodSAM chưa sẵn sàng — "
                          "chọn FoodSAM sẽ fallback về dinh dưỡng phần chuẩn.")),
             )
             st.session_state.seg_backend = seg_backend
 
             exp_c1, exp_c2 = st.columns(2, gap="small")
             with exp_c1:
-                with st.expander("Ngưỡng tin cậy"):
+                with st.expander("🚩 Ngưỡng tin cậy"):
                     st.markdown("""
                     - **≥ 50%**: chính xác cao, ít báo nhầm, dễ bỏ sót món khó.
                     - **< 50%**: độ bao phủ cao hơn, phù hợp ảnh nhiều món nhỏ.
                     """)
             with exp_c2:
-                with st.expander("Màu dinh dưỡng"):
+                with st.expander("🚦 Màu dinh dưỡng"):
                     ui.traffic_legend(st)
 
     st.markdown(ui.divider_dot("Chọn chế độ quét ảnh"), unsafe_allow_html=True)
@@ -401,19 +401,19 @@ def render_scan_tab():
 
     input_mode = st.radio(
         "Chế độ quét ảnh",
-        ["Tải ảnh lên", "Đa góc chụp (Multi-View)"],
+        ["📁 Tải ảnh lên", "📐 Đa góc chụp (Multi-View)"],
         horizontal=True,
         label_visibility="collapsed",
     )
 
-    if input_mode == "Tải ảnh lên":
+    if input_mode == "📁 Tải ảnh lên":
         _render_image_mode(confidence, model1)
     else:
         _render_multiview_mode(confidence, model1)
 
 
 def _render_image_mode(confidence, model1):
-    with st.expander("Hướng dẫn: tải ảnh lên"):
+    with st.expander("📖 Hướng dẫn: tải ảnh lên"):
         st.markdown("""
         - Tải ảnh món ăn từ máy (**PNG/JPG/JPEG**) — ảnh chụp ngang, đủ sáng cho kết quả tốt nhất.
         - Sau khi dự đoán: ảnh có khung nhận diện, bảng dinh dưỡng từng món, biểu đồ macro và các nút tải xuống (ảnh / CSV / JSON).
@@ -426,7 +426,7 @@ def _render_image_mode(confidence, model1):
 
 
 def _render_multiview_mode(confidence, model1):
-    with st.expander("Hướng dẫn: phân tích đa góc chụp (Multi-View Median)"):
+    with st.expander("📖 Hướng dẫn: phân tích đa góc chụp (Multi-View Median)"):
         st.markdown("""
         - Tải lên **2–5 ảnh** (khuyến nghị **3 góc chụp khác nhau**, nghiêng nhẹ ~15°–35°) của **cùng một bữa ăn** có đặt **marker ArUco 30 mm**.
         - Hệ thống tự động ước lượng từng góc rồi **gộp trung vị (0 tham số)** để khử nhiễu góc chụp 3D và lọc bỏ phát hiện nhiễu đơn góc (giảm sai số E2E trọn bữa ~6–10 điểm %).
@@ -440,7 +440,7 @@ def _render_multiview_mode(confidence, model1):
     )
     if uploaded_files:
         if len(uploaded_files) > 5:
-            st.warning("Chỉ xử lý tối đa 5 ảnh đầu tiên để đảm bảo tốc độ phản hồi.")
+            st.warning("⚠️ Chỉ xử lý tối đa 5 ảnh đầu tiên để đảm bảo tốc độ phản hồi.")
             uploaded_files = uploaded_files[:5]
         detect_multi_view_images(confidence, uploaded_files=uploaded_files, model=model1)
 
@@ -453,12 +453,12 @@ def render_chat_tab():
     hdr_c1, hdr_c2 = st.columns([5, 1.3], vertical_alignment="center")
     with hdr_c1:
         st.markdown(ui.section_header(
-            "Tư vấn Dinh dưỡng",
+            "💬 Tư vấn Dinh dưỡng",
             "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn lành mạnh dựa trên bữa ăn "
             "vừa quét và thể trạng của bạn."), unsafe_allow_html=True)
     with hdr_c2:
         if st.session_state.get("chat_messages"):
-            if st.button("Xóa hội thoại", key="clear_chat_btn", width="stretch"):
+            if st.button("🗑️ Xóa hội thoại", key="clear_chat_btn", width="stretch"):
                 st.session_state.chat_messages = []
                 st.rerun()
 
@@ -534,7 +534,7 @@ def render_chat_tab():
         selected_suggestion = None
         if not st.session_state.chat_messages:
             st.markdown(ui.chat_empty_hero(), unsafe_allow_html=True)
-            st.markdown("**Câu hỏi gợi ý:**")
+            st.markdown("**💡 Câu hỏi gợi ý:**")
             suggestions = [
                 "Món phở bò chứa bao nhiêu calo và protein?",
                 "Gợi ý thực đơn tăng cơ với các món ăn Việt",
@@ -896,12 +896,12 @@ def _render_chat_welcome(welcome_text):
 # ═════════════════════════════════════════════════════════════════════
 def render_about_tab():
     st.markdown(ui.section_header(
-        "Về FoodDetector",
+        "📖 Về FoodDetector",
         "Hệ thống nhận diện món ăn Việt Nam và phân tích dinh dưỡng tự động."), unsafe_allow_html=True)
 
     st.markdown("""
     <div class="about-callout">
-        <p><b>FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
+        <p><b>🍜 FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
         với dữ liệu dinh dưỡng chuẩn quốc gia (Viện Dinh dưỡng — NIN) để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
         <p>Ứng dụng hỗ trợ phân tích <b>ảnh đơn và đa góc chụp (Multi-View)</b>, đánh giá dinh dưỡng theo
         <b>hệ thống đèn giao thông</b> và so sánh với nhu cầu hằng ngày (RDA) tính từ BMI/TDEE của người dùng.</p>
@@ -925,7 +925,7 @@ def render_about_tab():
     """)
 
     import class_names as cn_module
-    with st.expander("Xem danh sách đầy đủ 68 lớp món ăn (VietFood67)"):
+    with st.expander("📋 Xem danh sách đầy đủ 68 lớp món ăn (VietFood67)"):
         rows = "\n".join(
             f"| {i} | {c['name']} |" for i, c in enumerate(cn_module.class_names[:34]))
         rows2 = "\n".join(
@@ -942,7 +942,7 @@ def render_about_tab():
     with ic1:
         st.markdown("""
         <div class="info-card">
-            <div class="info-card-title">Thu thập dữ liệu</div>
+            <div class="info-card-title">🔍 Thu thập dữ liệu</div>
             <p>Ảnh đa dạng góc chụp từ <b>Google, Facebook, ShopeeFood</b>, khung hình trích xuất từ
             <b>YouTube / Shorts</b> (Roboflow) và ảnh chụp thực tế bằng điện thoại.</p>
         </div>
@@ -950,7 +950,7 @@ def render_about_tab():
     with ic2:
         st.markdown("""
         <div class="info-card">
-            <div class="info-card-title">Gán nhãn dữ liệu</div>
+            <div class="info-card-title">✍️ Gán nhãn dữ liệu</div>
             <p>Gán nhãn bounding box trên <b>Roboflow</b>. Huấn luyện trước mô hình YOLOv10m rồi
             kết hợp <b>Auto Label</b> và rà soát thủ công toàn bộ tập dữ liệu.</p>
         </div>
@@ -958,7 +958,7 @@ def render_about_tab():
     with ic3:
         st.markdown("""
         <div class="info-card">
-            <div class="info-card-title">Tăng cường dữ liệu</div>
+            <div class="info-card-title">⚙️ Tăng cường dữ liệu</div>
             <p>Áp dụng cắt bbox (zoom 5–20%), lật dọc, chỉnh sáng (±15%) và <b>Mosaic</b>,
             nâng tổng quy mô lên <b>123,644 ảnh</b> huấn luyện.</p>
         </div>
@@ -970,7 +970,7 @@ def render_about_tab():
 # ═════════════════════════════════════════════════════════════════════
 def render_guide_tab():
     st.markdown(ui.section_header(
-        "Hướng dẫn sử dụng",
+        "📘 Hướng dẫn sử dụng FoodDetector",
         "Quy trình 4 bước từ nhập thể trạng, chụp ảnh bữa ăn đến xuất phiếu dinh dưỡng và nhận gợi ý thực đơn."),
         unsafe_allow_html=True)
 
@@ -980,7 +980,7 @@ def render_guide_tab():
     g1, g2 = st.columns(2, gap="large")
     with g1:
         with st.container(border=True):
-            st.markdown("#### Nên làm")
+            st.markdown("#### ✅ Nên làm")
             st.markdown("""
             - **Đặt marker ArUco 30 mm** (`DICT_4X4_50`) phẳng trên mặt bàn ngay cạnh tô hoặc đĩa, thấy rõ cả 4 góc đen.
             - **Chụp đủ sáng**, góc hơi nghiêng **15°–35°** để nhìn rõ chiều cao món ăn và độ sâu tô/đĩa.
@@ -989,7 +989,7 @@ def render_guide_tab():
             """)
     with g2:
         with st.container(border=True):
-            st.markdown("#### Cần tránh")
+            st.markdown("#### ⚠️ Cần tránh")
             st.markdown("""
             - Tránh để **bóng tay, đũa muỗng hoặc ánh đèn chói** che mất marker ArUco hoặc bề mặt món ăn.
             - Tránh chụp **thẳng đứng 90° quá cao** hoặc quá gần khiến tô/đĩa bị cắt mép ngoài khung hình.
@@ -1023,7 +1023,7 @@ def main():
     st.markdown(ui.hero(), unsafe_allow_html=True)
 
     tab_health, tab_scan, tab_chat, tab_about, tab_guide = st.tabs(
-        ["Thể trạng", "Quét món ăn", "Tư vấn dinh dưỡng", "Về mô hình", "Hướng dẫn"])
+        ["🧬 Thể trạng", "🍜 Quét món ăn", "💬 Tư vấn dinh dưỡng", "📖 Về mô hình", "📘 Hướng dẫn"])
 
     with tab_health:
         render_health_tab()
