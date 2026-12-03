@@ -10,12 +10,21 @@ Giữ 100% logic của bản Streamlit:
   Ollama Local hoặc Rule Engine khi không có GPU/API Key.
 """
 
+import os
+
+try:
+    import spaces  # type: ignore  # ZeroGPU requires spaces imported before torch
+
+    _HAS_SPACES = True
+except ImportError:
+    spaces = None
+    _HAS_SPACES = False
+
 import base64
 import csv
 import datetime
 import io
 import json
-import os
 import re
 import tempfile
 import time
@@ -43,14 +52,6 @@ from nutrition_rule_engine import (
     suggest_next_meals,
 )
 from report_pdf import generate_health_profile_pdf
-
-try:
-    import spaces  # type: ignore
-
-    _HAS_SPACES = True
-except ImportError:
-    spaces = None
-    _HAS_SPACES = False
 
 IS_ZEROGPU = os.environ.get("SPACES_ZERO_GPU", "").strip().lower() in ("1", "true", "yes")
 ENABLE_QWEN_ZEROGPU = (

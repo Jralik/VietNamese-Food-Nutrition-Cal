@@ -1,11 +1,10 @@
 gradio>=6.0.0
 spaces
-accelerate
+torch==2.10.0
+torchvision==0.25.0
 transformers>=5.0.0
-torch
-torchvision
+accelerate
 onnxruntime
-sam2>=1.0
 matplotlib
 seaborn
 opencv-python-headless

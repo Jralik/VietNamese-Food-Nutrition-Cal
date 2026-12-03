@@ -9,6 +9,11 @@ Giữ đồng bộ giao diện tối/hổ phách và toàn bộ tính năng vớ
 - Tab 5: 📘 Hướng dẫn sử dụng (4 bước ngang gọn + Mẹo chụp ảnh + Giải thích tùy chọn)
 """
 
+try:
+    import spaces  # type: ignore  # ZeroGPU requires spaces imported before torch
+except ImportError:
+    spaces = None
+
 from pathlib import Path
 import gradio as gr
 
