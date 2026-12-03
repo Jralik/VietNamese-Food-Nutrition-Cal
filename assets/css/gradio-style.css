@@ -334,6 +334,25 @@ textarea:focus,
     background: transparent !important;
     min-height: 0 !important;
     box-shadow: none !important;
+    text-overflow: ellipsis !important;
+}
+[data-testid="dropdown"] .secondary-wrap {
+    padding-right: 10px !important;
+    gap: 6px !important;
+}
+.tab-like-container {
+    align-items: center !important;
+    gap: 6px !important;
+}
+.tab-like-container input[type="number"],
+.head input[data-testid="number-input"] {
+    min-height: 30px !important;
+    height: 30px !important;
+    width: 60px !important;
+    padding: 2px 8px !important;
+    border-radius: 8px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
 }
 ul.options {
     background: var(--bg-elevated) !important;
@@ -654,11 +673,27 @@ td {
 @media (max-width: 767px) {
     .fd-profile-row-1,
     .fd-profile-row-2 {
+        display: block !important;
+        width: 100% !important;
+    }
+    .fd-profile-row-1 > .form,
+    .fd-profile-row-2 > .form {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+        align-items: start !important;
     }
-    .fd-profile-row-1 > *:first-child {
+    .fd-profile-row-1 > .form > *,
+    .fd-profile-row-2 > .form > * {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: none !important;
+    }
+    .fd-profile-row-1 > .form > *:first-child {
         grid-column: 1 / -1 !important;
     }
     .fd-sug-row,
@@ -733,17 +768,15 @@ td {
     }
 }
 
-@media (max-width: 440px) {
-    .fd-profile-row-2 > *:nth-child(3),
-    .fd-profile-row-2 > *:nth-child(4),
+@media (max-width: 520px) {
+    .fd-profile-row-2 > .form > *:nth-child(3),
+    .fd-profile-row-2 > .form > *:nth-child(4) {
+        grid-column: 1 / -1 !important;
+    }
     .fd-btn-pair,
     .fd-pair-row {
         display: grid !important;
         grid-template-columns: 1fr !important;
-    }
-    .fd-profile-row-2 > *:nth-child(3),
-    .fd-profile-row-2 > *:nth-child(4) {
-        grid-column: 1 / -1 !important;
     }
     .fd-pair-row {
         flex-direction: column !important;
