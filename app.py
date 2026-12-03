@@ -27,6 +27,7 @@ GRADIO_CSS = (BASE_DIR / "assets" / "css" / "gradio-style.css").read_text(encodi
 FULL_CSS = GENERAL_CSS + "\n\n" + GRADIO_CSS
 ARUCO_PDF_PATH = str(BASE_DIR / "assets" / "aruco" / "Online ArUco marker sheet generator.pdf")
 ARUCO_PNG_PATH = str(BASE_DIR / "assets" / "aruco" / "aruco_marker_sheet_30mm.png")
+ARUCO_PREVIEW_PATH = str(BASE_DIR / "assets" / "aruco" / "aruco_preview_grid.png")
 
 DEFAULT_PROFILE = {
     "full_name": "",
@@ -121,7 +122,7 @@ def build_demo() -> gr.Blocks:
                             gr.Markdown("💡 Xem chi tiết cách chụp ảnh với marker ArUco 30 mm và đọc kết quả ở tab **📘 Hướng dẫn** ở cuối thanh điều hướng.")
 
                         with gr.Group(elem_classes=["fd-panel"]):
-                            with gr.Row():
+                            with gr.Row(elem_classes=["fd-profile-row-1"]):
                                 name_in = gr.Textbox(
                                     label="Họ và tên",
                                     value="",
@@ -143,7 +144,7 @@ def build_demo() -> gr.Blocks:
                                     value="Nữ",
                                     scale=2,
                                 )
-                            with gr.Row():
+                            with gr.Row(elem_classes=["fd-profile-row-2"]):
                                 height_in = gr.Number(
                                     label="Chiều cao (cm)",
                                     value=170.0,
@@ -211,7 +212,7 @@ def build_demo() -> gr.Blocks:
                         ))
 
                         with gr.Group(elem_classes=["fd-panel"]):
-                            with gr.Row():
+                            with gr.Row(elem_classes=["fd-split-row"]):
                                 with gr.Column(scale=1):
                                     conf_slider = gr.Slider(label="Ngưỡng tin cậy (confidence threshold)", minimum=10, maximum=100, value=30, step=1)
                                     ensemble_chk = gr.Checkbox(label="🤝 Bật Ensemble (YOLOv10b + YOLO26m ONNX)", value=False)
@@ -224,7 +225,7 @@ def build_demo() -> gr.Blocks:
                                         ],
                                         value="MobileSAM — TinyViT box-prompted, nhanh nhất ★ mặc định",
                                     )
-                                    with gr.Row():
+                                    with gr.Row(elem_classes=["fd-pair-row"]):
                                         with gr.Accordion("🚩 Ngưỡng tin cậy", open=False):
                                             gr.Markdown("- **≥ 50%**: chính xác cao, ít báo nhầm.\n- **< 50%**: độ bao phủ cao hơn cho mâm nhiều món nhỏ.")
                                         with gr.Accordion("🚦 Màu dinh dưỡng", open=False):
@@ -252,7 +253,7 @@ def build_demo() -> gr.Blocks:
                                     elem_classes=["fd-gallery-expanded"],
                                 )
 
-                                with gr.Row():
+                                with gr.Row(elem_classes=["fd-split-row"]):
                                     with gr.Column(scale=1):
                                         with gr.Group(elem_classes=["fd-panel"]):
                                             gr.HTML('<div class="section-title">🍩 Tỷ lệ macro bữa ăn</div>')
@@ -267,7 +268,7 @@ def build_demo() -> gr.Blocks:
                                 gr.HTML('<div class="section-title">🍽️ Chi tiết từng món & Đèn giao thông</div>')
                                 single_cards_html = gr.HTML()
 
-                                with gr.Row():
+                                with gr.Row(elem_classes=["fd-dl-3row"]):
                                     dl_jpg = gr.DownloadButton("📷 Ảnh dự đoán (JPG)")
                                     dl_csv = gr.DownloadButton("📊 Kết quả dự đoán (CSV)")
                                     dl_json = gr.DownloadButton("🧾 Dữ liệu đầy đủ (JSON)")
@@ -305,7 +306,7 @@ def build_demo() -> gr.Blocks:
                     # TAB 3: TƯ VẤN DINH DƯỠNG
                     # ══════════════════════════════════════════════════
                     with gr.Tab("💬 Tư vấn dinh dưỡng"):
-                        with gr.Row():
+                        with gr.Row(elem_classes=["fd-chat-head-row"]):
                             with gr.Column(scale=4):
                                 gr.HTML(ui.section_header(
                                     "💬 Tư vấn Dinh dưỡng",
@@ -324,7 +325,7 @@ def build_demo() -> gr.Blocks:
                             sug_btn_3 = gr.Button(_init_sugs[2], elem_classes=["fd-sug-btn"])
                             sug_btn_4 = gr.Button(_init_sugs[3], elem_classes=["fd-sug-btn"])
 
-                        with gr.Row():
+                        with gr.Row(elem_classes=["fd-chat-input-row"]):
                             chat_txt = gr.Textbox(
                                 placeholder="Hỏi tôi bất cứ điều gì về dinh dưỡng món Việt...",
                                 show_label=False,
@@ -376,65 +377,71 @@ def build_demo() -> gr.Blocks:
                     with gr.Tab("📘 Hướng dẫn"):
                         gr.HTML(ui.section_header(
                             "📘 Hướng dẫn sử dụng & Marker ArUco 30 mm",
-                            "Tóm tắt 4 bước sử dụng, tải tờ Marker ArUco chuẩn A4 và hướng dẫn đặt marker cạnh món ăn để đo khối lượng thực tế.",
+                            "Hướng dẫn 4 bước sử dụng, tệp Marker ArUco chuẩn 30 mm (PDF/PNG) và quy tắc chụp ảnh để đo khối lượng thực tế.",
                         ))
                         gr.HTML(ui.user_guide_cards())
 
-                        gr.HTML(ui.divider_dot("Tải & đặt Marker ArUco 30 mm cạnh món ăn"))
+                        gr.HTML(ui.divider_dot("Tài liệu & Hướng dẫn sử dụng Marker ArUco 30 mm"))
                         with gr.Group(elem_classes=["fd-panel"]):
-                            with gr.Row(equal_height=False):
-                                with gr.Column(scale=1):
-                                    gr.Image(
-                                        value=ARUCO_PNG_PATH if Path(ARUCO_PNG_PATH).exists() else None,
-                                        label="Xem trước tờ in Marker ArUco 30 mm (DICT_ARUCO_ORIGINAL · ID 0–10)",
-                                        interactive=False,
-                                        height=360,
-                                        elem_classes=["aruco-sheet-preview"],
-                                    )
-                                    with gr.Row():
+                            with gr.Row(elem_classes=["fd-aruco-row"]):
+                                with gr.Column(scale=1, elem_classes=["fd-aruco-col-left"]):
+                                    gr.HTML('<div class="aruco-preview-header">Mẫu ArUco Marker 30 mm (DICT_ARUCO_ORIGINAL · ID 0–10)</div>')
+                                    with gr.Group(elem_classes=["aruco-preview-frame"]):
+                                        gr.Image(
+                                            value=ARUCO_PREVIEW_PATH if Path(ARUCO_PREVIEW_PATH).exists() else (ARUCO_PNG_PATH if Path(ARUCO_PNG_PATH).exists() else None),
+                                            show_label=False,
+                                            container=False,
+                                            interactive=False,
+                                            buttons=[],
+                                            elem_classes=["aruco-sheet-preview"],
+                                        )
+                                    with gr.Row(elem_classes=["fd-btn-pair"]):
                                         gr.DownloadButton(
-                                            "📥 Tải Tờ Marker In A4 (PDF)",
+                                            "📥 Tải file Marker (PDF)",
                                             value=ARUCO_PDF_PATH if Path(ARUCO_PDF_PATH).exists() else None,
                                             variant="primary",
                                         )
                                         gr.DownloadButton(
-                                            "🖼️ Tải Ảnh Marker (PNG)",
+                                            "🖼️ Tải ảnh Marker (PNG)",
                                             value=ARUCO_PNG_PATH if Path(ARUCO_PNG_PATH).exists() else None,
                                             variant="secondary",
                                         )
-                                with gr.Column(scale=1):
+                                with gr.Column(scale=1, elem_classes=["fd-aruco-col-right"]):
                                     gr.Markdown(
-                                        "#### 📐 Hướng dẫn sử dụng Marker ArUco 30 mm chuẩn\n"
-                                        "1. **In đúng tỷ lệ 100% (`Actual size / Không phóng to thu nhỏ`) trên giấy A4**: "
-                                        "tờ `Online ArUco marker sheet generator.pdf` gồm 11 thẻ (`ID 0–10`, bộ `DICT_ARUCO_ORIGINAL`). "
-                                        "Mỗi ô vuông đen có cạnh chuẩn **30 mm × 30 mm**.\n"
-                                        "2. **Cắt thẻ chừa nguyên viền trắng tối thiểu 5 mm**: cắt rời 1 ô tùy chọn nhưng **không cắt sát mép đen**; "
-                                        "vùng đệm trắng bao quanh giúp OpenCV nhận đủ 4 góc marker.\n"
-                                        "3. **Đặt marker phẳng trên mặt bàn, sát cạnh tô/đĩa (cách mép tô 2–5 cm)**: "
-                                        "cùng độ cao mặt bàn với đáy tô/đĩa — không kê lên thành tô hoặc dựng nghiêng.\n"
-                                        "4. **Giữ trọn cả marker và toàn bộ món ăn trong khung hình**: "
-                                        "điện thoại nên để góc nghiêng nhẹ **15°–35°** (không chụp sát mép hay thẳng đứng 90° quá cao làm mờ độ sâu).\n"
-                                        "5. **Đủ sáng, không bóng che & không lóa đèn**: tránh đũa, muỗng, bóng tay hoặc ánh đèn chói che mất ô đen marker.\n"
-                                        "6. **Kiểm tra sau khi quét**: nếu mục `Thước đo tỷ lệ (mm/px)` hiện khung xanh khóa 4 góc marker (`aruco_marker`), "
-                                        "hệ thống đã đo được **thể tích 3D & khối lượng (g)** theo kích thước thực tế; nếu bạn chưa có marker, ứng dụng tự quy đổi theo khẩu phần chuẩn NIN."
+                                        "#### 📐 Hướng dẫn sử dụng Marker ArUco 30 mm\n"
+                                        "1. **In đúng tỷ lệ 100% (`Actual size`)**: tải file PDF hoặc PNG bên cạnh "
+                                        "(bộ `DICT_ARUCO_ORIGINAL`, gồm 11 mã `ID 0–10`). Khi in, tắt chế độ tự co giãn "
+                                        "(*Fit to page*) để mỗi ô vuông đen đạt chuẩn **30 mm × 30 mm**.\n"
+                                        "2. **Giữ viền trắng tối thiểu 5 mm quanh ô mã**: khi cắt thẻ để sử dụng, "
+                                        "chừa lại vùng đệm trắng bao quanh khung đen để thuật toán phát hiện chính xác 4 góc.\n"
+                                        "3. **Đặt marker phẳng ngang mặt bàn, cách mép tô/đĩa 2–5 cm**: "
+                                        "đặt cùng mặt phẳng bàn với đáy món ăn; không kê lên thành tô hay làm cong giấy.\n"
+                                        "4. **Lấy trọn món ăn và marker trong một khung hình**: "
+                                        "giữ góc máy nghiêng nhẹ **15°–35°**, đủ sáng, tránh bóng tay, đũa muỗng hay ánh đèn lóa che khuất mã.\n"
+                                        "5. **Xác nhận hiệu chuẩn sau khi quét**: khi ảnh `Thước đo tỷ lệ (mm/px)` "
+                                        "hiện khung xanh khóa 4 góc (`aruco_marker`), thể tích 3D và khối lượng (g) "
+                                        "đã được quy đổi theo kích thước thật; nếu chưa có marker, hệ thống ước lượng theo khẩu phần chuẩn NIN.",
+                                        elem_classes=["aruco-guide-md"],
                                     )
 
                         gr.HTML(ui.divider_dot("Mẹo chụp ảnh chuẩn"))
-                        with gr.Row():
+                        with gr.Row(elem_classes=["fd-split-row"]):
                             with gr.Column(scale=1):
-                                gr.Markdown(
-                                    "#### ✅ Nên làm\n"
-                                    "- Đặt marker ArUco 30 mm phẳng ngay cạnh tô hoặc đĩa.\n"
-                                    "- Chụp đủ sáng, góc nghiêng nhẹ 15°–35° để rõ chiều cao món.\n"
-                                    "- Dùng **Đa góc chụp (2–6 ảnh)** nếu mâm nhiều món hoặc tô sâu để gộp trung vị chính xác hơn."
-                                )
+                                with gr.Group(elem_classes=["fd-panel"]):
+                                    gr.Markdown(
+                                        "#### ✅ Nên làm\n"
+                                        "- Đặt marker ArUco 30 mm phẳng ngay cạnh tô hoặc đĩa.\n"
+                                        "- Chụp đủ sáng, góc nghiêng nhẹ 15°–35° để rõ chiều cao món.\n"
+                                        "- Dùng **Đa góc chụp (2–6 ảnh)** nếu mâm nhiều món hoặc tô sâu để gộp trung vị chính xác hơn."
+                                    )
                             with gr.Column(scale=1):
-                                gr.Markdown(
-                                    "#### ⚠️ Cần tránh\n"
-                                    "- Tránh để bóng tay, đũa muỗng hoặc ánh đèn che mất marker.\n"
-                                    "- Tránh uốn cong giấy marker hoặc in sai tỷ lệ 100%.\n"
-                                    "- Nếu thiếu marker, app tự quy đổi theo khẩu phần chuẩn (chỉ tham khảo)."
-                                )
+                                with gr.Group(elem_classes=["fd-panel"]):
+                                    gr.Markdown(
+                                        "#### ⚠️ Cần tránh\n"
+                                        "- Tránh để bóng tay, đũa muỗng hoặc ánh đèn che mất marker.\n"
+                                        "- Tránh uốn cong giấy marker hoặc in sai tỷ lệ 100%.\n"
+                                        "- Nếu thiếu marker, app tự quy đổi theo khẩu phần chuẩn (chỉ tham khảo)."
+                                    )
                         gr.HTML(ui.divider_dot("Giải thích nhanh tùy chọn"))
                         gr.Markdown(
                             "| Tùy chọn | Ý nghĩa ngắn gọn |\n"
@@ -592,6 +599,7 @@ def build_demo() -> gr.Blocks:
 
 
 DARK_HEAD_HTML = """
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <script>
 (function () {

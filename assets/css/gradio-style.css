@@ -159,32 +159,63 @@ footer {
     text-decoration: underline !important;
 }
 
-/* ── Tabs (Segmented Pill Bar — hiện đủ cả 5 tab trên Desktop & Mobile) ── */
+/* ── Tabs (Fixed Segmented Grid — tuyệt đối không nhảy vị trí khi bấm trên Mobile & Desktop) ── */
 .gradio-container .tabs > .tab-wrapper,
 .gradio-container .tabs .tab-wrapper {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     overflow: visible !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
+    display: block !important;
     background: var(--bg-elevated) !important;
     border: 1px solid var(--border) !important;
     border-radius: 16px !important;
     padding: 6px !important;
     box-shadow: var(--shadow-soft) !important;
-    margin-bottom: 0.75rem !important;
+    margin-bottom: 0.85rem !important;
+    position: relative !important;
 }
-.gradio-container .tabs .tab-container,
+
+/* Triệt tiêu thanh đo ẩn của Svelte để overflow-menu không bao giờ kích hoạt & đảo thứ tự tab */
+.gradio-container .tabs .tab-container[aria-hidden="true"],
+.gradio-container .tabs .tab-container.visually-hidden {
+    position: fixed !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    flex-direction: row !important;
+}
+.gradio-container .tabs .tab-container[aria-hidden="true"] button,
+.gradio-container .tabs .tab-container.visually-hidden button {
+    width: 1px !important;
+    min-width: 1px !important;
+    max-width: 1px !important;
+    flex: 0 0 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    font-size: 1px !important;
+    overflow: hidden !important;
+}
+.gradio-container .tabs .overflow-menu,
+.gradio-container .tabs .tab-container::after,
+.gradio-container .tabs button.selected::after {
+    display: none !important;
+}
+
 .gradio-container .tabs div[role="tablist"] {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     overflow: visible !important;
-    display: flex !important;
-    flex: 1 1 100% !important;
-    flex-wrap: wrap !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 6px !important;
     width: 100% !important;
     background: transparent !important;
@@ -193,91 +224,48 @@ footer {
     margin: 0 !important;
     box-shadow: none !important;
 }
-.gradio-container .tabs .tab-container::after,
-.gradio-container .tabs button.selected::after,
-.gradio-container .tabs .overflow-menu.hide {
-    display: none !important;
-}
 
-/* Khi màn hình hẹp khiến Svelte đẩy tab 3..5 sang .overflow-menu, bung thẳng thành hàng pill thứ 2 */
-.gradio-container .tabs .overflow-menu:not(.hide) {
-    flex: 1 1 100% !important;
-    width: 100% !important;
-    margin: 0 !important;
-    display: block !important;
-}
-.gradio-container .tabs .overflow-menu:not(.hide) > button {
-    display: none !important;
-}
-.gradio-container .tabs .overflow-menu:not(.hide) .overflow-dropdown {
-    position: static !important;
-    top: auto !important;
-    right: auto !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
+/* Subtabs (Tải ảnh lên | Đa góc chụp): LUÔN cố định 2 cột 50/50 trên mọi màn hình */
+.gradio-container .fd-subtabs div[role="tablist"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 6px !important;
+    width: 100% !important;
 }
 
-.gradio-container .tabs .tab-container button,
-.gradio-container .tabs .overflow-dropdown button {
-    flex: 1 1 auto !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: 40px !important;
+.gradio-container .tabs div[role="tablist"] button {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 42px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
-    padding: 9px 14px !important;
+    padding: 9px 10px !important;
+    margin: 0 !important;
     border-radius: 11px !important;
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     font-weight: 600 !important;
     color: var(--text-muted) !important;
     background: transparent !important;
     border: 1px solid transparent !important;
-    white-space: nowrap !important;
-    transition: all 0.22s ease !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-.gradio-container .tabs .tab-container button:hover,
-.gradio-container .tabs .overflow-dropdown button:hover {
+.gradio-container .tabs div[role="tablist"] button:hover {
     color: var(--text) !important;
     background: rgba(255, 255, 255, 0.04) !important;
 }
 
-.gradio-container .tabs .tab-container button.selected,
-.gradio-container .tabs .tab-container button[aria-selected="true"],
-.gradio-container .tabs .overflow-dropdown button.selected {
+.gradio-container .tabs div[role="tablist"] button.selected,
+.gradio-container .tabs div[role="tablist"] button[aria-selected="true"] {
     color: #14110C !important;
     background: var(--gradient-brand) !important;
     border-color: transparent !important;
     font-weight: 800 !important;
     box-shadow: 0 4px 16px rgba(254, 197, 28, 0.28) !important;
-}
-
-/* Chế độ quét (Tải ảnh lên | Đa góc chụp): LUÔN đứng ngang 50/50 không nhảy khi chuyển tab */
-.gradio-container .fd-subtabs > .tab-wrapper,
-.gradio-container .fd-subtabs .tab-wrapper {
-    flex-wrap: nowrap !important;
-    align-items: stretch !important;
-}
-.gradio-container .fd-subtabs .tab-container,
-.gradio-container .fd-subtabs .overflow-menu:not(.hide) {
-    flex: 1 1 0% !important;
-    width: auto !important;
-    min-width: 0 !important;
-}
-.gradio-container .fd-subtabs .tab-container button,
-.gradio-container .fd-subtabs .overflow-dropdown button {
-    flex: 1 1 0% !important;
-    width: 100% !important;
 }
 
 .gradio-container .tabs .tabitem {
@@ -450,11 +438,97 @@ footer {
 [data-testid="file"] .file-preview-holder {
     max-height: 360px !important;
 }
-.aruco-sheet-preview img {
+
+/* ── Tab 5: ArUco 30mm — 2 cột cân 50/50 trên Desktop, xếp dọc gọn trên Mobile ── */
+.fd-aruco-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+.fd-aruco-col-left {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    height: 100% !important;
+}
+.aruco-preview-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.01em;
+    margin-bottom: 2px;
+}
+.aruco-preview-frame {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
     background: #ffffff !important;
-    border-radius: 10px !important;
-    padding: 6px !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 14px !important;
+    padding: 12px !important;
+    box-shadow: var(--shadow-soft) !important;
+    overflow: hidden !important;
+}
+.aruco-preview-frame .block,
+.aruco-preview-frame [data-testid="image"],
+.aruco-sheet-preview {
+    background: transparent !important;
+    border: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.aruco-sheet-preview img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
     object-fit: contain !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+}
+.fd-btn-pair {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+.fd-aruco-col-right {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.028) 0%, var(--card) 100%) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 20px 22px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+.aruco-guide-md h4 {
+    margin: 0 0 12px 0 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: var(--text) !important;
+}
+.aruco-guide-md ol {
+    margin: 0 !important;
+    padding-left: 20px !important;
+}
+.aruco-guide-md ol li {
+    margin-bottom: 11px !important;
+    line-height: 1.72 !important;
+    font-size: 13.8px !important;
+    color: var(--text-muted) !important;
+}
+.aruco-guide-md ol li:last-child {
+    margin-bottom: 0 !important;
+}
+.aruco-guide-md ol li strong {
+    color: var(--text) !important;
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────── */
@@ -493,6 +567,18 @@ footer {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
+}
+.fd-sug-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+.fd-dl-3row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
 }
 .gradio-container table {
     background: var(--card) !important;
@@ -547,13 +633,35 @@ footer {
     font-size: 13px !important;
     white-space: normal !important;
     height: auto !important;
-    padding: 10px 12px !important;
+    min-height: 44px !important;
+    line-height: 1.4 !important;
+    padding: 10px 14px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
 }
 
-/* ── Mobile Responsive (< 900px và < 640px) ───────────────────────── */
+/* ── Tablet & Mobile Responsive (mọi kích thước điện thoại từ 320px đến 899px) ── */
 @media (max-width: 899px) {
+    .gradio-container {
+        overflow-x: clip !important;
+        padding: 62px 14px 24px 14px !important;
+    }
     .fd-layout-row {
         flex-direction: column-reverse !important;
+    }
+    .fd-split-row {
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+    .fd-split-row > div,
+    .fd-split-row > .column {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+    }
+    .fd-aruco-row {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
     }
     .fd-sidebar {
         width: 100% !important;
@@ -563,15 +671,71 @@ footer {
     .fd-grid-3 {
         grid-template-columns: 1fr !important;
     }
+    /* Cố định lưới 2x2 + 1 cho thanh tab trên mọi điện thoại/máy tính bảng */
+    .gradio-container .fd-tabs > .tab-wrapper > div[role="tablist"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: 1fr !important;
+        gap: 6px !important;
+    }
+    .gradio-container .fd-tabs > .tab-wrapper > div[role="tablist"] button:nth-child(5):last-child {
+        grid-column: 1 / -1 !important;
+    }
+    .gradio-container .tabs div[role="tablist"] button {
+        font-size: clamp(11px, 2.9vw, 13px) !important;
+        padding: 8px 6px !important;
+        min-height: 44px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .fd-profile-row-1,
+    .fd-profile-row-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    .fd-profile-row-1 > *:first-child {
+        grid-column: 1 / -1 !important;
+    }
+    .fd-sug-row,
+    .fd-dl-3row {
+        grid-template-columns: 1fr !important;
+    }
+    .fd-chat-head-row,
+    .fd-chat-input-row {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+    .fd-chat-head-row > div,
+    .fd-chat-input-row > div {
+        width: 100% !important;
+        flex: none !important;
+    }
+    .gradio-container table {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
 }
 
 @media (max-width: 640px) {
     .gradio-container {
-        padding: 60px 10px 22px 10px !important;
+        padding: 58px 8px 20px 8px !important;
+    }
+    .gradio-container > .main,
+    .gradio-container .main > .wrap,
+    .gradio-container .contain,
+    .fd-layout-row,
+    .fd-layout-row > .column {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .navbar-status {
+        display: none !important;
     }
     .hero {
         height: auto !important;
-        min-height: 210px !important;
+        min-height: 195px !important;
         max-height: none !important;
         margin: 0.2rem 0 0.85rem 0 !important;
     }
@@ -581,7 +745,7 @@ footer {
         gap: 8px !important;
     }
     .hero-title {
-        font-size: 21px !important;
+        font-size: clamp(19px, 5.4vw, 23px) !important;
         line-height: 1.18 !important;
     }
     .hero-subtitle {
@@ -594,21 +758,6 @@ footer {
         padding: 4px 10px !important;
         font-size: 10.5px !important;
     }
-    .gradio-container .tabs .tab-container button,
-    .gradio-container .tabs .overflow-dropdown button {
-        flex: 1 1 calc(50% - 6px) !important;
-        min-height: 38px !important;
-        padding: 8px 6px !important;
-        font-size: 12px !important;
-        white-space: normal !important;
-        line-height: 1.25 !important;
-    }
-    .gradio-container .fd-subtabs .tab-container button,
-    .gradio-container .fd-subtabs .overflow-dropdown button {
-        flex: 1 1 0% !important;
-        font-size: 12px !important;
-        padding: 8px 6px !important;
-    }
     .fd-gallery-expanded .grid-container,
     .fd-gallery-scroll .grid-container {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -616,5 +765,33 @@ footer {
     }
     .fd-panel {
         padding: 12px 12px !important;
+    }
+    .fd-aruco-col-right {
+        padding: 16px 14px !important;
+    }
+    .aruco-guide-md ol li {
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+    }
+}
+
+@media (max-width: 440px) {
+    .fd-profile-row-2 > *:nth-child(3),
+    .fd-profile-row-2 > *:nth-child(4),
+    .fd-btn-pair,
+    .fd-pair-row {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+    }
+    .fd-profile-row-2 > *:nth-child(3),
+    .fd-profile-row-2 > *:nth-child(4) {
+        grid-column: 1 / -1 !important;
+    }
+    .fd-pair-row {
+        flex-direction: column !important;
+    }
+    .fd-pair-row > div {
+        width: 100% !important;
+        flex: none !important;
     }
 }
