@@ -1040,10 +1040,10 @@ def _find_est(ests, bbox):
 
 
 def _single_scan_core_impl(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
-    """Lõi nhận diện YOLO + phân đoạn 3D Depth (gọi trực tiếp trong GPU worker)."""
+    """Lõi nhận diện YOLO + phân đoạn 3D Depth (gọi trực tiếp trong GPU worker hoặc CPU fallback)."""
     pil_upright = ImageOps.exif_transpose(pil_img.convert("RGB"))
     vol_src = pil_upright.copy()
-    vol_src.thumbnail((2000, 2000))
+    vol_src.thumbnail((1024, 1024))
 
     t0 = time.time()
     detected = _run_detector(vol_src, conf, use_ensemble)
@@ -1064,7 +1064,7 @@ def _single_scan_core_impl(pil_img: Image.Image, conf: float, use_ensemble: bool
     return vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err
 
 
-@_gpu_decorator(duration=35)
+@_gpu_decorator(duration=20)
 def _single_scan_gpu_core(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
     """Hàm tính toán 1 ảnh được bọc bởi @spaces.GPU cho ZeroGPU."""
     return _single_scan_core_impl(pil_img, conf, use_ensemble, seg_backend)
@@ -1098,7 +1098,7 @@ def run_single_scan(
 ):
     if pil_img is None:
         empty_df = pd.DataFrame()
-        return (
+        yield (
             None,
             [],
             ui.no_food_alert(),
@@ -1112,16 +1112,25 @@ def run_single_scan(
             "*Vui lòng tải ảnh bữa ăn lên rồi nhấn Dự đoán.*",
             state,
         )
+        return
 
     conf = float(conf_pct) / 100.0
     backend_key = "sam2" if "SAM2" in seg_backend else "mobilesam"
-    vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err = _single_scan_gpu_core(
-        pil_img, conf, use_ensemble, backend_key
-    )
+    used_cpu_fallback = False
+    try:
+        vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err = _single_scan_gpu_core(
+            pil_img, conf, use_ensemble, backend_key
+        )
+    except Exception as gpu_err:
+        print(f"[SingleScan] ZeroGPU fallback sang CPU: {gpu_err}")
+        used_cpu_fallback = True
+        vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err = _single_scan_core_impl(
+            pil_img, conf, use_ensemble, "mobilesam"
+        )
     boxes = detected[0].boxes
 
     if boxes is None or len(boxes) == 0:
-        return (
+        yield (
             np.asarray(vol_src),
             [],
             ui.no_food_alert(),
@@ -1135,6 +1144,7 @@ def run_single_scan(
             "*Không phát hiện món ăn nào trong ảnh. Thử chụp gần hơn hoặc giảm ngưỡng tin cậy.*",
             state,
         )
+        return
 
     # Resolve scale contract (ArUco / checkerboard -> metric; else reference_serving_fallback)
     raw_scale = getattr(getattr(vol_res, "scale_result", None), "scale_source", None) if vol_res else None
@@ -1278,8 +1288,21 @@ def run_single_scan(
         for e in active_entries
     ]
 
-    advice_md = summarize_meal_advice(count_dict, total_nutrition, new_state, llm_choice)
-    return (
+    if used_cpu_fallback:
+        status_html = (
+            "<div class='volume-status-note'>⚙️ Đã xử lý tự động trên <b>CPU dự phòng</b> "
+            "(ZeroGPU tạm đạt giới hạn miễn phí).</div>" + status_html
+        )
+
+    fast_advice = _rule_engine_meal_summary(count_dict, total_nutrition, new_state)
+    use_ai_summary = resolve_llm_backend(llm_choice) != "Rule Engine (Offline)" and bool(count_dict)
+    pending_advice = (
+        fast_advice + "\n\n---\n⏳ *Đang tạo nhận xét chuyên sâu từ AI...*"
+        if use_ai_summary
+        else fast_advice
+    )
+
+    base_payload = (
         annot_rgb,
         vis_gallery,
         kpi_block,
@@ -1290,18 +1313,26 @@ def run_single_scan(
         jpg_path,
         csv_path,
         json_path,
-        advice_md,
-        new_state,
     )
+    yield (*base_payload, pending_advice, new_state)
+
+    if use_ai_summary:
+        final_advice = summarize_meal_advice(count_dict, total_nutrition, new_state, llm_choice)
+        yield (*base_payload, final_advice, new_state)
 
 
-@_gpu_decorator(duration=55)
-def _multiview_scan_gpu_core(images_with_names: List[Tuple[str, Image.Image]], conf: float, use_ensemble: bool, backend_key: str):
+def _multiview_core_impl(images_with_names: List[Tuple[str, Image.Image]], conf: float, use_ensemble: bool, backend_key: str):
     records = []
     for idx, (fname, pil_img) in enumerate(images_with_names):
         vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, _ = _single_scan_core_impl(
             pil_img, conf, use_ensemble, backend_key
         )
+        # Giảm kích thước ảnh trả về qua ZeroGPU IPC để tăng tốc phản hồi
+        ah, aw = annot_rgb.shape[:2]
+        if max(ah, aw) > 960:
+            s = 960.0 / max(ah, aw)
+            annot_rgb = cv2.resize(annot_rgb, (int(aw * s), int(ah * s)), interpolation=cv2.INTER_AREA)
+
         boxes = detected[0].boxes
         raw_src = getattr(getattr(vol_res, "scale_result", None), "scale_source", None) if vol_res else None
         ests = list(getattr(vol_res, "estimations", []) or []) if raw_src in _CALIBRATED_SCALE_SOURCES else []
@@ -1359,6 +1390,11 @@ def _multiview_scan_gpu_core(images_with_names: List[Tuple[str, Image.Image]], c
     return records
 
 
+@_gpu_decorator(duration=30)
+def _multiview_scan_gpu_core(images_with_names: List[Tuple[str, Image.Image]], conf: float, use_ensemble: bool, backend_key: str):
+    return _multiview_core_impl(images_with_names, conf, use_ensemble, backend_key)
+
+
 def run_multiview_scan(
     file_objs,
     conf_pct: float,
@@ -1368,7 +1404,7 @@ def run_multiview_scan(
     state: Dict[str, Any],
 ):
     if not file_objs or len(file_objs) < 2:
-        return (
+        yield (
             [],
             "<div class='volume-status-note'>📐 Vui lòng chọn từ <b>2–5 ảnh</b> chụp cùng một bữa ăn có đặt marker ArUco 30 mm.</div>",
             pd.DataFrame(),
@@ -1377,17 +1413,43 @@ def run_multiview_scan(
             "*Cần tối thiểu 2 ảnh góc chụp khác nhau.*",
             state,
         )
+        return
 
     files_slice = list(file_objs)[:5]
     imgs_named = []
     for i, fobj in enumerate(files_slice):
-        fpath = fobj if isinstance(fobj, str) else getattr(fobj, "name", None)
+        fpath = (
+            fobj if isinstance(fobj, str)
+            else (getattr(fobj, "path", None) or getattr(fobj, "name", None) or (fobj.get("path") if isinstance(fobj, dict) else None))
+        )
+        if not fpath or not os.path.exists(fpath):
+            continue
         img = ImageOps.exif_transpose(Image.open(fpath).convert("RGB"))
-        imgs_named.append((Path(fpath).name if fpath else f"view_{i+1}.jpg", img))
+        img.thumbnail((1024, 1024))
+        imgs_named.append((Path(fpath).name, img))
+
+    if len(imgs_named) < 2:
+        yield (
+            [],
+            "<div class='volume-status-note'>⚠️ Không đọc đủ từ 2 tệp ảnh hợp lệ để tổng hợp đa góc.</div>",
+            pd.DataFrame(),
+            pd.DataFrame(),
+            None,
+            "*Vui lòng chọn lại tối thiểu 2 tệp ảnh PNG/JPG hợp lệ.*",
+            state,
+        )
+        return
 
     backend_key = "sam2" if "SAM2" in seg_backend else "mobilesam"
+    conf_val = float(conf_pct) / 100.0
+    used_cpu_fallback = False
     t0 = time.time()
-    records = _multiview_scan_gpu_core(imgs_named, float(conf_pct) / 100.0, use_ensemble, backend_key)
+    try:
+        records = _multiview_scan_gpu_core(imgs_named, conf_val, use_ensemble, backend_key)
+    except Exception as gpu_err:
+        print(f"[MultiView] ZeroGPU fallback sang CPU: {gpu_err}")
+        used_cpu_fallback = True
+        records = _multiview_core_impl(imgs_named, conf_val, use_ensemble, "mobilesam")
     elapsed = round(time.time() - t0, 2)
 
     n_views = len(records)
@@ -1434,8 +1496,15 @@ def run_multiview_scan(
             "_raw_nutrition": item_n,
         })
 
+    cpu_banner = (
+        "<div class='volume-status-note'>⚙️ Đã xử lý tự động trên <b>CPU dự phòng</b> "
+        "(ZeroGPU tạm đạt giới hạn miễn phí).</div>"
+        if used_cpu_fallback
+        else ""
+    )
     kpi_html = (
-        f"<div class='volume-status-note'>✅ Hoàn tất <b>Multi-View Median ({n_views} góc)</b> · "
+        cpu_banner
+        + f"<div class='volume-status-note'>✅ Hoàn tất <b>Multi-View Median ({n_views} góc)</b> · "
         f"Thời gian: <b>{elapsed:.1f}s</b>"
         + (f" · Đã lọc nhiễu đơn góc: {', '.join(outliers)}" if outliers else "")
         + "</div>"
@@ -1472,13 +1541,25 @@ def run_multiview_scan(
         {"name": it["Món ăn"], "mass": it["Khối lượng trung vị (g)"], "nutrition": it["_raw_nutrition"]}
         for it in cons_items
     ]
-    advice_md = summarize_meal_advice(count_dict, tot_nutr, new_state, llm_choice)
-    return gallery, kpi_html, df_cons, df_views, json_path, advice_md, new_state
+
+    fast_advice = _rule_engine_meal_summary(count_dict, tot_nutr, new_state)
+    use_ai_summary = resolve_llm_backend(llm_choice) != "Rule Engine (Offline)" and bool(cons_items)
+    pending_advice = (
+        fast_advice + "\n\n---\n⏳ *Đang tạo nhận xét chuyên sâu từ AI...*"
+        if use_ai_summary
+        else fast_advice
+    )
+
+    yield gallery, kpi_html, df_cons, df_views, json_path, pending_advice, new_state
+
+    if use_ai_summary:
+        final_advice = summarize_meal_advice(count_dict, tot_nutr, new_state, llm_choice)
+        yield gallery, kpi_html, df_cons, df_views, json_path, final_advice, new_state
 
 
 # ── LLM Dispatch (ZeroGPU Qwen3.5 -> API -> Ollama -> Rule Engine) ───
-@_gpu_decorator(duration=30)
-def _generate_qwen_zerogpu(messages: List[Dict[str, str]]) -> str:
+@_gpu_decorator(duration=25)
+def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 240) -> str:
     processor = _QWEN_CACHE.get("processor")
     model = _QWEN_CACHE.get("model")
     if processor is None or model is None:
@@ -1507,7 +1588,7 @@ def _generate_qwen_zerogpu(messages: List[Dict[str, str]]) -> str:
     if pad_id is None:
         pad_id = getattr(tok, "eos_token_id", None)
     gen_kwargs: Dict[str, Any] = dict(
-        max_new_tokens=450,
+        max_new_tokens=max_new_tokens,
         temperature=0.15,
         do_sample=True,
         top_p=0.85,
@@ -1522,12 +1603,12 @@ def _generate_qwen_zerogpu(messages: List[Dict[str, str]]) -> str:
     return re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
 
 
-def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động") -> str:
+def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", max_new_tokens: int = 240) -> str:
     backend = resolve_llm_backend(preferred)
 
     if backend == "Qwen3.5-4B (ZeroGPU)" and _QWEN_CACHE.get("model") is not None:
         try:
-            return _generate_qwen_zerogpu(messages)
+            return _generate_qwen_zerogpu(messages, max_new_tokens=max_new_tokens)
         except Exception as e:
             print(f"[Qwen ZeroGPU] fallback do lỗi: {e}")
 
@@ -1598,17 +1679,8 @@ def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động") -
     return ""
 
 
-def summarize_meal_advice(count_dict: Dict[str, int], total_nutrition: Dict[str, float], state: Dict[str, Any], llm_choice: str = "Tự động") -> str:
-    facts = build_structured_facts(total_nutrition, state.get("user_profile"), state.get("user_rda"), count_dict)
-    prompt = json.dumps(facts, indent=2, ensure_ascii=False)
-    reply = _call_llm(
-        [{"role": "system", "content": get_llm_advisory_contract()}, {"role": "user", "content": prompt}],
-        preferred=llm_choice,
-    )
-    if reply:
-        return f"### 🥗 Đánh Giá Dinh Dưỡng Bữa Ăn\n\n{reply}"
-
-    # Rule-engine deterministic fallback (không bao giờ lỗi kể cả khi chưa cấu hình API key)
+def _rule_engine_meal_summary(count_dict: Dict[str, int], total_nutrition: Dict[str, float], state: Dict[str, Any]) -> str:
+    facts = build_structured_facts(total_nutrition, (state or {}).get("user_profile"), (state or {}).get("user_rda"), count_dict)
     rem = facts.get("remaining_daily_budget") or {}
     cands = facts.get("next_meal_suggestions") or []
     cand_md = "\n".join(
@@ -1623,6 +1695,19 @@ def summarize_meal_advice(count_dict: Dict[str, int], total_nutrition: Dict[str,
         + (f"- **Còn lại trong ngày:** `{rem.get('remaining_kcal', 0):.0f} kcal` · thiếu `{rem.get('remaining_protein_g', 0):.1f}g` Protein\n" if rem else "")
         + (f"\n**Gợi ý bữa tiếp theo (CSDL NIN):**\n{cand_md}" if cand_md else "")
     )
+
+
+def summarize_meal_advice(count_dict: Dict[str, int], total_nutrition: Dict[str, float], state: Dict[str, Any], llm_choice: str = "Tự động") -> str:
+    facts = build_structured_facts(total_nutrition, state.get("user_profile"), state.get("user_rda"), count_dict)
+    prompt = json.dumps(facts, indent=2, ensure_ascii=False)
+    reply = _call_llm(
+        [{"role": "system", "content": get_llm_advisory_contract()}, {"role": "user", "content": prompt}],
+        preferred=llm_choice,
+        max_new_tokens=160,
+    )
+    if reply:
+        return f"### 🥗 Đánh Giá Dinh Dưỡng Bữa Ăn\n\n{reply}"
+    return _rule_engine_meal_summary(count_dict, total_nutrition, state)
 
 
 def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, state: Dict[str, Any]):
