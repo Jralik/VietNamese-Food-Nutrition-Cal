@@ -262,6 +262,24 @@ footer {
     box-shadow: 0 4px 16px rgba(254, 197, 28, 0.28) !important;
 }
 
+/* Chế độ quét (Tải ảnh lên | Đa góc chụp): LUÔN đứng ngang 50/50 không nhảy khi chuyển tab */
+.gradio-container .fd-subtabs > .tab-wrapper,
+.gradio-container .fd-subtabs .tab-wrapper {
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+}
+.gradio-container .fd-subtabs .tab-container,
+.gradio-container .fd-subtabs .overflow-menu:not(.hide) {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+.gradio-container .fd-subtabs .tab-container button,
+.gradio-container .fd-subtabs .overflow-dropdown button {
+    flex: 1 1 0% !important;
+    width: 100% !important;
+}
+
 .gradio-container .tabs .tabitem {
     border: none !important;
     padding: 6px 0 !important;
@@ -406,6 +424,37 @@ footer {
     border: 1px solid var(--border) !important;
     border-radius: var(--radius-md) !important;
     color: var(--text-muted) !important;
+}
+
+/* Gallery 1-6 ảnh: bung đủ toàn bộ không thanh trượt dọc; 7+ ảnh: gọn có thanh trượt */
+.fd-gallery-expanded,
+.fd-gallery-expanded .gallery-container,
+.fd-gallery-expanded .grid-wrap,
+.fd-gallery-expanded .fixed-height {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+.fd-gallery-expanded .grid-container {
+    grid-auto-rows: auto !important;
+}
+.fd-gallery-expanded .thumbnail-lg > img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover !important;
+}
+.fd-gallery-scroll .grid-wrap {
+    max-height: 440px !important;
+    overflow-y: auto !important;
+}
+[data-testid="file"] .file-preview-holder {
+    max-height: 360px !important;
+}
+.aruco-sheet-preview img {
+    background: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    object-fit: contain !important;
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────── */
@@ -553,6 +602,17 @@ footer {
         font-size: 12px !important;
         white-space: normal !important;
         line-height: 1.25 !important;
+    }
+    .gradio-container .fd-subtabs .tab-container button,
+    .gradio-container .fd-subtabs .overflow-dropdown button {
+        flex: 1 1 0% !important;
+        font-size: 12px !important;
+        padding: 8px 6px !important;
+    }
+    .fd-gallery-expanded .grid-container,
+    .fd-gallery-scroll .grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
     }
     .fd-panel {
         padding: 12px 12px !important;

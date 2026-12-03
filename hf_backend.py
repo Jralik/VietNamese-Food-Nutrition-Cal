@@ -1069,11 +1069,119 @@ def _single_scan_core_impl(pil_img: Image.Image, conf: float, use_ensemble: bool
     return vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err
 
 
+DEFAULT_CHAT_SUGGESTIONS = [
+    "Món phở bò chứa bao nhiêu calo và protein?",
+    "Gợi ý thực đơn cân bằng trong ngày với các món ăn Việt",
+    "Bún chả và chả giò nên ăn kèm gì để không vượt calo?",
+    "So sánh dinh dưỡng giữa Bún bò Huế và Cơm tấm",
+]
+
+
+def _short_dish_label(cname: str) -> str:
+    """Rút gọn tên lớp VietFood67 (bỏ phần tiếng Anh trong ngoặc) để hiển thị gọn trên nút gợi ý."""
+    clean = re.sub(r"\s*\([^)]*\)\s*", " ", str(cname or "")).strip()
+    return clean or str(cname or "món vừa quét")
+
+
+def build_chat_suggestions(state: Optional[Dict[str, Any]]) -> List[str]:
+    """Sinh 4 câu hỏi gợi ý bám sát món vừa quét (nếu có) và mục tiêu calo/ngày của người dùng."""
+    st_dict = state or {}
+    profile = st_dict.get("user_profile") or {}
+    rda = st_dict.get("user_rda") or {}
+    goal_key = profile.get("goal", "maintain")
+    goal_vi = GOAL_VI.get(goal_key, "Giữ cân")
+    target_kcal = float(rda.get("Calories", 2000.0) or 2000.0)
+    target_prot = float(rda.get("Protein", 65.0) or 65.0)
+
+    last_dishes = st_dict.get("last_detected_dishes")
+    last_nutri = st_dict.get("last_total_nutrition")
+    if isinstance(last_dishes, dict) and last_dishes and isinstance(last_nutri, dict):
+        names = [_short_dish_label(n) for n in last_dishes.keys()]
+        dishes_str = ", ".join(names[:3]) + ("..." if len(names) > 3 else "")
+        tot_kcal = float(last_nutri.get("Calories", 0.0) or 0.0)
+        tot_p = float(last_nutri.get("Protein", 0.0) or 0.0)
+        rem_kcal = max(0.0, target_kcal - tot_kcal)
+        rem_p = max(0.0, target_prot - tot_p)
+        return [
+            f"Phân tích món {dishes_str} vừa quét ({tot_kcal:.0f} kcal): trừ calo còn lại hôm nay ({rem_kcal:.0f} kcal) & gợi ý các món tiếp theo đủ mục tiêu",
+            f"Món {dishes_str} ({tot_p:.1f}g đạm) có hợp mục tiêu {goal_vi} không? Cần bổ sung chất gì?",
+            f"Gợi ý thực đơn các bữa còn lại trong ngày cho đủ {rem_kcal:.0f} kcal và {rem_p:.0f}g Protein",
+            f"So sánh dinh dưỡng giữa {dishes_str} và các món Việt ít béo / giàu đạm hơn",
+        ]
+
+    return [
+        "Món phở bò chứa bao nhiêu calo và protein?",
+        f"Gợi ý thực đơn món Việt cả ngày cho mục tiêu {goal_vi} ({target_kcal:.0f} kcal)",
+        "Cơm tấm sườn bì chả khoảng bao nhiêu calo và nên ăn kèm gì?",
+        "So sánh dinh dưỡng giữa Bún bò Huế và Bún chả",
+    ]
+
+
+def chat_context_banner_html(state: Optional[Dict[str, Any]]) -> str:
+    """Hiển thị thẻ ngữ cảnh bữa ăn vừa quét & ngân sách calo còn lại ngay trong Tab Tư vấn."""
+    st_dict = state or {}
+    profile = st_dict.get("user_profile") or {}
+    rda = st_dict.get("user_rda") or {}
+    goal_vi = GOAL_VI.get(profile.get("goal", "maintain"), "Giữ cân")
+    target_kcal = float(rda.get("Calories", 2000.0) or 2000.0)
+    target_prot = float(rda.get("Protein", 65.0) or 65.0)
+    last_dishes = st_dict.get("last_detected_dishes")
+    last_nutri = st_dict.get("last_total_nutrition")
+
+    if isinstance(last_dishes, dict) and last_dishes and isinstance(last_nutri, dict):
+        names = ", ".join(_short_dish_label(n) for n in last_dishes.keys())
+        tot_kcal = float(last_nutri.get("Calories", 0.0) or 0.0)
+        tot_p = float(last_nutri.get("Protein", 0.0) or 0.0)
+        rem_kcal = max(0.0, target_kcal - tot_kcal)
+        rem_p = max(0.0, target_prot - tot_p)
+        return (
+            f'<div class="about-callout" style="margin-bottom:10px;">'
+            f'<p style="margin:0 0 4px 0;">🍽️ <b>Bữa ăn đang nhớ từ Tab Quét:</b> {names} '
+            f'(<code>{tot_kcal:.0f} kcal</code> · <code>{tot_p:.1f}g Protein</code>)</p>'
+            f'<p style="margin:0;color:var(--text-muted);">'
+            f'📐 <b>Phép trừ mục tiêu ({goal_vi}):</b> <code>{target_kcal:.0f} − {tot_kcal:.0f} = {rem_kcal:.0f} kcal</code> '
+            f'còn lại trong ngày (còn thiếu <code>{rem_p:.1f}g</code> Protein) — bấm câu gợi ý đầu tiên bên dưới để <b>Qwen3.5-4B</b> gợi ý món tiếp theo.</p>'
+            f'</div>'
+        )
+    return ui.chat_empty_hero()
+
+
+def chat_ui_updates(state: Optional[Dict[str, Any]]):
+    """Trả về (chat_hero_html, sug1_update, sug2_update, sug3_update, sug4_update)."""
+    import gradio as gr
+
+    sugs = build_chat_suggestions(state)
+    if isinstance(state, dict):
+        state["chat_suggestions"] = sugs
+    return (
+        chat_context_banner_html(state),
+        gr.update(value=sugs[0]),
+        gr.update(value=sugs[1]),
+        gr.update(value=sugs[2]),
+        gr.update(value=sugs[3]),
+    )
+
+
+def _gallery_update(items: List[Any]):
+    """Hiển thị đủ toàn bộ 1-6 ảnh (không thanh trượt), từ 7 ảnh trở lên thu gọn có thanh trượt."""
+    import gradio as gr
+
+    n = len(items or [])
+    cols = 1 if n == 1 else (2 if n in (2, 4) else 3)
+    if n <= 6:
+        return gr.update(value=items or [], columns=cols, height="auto", elem_classes=["fd-gallery-expanded"])
+    return gr.update(value=items, columns=3, height=440, elem_classes=["fd-gallery-scroll"])
+
+
 def clear_single_scan(state: Dict[str, Any]):
     """Xóa sạch kết quả khi người dùng gỡ ảnh đã tải lên."""
+    new_state = dict(state or {})
+    new_state["last_detected_dishes"] = None
+    new_state["last_total_nutrition"] = None
+    new_state["last_nutrition_items"] = None
     return (
         None,
-        [],
+        _gallery_update([]),
         "",
         None,
         "",
@@ -1083,7 +1191,8 @@ def clear_single_scan(state: Dict[str, Any]):
         None,
         None,
         "",
-        state,
+        new_state,
+        *chat_ui_updates(new_state),
     )
 
 
@@ -1099,7 +1208,7 @@ def run_single_scan(
         empty_df = pd.DataFrame()
         yield (
             None,
-            [],
+            _gallery_update([]),
             ui.no_food_alert(),
             None,
             ui.rda_panel({}, (state or {}).get("user_rda")),
@@ -1110,6 +1219,7 @@ def run_single_scan(
             None,
             "*Vui lòng tải ảnh bữa ăn lên rồi nhấn Dự đoán.*",
             state,
+            *chat_ui_updates(state),
         )
         return
 
@@ -1123,7 +1233,7 @@ def run_single_scan(
     if boxes is None or len(boxes) == 0:
         yield (
             np.asarray(vol_src),
-            [],
+            _gallery_update([]),
             ui.no_food_alert(),
             None,
             ui.rda_panel({}, (state or {}).get("user_rda")),
@@ -1134,6 +1244,7 @@ def run_single_scan(
             None,
             "*Không phát hiện món ăn nào trong ảnh. Thử chụp gần hơn hoặc giảm ngưỡng tin cậy.*",
             state,
+            *chat_ui_updates(state),
         )
         return
 
@@ -1294,7 +1405,7 @@ def run_single_scan(
 
     base_payload = (
         annot_rgb,
-        vis_gallery,
+        _gallery_update(vis_gallery),
         kpi_block,
         donut_fig,
         rda_html,
@@ -1304,11 +1415,12 @@ def run_single_scan(
         csv_path,
         json_path,
     )
-    yield (*base_payload, pending_advice, new_state)
+    chat_updates = chat_ui_updates(new_state)
+    yield (*base_payload, pending_advice, new_state, *chat_updates)
 
     if use_ai_summary:
         final_advice = summarize_meal_advice(count_dict, total_nutrition, new_state, llm_choice)
-        yield (*base_payload, final_advice, new_state)
+        yield (*base_payload, final_advice, new_state, *chat_updates)
 
 
 def _multiview_core_impl(images_with_names: List[Tuple[str, Image.Image]], conf: float, use_ensemble: bool, backend_key: str):
@@ -1390,17 +1502,18 @@ def run_multiview_scan(
 ):
     if not file_objs or len(file_objs) < 2:
         yield (
-            [],
-            "<div class='volume-status-note'>📐 Vui lòng chọn từ <b>2–5 ảnh</b> chụp cùng một bữa ăn có đặt marker ArUco 30 mm.</div>",
+            _gallery_update([]),
+            "<div class='volume-status-note'>📐 Vui lòng chọn từ <b>2–12 ảnh</b> chụp cùng một bữa ăn có đặt marker ArUco 30 mm (khuyến nghị 2–6 ảnh).</div>",
             pd.DataFrame(),
             pd.DataFrame(),
             None,
             "*Cần tối thiểu 2 ảnh góc chụp khác nhau.*",
             state,
+            *chat_ui_updates(state),
         )
         return
 
-    files_slice = list(file_objs)[:5]
+    files_slice = list(file_objs)[:12]
     imgs_named = []
     for i, fobj in enumerate(files_slice):
         fpath = (
@@ -1415,13 +1528,14 @@ def run_multiview_scan(
 
     if len(imgs_named) < 2:
         yield (
-            [],
+            _gallery_update([]),
             "<div class='volume-status-note'>⚠️ Không đọc đủ từ 2 tệp ảnh hợp lệ để tổng hợp đa góc.</div>",
             pd.DataFrame(),
             pd.DataFrame(),
             None,
             "*Vui lòng chọn lại tối thiểu 2 tệp ảnh PNG/JPG hợp lệ.*",
             state,
+            *chat_ui_updates(state),
         )
         return
 
@@ -1527,16 +1641,18 @@ def run_multiview_scan(
         else fast_advice
     )
 
-    yield gallery, kpi_html, df_cons, df_views, json_path, pending_advice, new_state
+    gallery_upd = _gallery_update(gallery)
+    chat_updates = chat_ui_updates(new_state)
+    yield gallery_upd, kpi_html, df_cons, df_views, json_path, pending_advice, new_state, *chat_updates
 
     if use_ai_summary:
         final_advice = summarize_meal_advice(count_dict, tot_nutr, new_state, llm_choice)
-        yield gallery, kpi_html, df_cons, df_views, json_path, final_advice, new_state
+        yield gallery_upd, kpi_html, df_cons, df_views, json_path, final_advice, new_state, *chat_updates
 
 
 # ── LLM Dispatch (ZeroGPU Qwen3.5 -> API -> Ollama -> Rule Engine) ───
-@_gpu_decorator(duration=18)
-def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 220) -> str:
+@_gpu_decorator(duration=22)
+def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 300) -> str:
     processor = _QWEN_CACHE.get("processor")
     model = _QWEN_CACHE.get("model")
     if processor is None or model is None:
@@ -1710,9 +1826,11 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
         tot_c = float(last_nutri.get("Carbs", 0.0))
         target_kcal = float(user_rda.get("Calories", 2000.0))
         target_protein = float(user_rda.get("Protein", 60.0))
+        target_fat = float(user_rda.get("Fat", 55.0))
         goal_key = user_profile.get("goal", "maintain")
         goal_str = GOAL_VI.get(goal_key, str(goal_key))
-        rem_kcal = max(0.0, round(target_kcal - tot_kcal, 1))
+        raw_rem = round(target_kcal - tot_kcal, 1)
+        rem_kcal = max(0.0, raw_rem)
         rem_protein = max(0.0, round(target_protein - tot_p, 1))
 
         exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
@@ -1725,12 +1843,21 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             f"- {it.get('name')}: {round(float(it.get('mass') or 0), 1)}g ({round(float((it.get('nutrition') or {}).get('Calories', 0)), 1)} kcal)"
             for it in last_items
         )
+        diff_note = (
+            f"{target_kcal:.0f} - {tot_kcal:.1f} = CÒN LẠI {rem_kcal:.1f} kcal (thiếu {rem_protein:.1f}g Protein)"
+            if raw_rem >= 0
+            else f"{target_kcal:.0f} - {tot_kcal:.1f} = ĐÃ VƯỢT {abs(raw_rem):.1f} kcal (nên ăn nhẹ tối đa chất xơ/rau)"
+        )
         meal_context = (
             f"\n\n[DỮ LIỆU BỮA ĂN VỪA QUÉT]:\n{items_desc}\n"
             f"Tổng: {tot_kcal:.1f} kcal (Protein {tot_p:.1f}g, Fat {tot_f:.1f}g, Carb {tot_c:.1f}g).\n"
-            f"[PHÉP TRỪ CALO MỤC TIÊU ({goal_str})]: {target_kcal:.0f} - {tot_kcal:.1f} = CÒN LẠI {rem_kcal:.1f} kcal (thiếu {rem_protein:.1f}g Protein).\n"
-            f"[THỰC ĐƠN VIỆT NAM CHUẨN CSDL NIN ĐƯỢC GỢI Ý]:\n{cand_lines}\n"
-            f"QUY TẮC: Trình bày 3 phần (Đánh giá bữa vừa quét · Phép trừ calo · Chọn đúng 2 món từ danh sách NIN trên, KHÔNG tự bịa tên món lạ)."
+            f"[PHÉP TRỪ MỤC TIÊU NGÀY ({goal_str}, mục tiêu đạm {target_protein:.0f}g, chất béo giới hạn {target_fat:.0f}g)]:\n"
+            f"{diff_note}.\n"
+            f"[THỰC ĐƠN VIỆT NAM CHUẨN CSDL NIN ĐƯỢC GỢI Ý CHO PHẦN CÒN LẠI TRONG NGÀY]:\n{cand_lines}\n"
+            f"QUY TẮC BẮT BUỘC: Trả lời rõ 3 mục:\n"
+            f"1) Nhận xét bữa vừa quét.\n"
+            f"2) Ghi rõ phép trừ calo & protein còn lại trong ngày ({target_kcal:.0f} - {tot_kcal:.1f} = {rem_kcal:.1f} kcal).\n"
+            f"3) Chọn 2–3 món Việt cụ thể từ danh sách CSDL NIN trên để gợi ý cho các bữa tiếp theo trong ngày sao cho đủ mục tiêu (KHÔNG bịa tên món lạ)."
         )
     elif user_rda:
         target_kcal = float(user_rda.get("Calories", 2000.0))
@@ -1751,23 +1878,29 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
     api_msgs = [{"role": "system", "content": sys_ctx}] + [
         {"role": m["role"], "content": m["content"]} for m in new_hist
     ]
-    ans = _call_llm(api_msgs, preferred=llm_choice)
+    ans = _call_llm(api_msgs, preferred=llm_choice, max_new_tokens=300)
     if not ans:
-        rem = suggest_next_meals(
-            max(0.0, float(user_rda.get("Calories", 2000.0)) - float((last_nutri or {}).get("Calories", 0.0))),
-            max(0.0, float(user_rda.get("Protein", 60.0)) - float((last_nutri or {}).get("Protein", 0.0))),
-            user_profile.get("goal", "maintain"),
-            limit=2,
-        )
+        tot_c = float((last_nutri or {}).get("Calories", 0.0))
+        tot_p = float((last_nutri or {}).get("Protein", 0.0))
+        tgt_c = float(user_rda.get("Calories", 2000.0))
+        tgt_p = float(user_rda.get("Protein", 60.0))
+        rem_c = max(0.0, tgt_c - tot_c)
+        rem_p = max(0.0, tgt_p - tot_p)
+        rem = suggest_next_meals(rem_c, rem_p, user_profile.get("goal", "maintain"), limit=3)
         sug_lines = "\n".join(
             f"- **{m['name']}** (~{m['portion_g']}g): ~{m['calories_kcal']} kcal · {m['protein_g']}g Protein"
             for m in rem
         )
+        calc_line = (
+            f"**Phép trừ mục tiêu ngày:** `{tgt_c:.0f} − {tot_c:.0f} = {rem_c:.0f} kcal` còn lại · thiếu `{rem_p:.1f}g` Protein\n"
+            if last_nutri
+            else f"**Mục tiêu ngày:** `{tgt_c:.0f} kcal` · `{tgt_p:.0f}g Protein`\n"
+        )
         ans = (
-            "*(Hiện chưa kết nối ZeroGPU Qwen3.5 hoặc API Key LLM — hiển thị phân tích từ Rule Engine)*\n\n"
-            + (f"**Bữa vừa quét:** `{(last_nutri or {}).get('Calories', 0):.0f} kcal` · `{(last_nutri or {}).get('Protein', 0):.1f}g Protein`\n" if last_nutri else "")
-            + f"**Mục tiêu ngày:** `{user_rda.get('Calories', 0):.0f} kcal` · `{user_rda.get('Protein', 0):.0f}g Protein`\n\n"
-            + f"**Gợi ý thực đơn chuẩn NIN:**\n{sug_lines}"
+            "*(Hiện ZeroGPU Qwen3.5 tạm bận hoặc chưa cấu hình API Key — hiển thị tính toán trực tiếp từ Rule Engine)*\n\n"
+            + (f"**Bữa vừa quét:** `{tot_c:.0f} kcal` · `{tot_p:.1f}g Protein`\n" if last_nutri else "")
+            + calc_line
+            + f"\n**Gợi ý các món tiếp theo trong ngày (CSDL NIN):**\n{sug_lines}"
         )
 
     new_hist.append({"role": "assistant", "content": ans})

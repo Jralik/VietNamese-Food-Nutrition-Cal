@@ -25,6 +25,8 @@ BASE_DIR = Path(__file__).parent
 GENERAL_CSS = (BASE_DIR / "assets" / "css" / "general-style.css").read_text(encoding="utf-8")
 GRADIO_CSS = (BASE_DIR / "assets" / "css" / "gradio-style.css").read_text(encoding="utf-8")
 FULL_CSS = GENERAL_CSS + "\n\n" + GRADIO_CSS
+ARUCO_PDF_PATH = str(BASE_DIR / "assets" / "aruco" / "Online ArUco marker sheet generator.pdf")
+ARUCO_PNG_PATH = str(BASE_DIR / "assets" / "aruco" / "aruco_marker_sheet_30mm.png")
 
 DEFAULT_PROFILE = {
     "full_name": "",
@@ -68,6 +70,9 @@ def build_demo() -> gr.Blocks:
         INITIAL_STATE,
         DEFAULT_PROFILE["note"],
     )
+
+    _init_sugs = hb.build_chat_suggestions(_init_state)
+    _init_state["chat_suggestions"] = list(_init_sugs)
 
     with gr.Blocks(title="FoodDetector · Nhận diện món ăn & Dinh dưỡng", fill_width=True) as demo:
         app_state = gr.State(_init_state)
@@ -227,7 +232,7 @@ def build_demo() -> gr.Blocks:
 
                         gr.HTML(ui.divider_dot("Chọn chế độ quét ảnh"))
 
-                        with gr.Tabs():
+                        with gr.Tabs(elem_classes=["fd-subtabs"]):
                             # ── Chế độ 1: Tải 1 ảnh (tự quét ngay khi tải ảnh lên) ───
                             with gr.Tab("📁 Tải ảnh lên"):
                                 with gr.Accordion("📖 Hướng dẫn: tải ảnh lên", open=False):
@@ -240,7 +245,12 @@ def build_demo() -> gr.Blocks:
 
                                 single_annot_out = gr.Image(label="📸 Ảnh đã nhận diện", interactive=False, height=400)
                                 single_kpi_out = gr.HTML()
-                                single_vis_gallery = gr.Gallery(label="🔬 Phân tích 3D (Phân đoạn · Chiều sâu · Thước đo)", columns=3, height=260)
+                                single_vis_gallery = gr.Gallery(
+                                    label="🔬 Phân tích 3D (Phân đoạn · Chiều sâu · Thước đo)",
+                                    columns=3,
+                                    height="auto",
+                                    elem_classes=["fd-gallery-expanded"],
+                                )
 
                                 with gr.Row():
                                     with gr.Column(scale=1):
@@ -271,9 +281,18 @@ def build_demo() -> gr.Blocks:
                                         "- Tải lên **2–5 ảnh** của **cùng một bữa ăn** (có đặt marker ArUco 30 mm) chụp ở các góc nghiêng khác nhau.\n"
                                         "- Hệ thống gộp **trung vị 0 tham số** và lọc bỏ phát hiện nhiễu đơn góc."
                                     )
-                                mv_files_in = gr.File(label="Chọn 2–5 ảnh từ các góc chụp khác nhau", file_count="multiple", file_types=["image"])
+                                mv_files_in = gr.File(
+                                    label="Chọn 2–12 ảnh từ các góc chụp khác nhau (1–6 ảnh hiện đủ, ≥7 ảnh có thanh trượt gọn)",
+                                    file_count="multiple",
+                                    file_types=["image"],
+                                )
                                 mv_scan_btn = gr.Button("🔍 Phân tích đa góc chụp (Multi-View Median)", variant="primary")
-                                mv_gallery_out = gr.Gallery(label="📸 Ảnh nhận diện theo từng góc chụp", columns=3, height=280)
+                                mv_gallery_out = gr.Gallery(
+                                    label="📸 Ảnh nhận diện theo từng góc chụp",
+                                    columns=3,
+                                    height="auto",
+                                    elem_classes=["fd-gallery-expanded"],
+                                )
                                 mv_kpi_out = gr.HTML()
                                 gr.HTML('<div class="section-title">🍽️ Chi tiết từng món (Trung vị đa góc)</div>')
                                 mv_cons_df = gr.Dataframe(interactive=False, wrap=True)
@@ -295,15 +314,15 @@ def build_demo() -> gr.Blocks:
                             with gr.Column(scale=1):
                                 clear_chat_btn = gr.Button("🗑️ Xóa hội thoại")
 
-                        gr.HTML(ui.chat_empty_hero())
+                        chat_hero_box = gr.HTML(hb.chat_context_banner_html(_init_state))
                         chatbot = gr.Chatbot(label="Hội thoại dinh dưỡng", height=430, elem_classes=["fd-chatbot"])
 
-                        gr.Markdown("**💡 Câu hỏi gợi ý:**")
-                        with gr.Row():
-                            sug_btn_1 = gr.Button("Món phở bò chứa bao nhiêu calo và protein?", elem_classes=["fd-sug-btn"])
-                            sug_btn_2 = gr.Button("Gợi ý thực đơn tăng cơ với các món ăn Việt", elem_classes=["fd-sug-btn"])
-                            sug_btn_3 = gr.Button("Phân tích bữa ăn tôi vừa quét xong & trừ calo ngày", elem_classes=["fd-sug-btn"])
-                            sug_btn_4 = gr.Button("So sánh dinh dưỡng giữa Bún bò Huế và Cơm tấm", elem_classes=["fd-sug-btn"])
+                        gr.Markdown("**💡 Câu hỏi gợi ý (tự động cập nhật theo món vừa quét & mục tiêu ngày):**")
+                        with gr.Row(elem_classes=["fd-sug-row"]):
+                            sug_btn_1 = gr.Button(_init_sugs[0], elem_classes=["fd-sug-btn"])
+                            sug_btn_2 = gr.Button(_init_sugs[1], elem_classes=["fd-sug-btn"])
+                            sug_btn_3 = gr.Button(_init_sugs[2], elem_classes=["fd-sug-btn"])
+                            sug_btn_4 = gr.Button(_init_sugs[3], elem_classes=["fd-sug-btn"])
 
                         with gr.Row():
                             chat_txt = gr.Textbox(
@@ -352,14 +371,54 @@ def build_demo() -> gr.Blocks:
                         """)
 
                     # ══════════════════════════════════════════════════
-                    # TAB 5: HƯỚNG DẪN (CUỐI THANH ĐIỀU HƯỚNG)
+                    # TAB 5: HƯỚNG DẪN (CUỐI THANH ĐIỀU HƯỚNG) + ARUCO MARKER 30MM
                     # ══════════════════════════════════════════════════
                     with gr.Tab("📘 Hướng dẫn"):
                         gr.HTML(ui.section_header(
-                            "📘 Hướng dẫn sử dụng",
-                            "Tóm tắt 4 bước sử dụng và mẹo chụp ảnh nhanh.",
+                            "📘 Hướng dẫn sử dụng & Marker ArUco 30 mm",
+                            "Tóm tắt 4 bước sử dụng, tải tờ Marker ArUco chuẩn A4 và hướng dẫn đặt marker cạnh món ăn để đo khối lượng thực tế.",
                         ))
                         gr.HTML(ui.user_guide_cards())
+
+                        gr.HTML(ui.divider_dot("Tải & đặt Marker ArUco 30 mm cạnh món ăn"))
+                        with gr.Group(elem_classes=["fd-panel"]):
+                            with gr.Row(equal_height=False):
+                                with gr.Column(scale=1):
+                                    gr.Image(
+                                        value=ARUCO_PNG_PATH if Path(ARUCO_PNG_PATH).exists() else None,
+                                        label="Xem trước tờ in Marker ArUco 30 mm (DICT_ARUCO_ORIGINAL · ID 0–10)",
+                                        interactive=False,
+                                        height=360,
+                                        elem_classes=["aruco-sheet-preview"],
+                                    )
+                                    with gr.Row():
+                                        gr.DownloadButton(
+                                            "📥 Tải Tờ Marker In A4 (PDF)",
+                                            value=ARUCO_PDF_PATH if Path(ARUCO_PDF_PATH).exists() else None,
+                                            variant="primary",
+                                        )
+                                        gr.DownloadButton(
+                                            "🖼️ Tải Ảnh Marker (PNG)",
+                                            value=ARUCO_PNG_PATH if Path(ARUCO_PNG_PATH).exists() else None,
+                                            variant="secondary",
+                                        )
+                                with gr.Column(scale=1):
+                                    gr.Markdown(
+                                        "#### 📐 Hướng dẫn sử dụng Marker ArUco 30 mm chuẩn\n"
+                                        "1. **In đúng tỷ lệ 100% (`Actual size / Không phóng to thu nhỏ`) trên giấy A4**: "
+                                        "tờ `Online ArUco marker sheet generator.pdf` gồm 11 thẻ (`ID 0–10`, bộ `DICT_ARUCO_ORIGINAL`). "
+                                        "Mỗi ô vuông đen có cạnh chuẩn **30 mm × 30 mm**.\n"
+                                        "2. **Cắt thẻ chừa nguyên viền trắng tối thiểu 5 mm**: cắt rời 1 ô tùy chọn nhưng **không cắt sát mép đen**; "
+                                        "vùng đệm trắng bao quanh giúp OpenCV nhận đủ 4 góc marker.\n"
+                                        "3. **Đặt marker phẳng trên mặt bàn, sát cạnh tô/đĩa (cách mép tô 2–5 cm)**: "
+                                        "cùng độ cao mặt bàn với đáy tô/đĩa — không kê lên thành tô hoặc dựng nghiêng.\n"
+                                        "4. **Giữ trọn cả marker và toàn bộ món ăn trong khung hình**: "
+                                        "điện thoại nên để góc nghiêng nhẹ **15°–35°** (không chụp sát mép hay thẳng đứng 90° quá cao làm mờ độ sâu).\n"
+                                        "5. **Đủ sáng, không bóng che & không lóa đèn**: tránh đũa, muỗng, bóng tay hoặc ánh đèn chói che mất ô đen marker.\n"
+                                        "6. **Kiểm tra sau khi quét**: nếu mục `Thước đo tỷ lệ (mm/px)` hiện khung xanh khóa 4 góc marker (`aruco_marker`), "
+                                        "hệ thống đã đo được **thể tích 3D & khối lượng (g)** theo kích thước thực tế; nếu bạn chưa có marker, ứng dụng tự quy đổi theo khẩu phần chuẩn NIN."
+                                    )
+
                         gr.HTML(ui.divider_dot("Mẹo chụp ảnh chuẩn"))
                         with gr.Row():
                             with gr.Column(scale=1):
@@ -367,13 +426,13 @@ def build_demo() -> gr.Blocks:
                                     "#### ✅ Nên làm\n"
                                     "- Đặt marker ArUco 30 mm phẳng ngay cạnh tô hoặc đĩa.\n"
                                     "- Chụp đủ sáng, góc nghiêng nhẹ 15°–35° để rõ chiều cao món.\n"
-                                    "- Dùng Đa góc chụp (2–5 ảnh) nếu mâm có nhiều món hoặc tô sâu."
+                                    "- Dùng **Đa góc chụp (2–6 ảnh)** nếu mâm nhiều món hoặc tô sâu để gộp trung vị chính xác hơn."
                                 )
                             with gr.Column(scale=1):
                                 gr.Markdown(
                                     "#### ⚠️ Cần tránh\n"
                                     "- Tránh để bóng tay, đũa muỗng hoặc ánh đèn che mất marker.\n"
-                                    "- Tránh chụp sát mép hoặc thẳng đứng 90° quá cao.\n"
+                                    "- Tránh uốn cong giấy marker hoặc in sai tỷ lệ 100%.\n"
                                     "- Nếu thiếu marker, app tự quy đổi theo khẩu phần chuẩn (chỉ tham khảo)."
                                 )
                         gr.HTML(ui.divider_dot("Giải thích nhanh tùy chọn"))
@@ -396,13 +455,14 @@ def build_demo() -> gr.Blocks:
         )
 
         profile_inputs = [name_in, age_in, sex_in, weight_in, height_in, act_in, goal_in, note_in, app_state]
+        _chat_sync_outputs = [chat_hero_box, sug_btn_1, sug_btn_2, sug_btn_3, sug_btn_4]
         live_outputs = [
             sidebar_box, health_kpi_html, health_bmi_macro_html, health_proj_plot,
-            pdf_callout_html, app_state,
+            pdf_callout_html, app_state, *_chat_sync_outputs,
         ]
         all_profile_outputs = [
             sidebar_box, health_kpi_html, health_bmi_macro_html, health_proj_plot,
-            pdf_callout_html, pdf_download_btn, app_state,
+            pdf_callout_html, pdf_download_btn, app_state, *_chat_sync_outputs,
         ]
 
         # Đồng bộ toàn bộ chỉ số & PDF ngay khi trang tải xong (API /compute_health_dashboard vẫn khả dụng)
@@ -410,7 +470,13 @@ def build_demo() -> gr.Blocks:
             sb_h, kpi_h, bmi_m, pfig, call_h, pdf_p, _, new_st = hb.compute_health_dashboard(
                 full_name, age, sex_label, weight, height, activity_label, goal_label, state, user_note=user_note
             )
-            return sb_h, kpi_h, bmi_m, pfig, call_h, pdf_p, new_st
+            return sb_h, kpi_h, bmi_m, pfig, call_h, pdf_p, new_st, *hb.chat_ui_updates(new_st)
+
+        def _live_health_with_chat(full_name, age, sex_label, weight, height, activity_label, goal_label, user_note, state):
+            sb_h, kpi_h, bmi_m, pfig, call_h, new_st = hb.compute_health_live(
+                full_name, age, sex_label, weight, height, activity_label, goal_label, user_note, state
+            )
+            return sb_h, kpi_h, bmi_m, pfig, call_h, new_st, *hb.chat_ui_updates(new_st)
 
         demo.load(
             fn=_load_health_and_pdf,
@@ -424,7 +490,7 @@ def build_demo() -> gr.Blocks:
         # Tự động cập nhật ngay lập tức khi gõ hoặc đổi lựa chọn (giống hệt Streamlit)
         for _comp in (name_in, age_in, weight_in, height_in, note_in):
             _comp.input(
-                fn=hb.compute_health_live,
+                fn=_live_health_with_chat,
                 inputs=profile_inputs,
                 outputs=live_outputs,
                 queue=False,
@@ -432,7 +498,7 @@ def build_demo() -> gr.Blocks:
                 api_visibility="private",
             )
             _comp.change(
-                fn=hb.compute_health_live,
+                fn=_live_health_with_chat,
                 inputs=profile_inputs,
                 outputs=live_outputs,
                 queue=False,
@@ -450,7 +516,7 @@ def build_demo() -> gr.Blocks:
 
         for _sel in (sex_in, act_in, goal_in):
             _sel.change(
-                fn=hb.compute_health_live,
+                fn=_live_health_with_chat,
                 inputs=profile_inputs,
                 outputs=live_outputs,
                 queue=False,
@@ -470,7 +536,7 @@ def build_demo() -> gr.Blocks:
         _single_outputs = [
             single_annot_out, single_vis_gallery, single_kpi_out,
             single_donut_plot, single_rda_html, single_df_out, single_cards_html,
-            dl_jpg, dl_csv, dl_json, single_advice_md, app_state,
+            dl_jpg, dl_csv, dl_json, single_advice_md, app_state, *_chat_sync_outputs,
         ]
         # Tự động quét ngay khi người dùng tải ảnh lên (giống st.file_uploader ở localhost)
         single_img_in.upload(
@@ -497,23 +563,26 @@ def build_demo() -> gr.Blocks:
         mv_scan_btn.click(
             fn=hb.run_multiview_scan,
             inputs=[mv_files_in, conf_slider, ensemble_chk, seg_radio, llm_choice, app_state],
-            outputs=[mv_gallery_out, mv_kpi_out, mv_cons_df, mv_views_df, mv_json_dl, mv_advice_md, app_state],
+            outputs=[
+                mv_gallery_out, mv_kpi_out, mv_cons_df, mv_views_df, mv_json_dl,
+                mv_advice_md, app_state, *_chat_sync_outputs,
+            ],
         )
 
         chat_send_btn.click(fn=hb.chat_reply, inputs=[chat_txt, chatbot, llm_choice, app_state], outputs=[chatbot, chat_txt])
         chat_txt.submit(fn=hb.chat_reply, inputs=[chat_txt, chatbot, llm_choice, app_state], outputs=[chatbot, chat_txt])
-        clear_chat_btn.click(fn=lambda: ([], ""), outputs=[chatbot, chat_txt])
+        clear_chat_btn.click(fn=lambda st: ([], "", hb.chat_context_banner_html(st)), inputs=[app_state], outputs=[chatbot, chat_txt, chat_hero_box])
 
         for idx, sb in enumerate((sug_btn_1, sug_btn_2, sug_btn_3, sug_btn_4), start=1):
-            prompt_text = str(sb.value)
-
-            def _make_sug_handler(q: str):
+            def _make_sug_handler(sug_idx: int):
                 def _ask(history, llm_sel, state):
+                    sugs = (state or {}).get("chat_suggestions") or hb.build_chat_suggestions(state)
+                    q = sugs[sug_idx] if sug_idx < len(sugs) else sugs[0]
                     return hb.chat_reply(q, history, llm_sel, state)
                 return _ask
 
             sb.click(
-                fn=_make_sug_handler(prompt_text),
+                fn=_make_sug_handler(idx - 1),
                 inputs=[chatbot, llm_choice, app_state],
                 outputs=[chatbot, chat_txt],
                 api_name=f"ask_suggestion_{idx}",
