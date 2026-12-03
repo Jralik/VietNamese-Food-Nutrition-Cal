@@ -585,6 +585,29 @@ td {
     border-color: var(--border) !important;
 }
 
+.fd-chat-toolbar {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 4px 0 6px 0 !important;
+    padding: 0 !important;
+}
+.fd-chat-toolbar > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
+.fd-clear-chat-btn {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 6px 14px !important;
+    font-size: 12.5px !important;
+    border-radius: 10px !important;
+    margin: 0 !important;
+}
+
 .fd-chatbot {
     background: var(--bg-elevated) !important;
     border: 1px solid var(--border) !important;

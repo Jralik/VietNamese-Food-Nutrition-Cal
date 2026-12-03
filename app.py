@@ -306,16 +306,19 @@ def build_demo() -> gr.Blocks:
                     # TAB 3: TƯ VẤN DINH DƯỠNG
                     # ══════════════════════════════════════════════════
                     with gr.Tab("💬 Tư vấn dinh dưỡng"):
-                        with gr.Row(elem_classes=["fd-chat-head-row"]):
-                            with gr.Column(scale=4):
-                                gr.HTML(ui.section_header(
-                                    "💬 Tư vấn Dinh dưỡng",
-                                    "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn món Việt dựa trên bữa ăn vừa quét và thể trạng của bạn.",
-                                ))
-                            with gr.Column(scale=1):
-                                clear_chat_btn = gr.Button("🗑️ Xóa hội thoại")
+                        gr.HTML(ui.section_header(
+                            "💬 Tư vấn Dinh dưỡng",
+                            "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn món Việt dựa trên bữa ăn vừa quét và thể trạng của bạn.",
+                        ))
 
                         chat_hero_box = gr.HTML(hb.chat_context_banner_html(_init_state))
+                        with gr.Row(elem_classes=["fd-chat-toolbar"]):
+                            clear_chat_btn = gr.Button(
+                                "🗑️ Xóa hội thoại",
+                                size="sm",
+                                variant="secondary",
+                                elem_classes=["fd-clear-chat-btn"],
+                            )
                         chatbot = gr.Chatbot(label="Hội thoại dinh dưỡng", height=430, elem_classes=["fd-chatbot"])
 
                         gr.Markdown("**💡 Câu hỏi gợi ý (tự động cập nhật theo món vừa quét & mục tiêu ngày):**")
