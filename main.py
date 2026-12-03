@@ -982,24 +982,26 @@ def render_about_tab():
 def render_guide_tab():
     st.markdown(ui.section_header(
         "📘 Hướng dẫn sử dụng & Marker ArUco 30 mm",
-        "Tóm tắt 4 bước sử dụng, tải tờ Marker ArUco chuẩn A4 và hướng dẫn đặt marker cạnh món ăn."),
+        "Hướng dẫn 4 bước sử dụng, tệp Marker ArUco chuẩn 30 mm (PDF/PNG) và quy tắc chụp ảnh để đo khối lượng thực tế."),
         unsafe_allow_html=True)
 
     st.markdown(ui.user_guide_cards(), unsafe_allow_html=True)
 
-    st.markdown(ui.divider_dot("Tải & đặt Marker ArUco 30 mm cạnh món ăn"), unsafe_allow_html=True)
+    st.markdown(ui.divider_dot("Tài liệu & Hướng dẫn sử dụng Marker ArUco 30 mm"), unsafe_allow_html=True)
     aruco_pdf = Path("assets/aruco/Online ArUco marker sheet generator.pdf")
     aruco_png = Path("assets/aruco/aruco_marker_sheet_30mm.png")
+    aruco_preview = Path("assets/aruco/aruco_preview_grid.png")
     with st.container(border=True):
-        a1, a2 = st.columns([1, 1.2], gap="large")
+        a1, a2 = st.columns([1, 1], gap="large")
         with a1:
-            if aruco_png.exists():
-                st.image(str(aruco_png), caption="Tờ in Marker ArUco 30 mm (DICT_ARUCO_ORIGINAL · ID 0–10)", width="stretch")
+            preview_src = aruco_preview if aruco_preview.exists() else aruco_png
+            if preview_src.exists():
+                st.image(str(preview_src), caption="Mẫu ArUco Marker 30 mm (DICT_ARUCO_ORIGINAL · ID 0–10)", width="stretch")
             dl_c1, dl_c2 = st.columns(2, gap="small")
             with dl_c1:
                 if aruco_pdf.exists():
                     st.download_button(
-                        "📥 Tải Tờ Marker (PDF A4)",
+                        "📥 Tải file Marker (PDF)",
                         data=aruco_pdf.read_bytes(),
                         file_name="Online ArUco marker sheet generator.pdf",
                         mime="application/pdf",
@@ -1010,7 +1012,7 @@ def render_guide_tab():
             with dl_c2:
                 if aruco_png.exists():
                     st.download_button(
-                        "🖼️ Tải Ảnh Marker (PNG)",
+                        "🖼️ Tải ảnh Marker (PNG)",
                         data=aruco_png.read_bytes(),
                         file_name="aruco_marker_sheet_30mm.png",
                         mime="image/png",
@@ -1019,12 +1021,17 @@ def render_guide_tab():
                     )
         with a2:
             st.markdown("""
-#### 📐 Hướng dẫn sử dụng Marker ArUco 30 mm chuẩn
-1. **In đúng tỷ lệ 100% (`Actual size / Không phóng to thu nhỏ`) trên giấy A4**: tờ marker gồm 11 thẻ (`ID 0–10`, bộ `DICT_ARUCO_ORIGINAL`), mỗi ô vuông đen có cạnh đúng **30 mm × 30 mm**.
-2. **Cắt thẻ chừa nguyên viền trắng tối thiểu 5 mm**: không cắt sát mép đen để thuật toán bắt đủ 4 góc marker.
-3. **Đặt marker phẳng trên mặt bàn, sát cạnh tô/đĩa (2–5 cm)**: ngang cùng mặt phẳng bàn với đáy tô/đĩa — không kê lên thành bát hay uốn cong giấy.
-4. **Giữ trọn cả marker lẫn món ăn trong khung hình**: chụp góc nghiêng nhẹ **15°–35°**, đủ sáng, tránh bóng tay, đũa muỗng hay ánh đèn lóa che góc đen.
-5. **Kiểm tra sau khi quét**: khi ảnh `Thước đo tỷ lệ (mm/px)` hiện khung xanh quanh marker (`aruco_marker`), khối lượng (g) và calo đã được hiệu chuẩn theo kích thước thực tế.
+#### 📐 Hướng dẫn sử dụng Marker ArUco 30 mm
+
+1. **In đúng tỷ lệ 100% (`Actual size`)**: tải file PDF hoặc PNG bên cạnh (bộ `DICT_ARUCO_ORIGINAL`, gồm 11 mã `ID 0–10`). Khi in, tắt chế độ tự co giãn (*Fit to page*) để cạnh mỗi ô vuông đen đạt chuẩn **30 mm × 30 mm**.
+
+2. **Giữ viền trắng tối thiểu 5 mm quanh ô mã**: khi cắt thẻ để sử dụng, chừa lại vùng đệm trắng bao quanh khung đen để thuật toán phát hiện chính xác 4 góc.
+
+3. **Đặt marker phẳng ngang mặt bàn, cách mép tô/đĩa 2–5 cm**: đặt cùng mặt phẳng bàn với đáy món ăn; không kê lên thành tô hay làm cong giấy.
+
+4. **Lấy trọn món ăn và marker trong một khung hình**: giữ góc máy nghiêng nhẹ **15°–35°**, đủ sáng, tránh bóng tay, đũa muỗng hay ánh đèn lóa che khuất mã.
+
+5. **Xác nhận hiệu chuẩn sau khi quét**: khi ảnh `Thước đo tỷ lệ (mm/px)` hiện khung xanh khóa 4 góc (`aruco_marker`), thể tích 3D và khối lượng (g) đã được quy đổi theo kích thước thật; nếu chưa có marker, hệ thống ước lượng theo khẩu phần chuẩn NIN.
             """)
 
     st.markdown(ui.divider_dot("Mẹo chụp ảnh chuẩn"), unsafe_allow_html=True)
