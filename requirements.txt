@@ -1,30 +1,24 @@
+gradio==6.14.0
+spaces
+accelerate
+transformers>=4.48.0
+torch
+torchvision
+onnxruntime
+sam2>=1.0
 opencv-python-headless
-streamlit
-google-generativeai
-requests
 pillow
-reportlab
-psutil
 numpy
 pandas
 plotly
+reportlab
+psutil
 dill
-streamlit-webrtc
-av
 scipy
 huggingface_hub
-yt_dlp
-onnxruntime
-pytubefix
-torch
-torchvision
-matplotlib
-seaborn
+requests
 pyyaml
 tqdm
-streamlit_navigation_bar
+safetensors
+google-generativeai
 qdrant-client
-# ── Volume Estimation Pipeline ──
-sam2>=1.0                       # Meta SAM 2.1 for food segmentation
-transformers>=4.40.0            # Depth Anything V2 via HuggingFace
-safetensors                     # for model loading

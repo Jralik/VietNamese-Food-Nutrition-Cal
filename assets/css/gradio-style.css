@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════════════════════
+   FoodDetector AI — Gradio 6 Styling ("Bếp Việt về đêm")
+   Gắn đè lên general-style.css để đồng bộ giao diện tối/hổ phách
+   100% với bản Streamlit trên nhánh main.
+   ═══════════════════════════════════════════════════════════════════ */
+
+body, .gradio-container {
+    background:
+        radial-gradient(ellipse 75% 38% at 50% -6%, rgba(254, 197, 28, 0.085), transparent 65%),
+        radial-gradient(ellipse 45% 30% at 92% 18%, rgba(255, 138, 61, 0.055), transparent 60%),
+        var(--bg) !important;
+    color: var(--text) !important;
+    font-family: var(--font) !important;
+}
+
+.gradio-container {
+    max-width: 1520px !important;
+    margin: 0 auto !important;
+    padding: 70px 18px 28px 18px !important;
+}
+
+/* Ghi đè lại quy tắc ẩn header/footer của general-style.css cho riêng Gradio */
+header, footer {
+    visibility: visible !important;
+}
+footer {
+    opacity: 0.55;
+    font-size: 11px !important;
+}
+
+/* ── Khối Sidebar bên trái ───────────────────────────────────────── */
+.fd-sidebar {
+    background: linear-gradient(180deg, #1A1510 0%, #14100C 100%) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 16px !important;
+    box-shadow: var(--shadow-soft) !important;
+    align-self: flex-start !important;
+}
+.fd-sidebar * {
+    color: var(--text-muted);
+}
+.fd-sidebar strong, .fd-sidebar b {
+    color: var(--text) !important;
+}
+
+/* ── Tabs (Segmented Pill Bar) ────────────────────────────────────── */
+.fd-tabs > .tab-wrapper,
+.fd-tabs div[role="tablist"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    padding: 6px !important;
+    box-shadow: var(--shadow-soft) !important;
+    margin-bottom: 0.75rem !important;
+    border-bottom: none !important;
+}
+
+.fd-tabs button[role="tab"] {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+    padding: 10px 18px !important;
+    border-radius: 11px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    transition: all 0.22s ease !important;
+}
+
+.fd-tabs button[role="tab"]:hover {
+    color: var(--text) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.fd-tabs button[role="tab"].selected,
+.fd-tabs button[role="tab"][aria-selected="true"] {
+    color: #14110C !important;
+    background: var(--gradient-brand) !important;
+    border-color: transparent !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 16px rgba(254, 197, 28, 0.28) !important;
+}
+
+.fd-tabs .tabitem {
+    border: none !important;
+    padding: 6px 2px !important;
+    background: transparent !important;
+}
+
+/* ── Cards / Panels / Accordions ──────────────────────────────────── */
+.fd-panel, .gr-box, .gr-panel, .gr-form {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.024) 0%, var(--bg-elevated) 100%) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+.fd-panel {
+    padding: 16px 18px !important;
+    margin-bottom: 12px !important;
+}
+
+.gr-accordion {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-md) !important;
+}
+.gr-accordion summary, .gr-accordion button.label-wrap {
+    color: var(--text) !important;
+    font-weight: 600 !important;
+}
+
+/* ── Inputs / Selects / Sliders / Radio ───────────────────────────── */
+.gradio-container input,
+.gradio-container textarea,
+.gradio-container select,
+.gradio-container .wrap-inner {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border-color: var(--border-strong) !important;
+    border-radius: 11px !important;
+}
+.gradio-container label > span,
+.gradio-container .block > label > span {
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+}
+.gradio-container input[type="range"] {
+    accent-color: var(--amber) !important;
+}
+.gradio-container input[type="checkbox"]:checked,
+.gradio-container input[type="radio"]:checked {
+    accent-color: var(--amber) !important;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.gradio-container button.primary {
+    background: var(--gradient-brand) !important;
+    color: #14110C !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 5px 16px rgba(254, 197, 28, 0.28) !important;
+    transition: all 0.2s ease !important;
+}
+.gradio-container button.primary:hover {
+    filter: brightness(1.07) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 22px rgba(254, 197, 28, 0.36) !important;
+}
+.gradio-container button.secondary {
+    background: var(--card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease !important;
+}
+.gradio-container button.secondary:hover {
+    border-color: var(--amber-border) !important;
+    color: var(--amber) !important;
+    background: var(--amber-soft) !important;
+}
+
+/* ── Tables / DataFrame / Chatbot ─────────────────────────────────── */
+.gradio-container table {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden !important;
+    width: 100% !important;
+}
+.gradio-container th {
+    background: var(--card-soft) !important;
+    color: var(--amber) !important;
+    font-weight: 700 !important;
+    border-color: var(--border) !important;
+}
+.gradio-container td {
+    color: var(--text-muted) !important;
+    border-color: var(--border) !important;
+}
+
+.fd-chatbot .message.user {
+    background: rgba(254, 197, 28, 0.14) !important;
+    border: 1px solid var(--amber-border) !important;
+    color: var(--text) !important;
+}
+.fd-chatbot .message.bot {
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+}
+.fd-chatbot .message p, .fd-chatbot .message li {
+    color: var(--text) !important;
+}
+
+.fd-sug-btn button {
+    text-align: left !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    padding: 9px 12px !important;
+}

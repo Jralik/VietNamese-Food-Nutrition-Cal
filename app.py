@@ -1,0 +1,350 @@
+"""FoodDetector AI — Phiên bản Gradio / Hugging Face Spaces (ZeroGPU + Qwen3.5).
+
+Giữ đồng bộ giao diện tối/hổ phách và toàn bộ tính năng với main.py (Streamlit):
+- Thanh điều hướng & Sidebar trạng thái BMI / TDEE / Mục tiêu
+- Tab 1: 🧬 Thể trạng + Thước đo BMI + Dự báo 12 tuần + Xuất Phiếu PDF cá nhân
+- Tab 2: 🍜 Quét món ăn (1 ảnh & Đa góc chụp Multi-View Median, Ensemble, MobileSAM/SAM2 + Depth)
+- Tab 3: 💬 Tư vấn dinh dưỡng (Qwen/Qwen3.5-4B trên ZeroGPU hoặc API Cloud / Ollama / Rule Engine)
+- Tab 4: 📖 Về mô hình (Kiến trúc pipeline, VietFood67 68 món, quy trình dữ liệu)
+- Tab 5: 📘 Hướng dẫn sử dụng (4 bước ngang gọn + Mẹo chụp ảnh + Giải thích tùy chọn)
+"""
+
+from pathlib import Path
+import gradio as gr
+
+import hf_backend as hb
+import ui_components as ui
+
+
+BASE_DIR = Path(__file__).parent
+GENERAL_CSS = (BASE_DIR / "assets" / "css" / "general-style.css").read_text(encoding="utf-8")
+GRADIO_CSS = (BASE_DIR / "assets" / "css" / "gradio-style.css").read_text(encoding="utf-8")
+FULL_CSS = GENERAL_CSS + "\n\n" + GRADIO_CSS
+
+DEFAULT_PROFILE = {
+    "full_name": "Hồ Minh Hưng",
+    "age": 25,
+    "sex": "male",
+    "weight": 65.0,
+    "height": 170.0,
+    "activity_factor": 1.55,
+    "goal": "maintain",
+    "note": "",
+}
+_, _DEFAULT_TDEE, _ = hb.calculate_daily_energy_target(DEFAULT_PROFILE)
+DEFAULT_RDA = hb.compute_rda(DEFAULT_PROFILE, _DEFAULT_TDEE)
+INITIAL_STATE = {
+    "user_profile": dict(DEFAULT_PROFILE),
+    "user_rda": dict(DEFAULT_RDA),
+    "last_detected_dishes": None,
+    "last_total_nutrition": None,
+    "last_nutrition_items": None,
+}
+
+
+def build_demo() -> gr.Blocks:
+    with gr.Blocks(title="FoodDetector · Nhận diện món ăn & Dinh dưỡng") as demo:
+        app_state = gr.State(INITIAL_STATE)
+
+        gr.HTML('<div id="top-section"></div>' + ui.navbar())
+
+        with gr.Row(equal_height=False):
+            # ── Sidebar trái (tương đương st.sidebar) ───────────────────
+            with gr.Column(scale=1, min_width=270, elem_classes=["fd-sidebar"]):
+                sidebar_box = gr.HTML(hb.sidebar_html(DEFAULT_PROFILE, DEFAULT_RDA))
+                with gr.Accordion("⚙️ Chế độ AI Tư vấn (Online / Local)", open=False):
+                    llm_choice = gr.Dropdown(
+                        label="Nguồn AI",
+                        choices=[
+                            "Tự động",
+                            "Qwen3.5-4B (ZeroGPU)",
+                            "Hugging Face API",
+                            "Gemini",
+                            "OpenRouter",
+                            "Cerebras",
+                            "Cloudflare",
+                            "Ollama (Local)",
+                            "Rule Engine (Offline)",
+                        ],
+                        value="Tự động",
+                    )
+                    llm_status = gr.HTML(
+                        ui.status_pill(hb.llm_status_text("Tự động"), ok=True)
+                    )
+
+            # ── Nội dung chính bên phải ───────────────────────────────
+            with gr.Column(scale=4):
+                gr.HTML(ui.hero())
+
+                with gr.Tabs(elem_classes=["fd-tabs"]):
+                    # ══════════════════════════════════════════════════
+                    # TAB 1: THỂ TRẠNG
+                    # ══════════════════════════════════════════════════
+                    with gr.Tab("🧬 Thể trạng"):
+                        gr.HTML(ui.section_header(
+                            "🧬 Thể trạng & Mục tiêu dinh dưỡng",
+                            "Nhập thông tin của bạn để tính BMI, TDEE, nhu cầu dinh dưỡng hằng ngày và xuất phiếu PDF cá nhân.",
+                        ))
+                        with gr.Accordion("📘 Mới sử dụng lần đầu? Xem hướng dẫn nhanh 4 bước", open=False):
+                            gr.HTML(ui.quickstart_bar_html())
+                            gr.Markdown("💡 Xem chi tiết cách chụp ảnh với marker ArUco 30 mm ở tab **📘 Hướng dẫn**.")
+
+                        with gr.Group(elem_classes=["fd-panel"]):
+                            with gr.Row():
+                                name_in = gr.Textbox(label="Họ và tên (in trên phiếu PDF)", value="Hồ Minh Hưng", placeholder="Ví dụ: Nguyễn Văn An")
+                                age_in = gr.Number(label="Tuổi", value=25, minimum=10, maximum=100, step=1, precision=0)
+                                sex_in = gr.Radio(label="Giới tính", choices=["Nam", "Nữ"], value="Nam")
+                                weight_in = gr.Number(label="Cân nặng (kg)", value=65.0, minimum=25.0, maximum=250.0, step=0.5)
+                            with gr.Row():
+                                height_in = gr.Number(label="Chiều cao (cm)", value=170.0, minimum=100.0, maximum=230.0, step=0.5)
+                                act_in = gr.Dropdown(label="Mức độ vận động", choices=list(hb.ACTIVITY_MAP.keys()), value="Vận động vừa (3–5 ngày/tuần)")
+                                goal_in = gr.Dropdown(label="Mục tiêu", choices=list(hb.GOAL_MAP.keys()), value="Giữ cân")
+                            update_profile_btn = gr.Button("Cập nhật thể trạng & Tạo phiếu PDF", variant="primary")
+                            profile_status_pill = gr.HTML()
+
+                        health_kpi_html = gr.HTML()
+                        with gr.Row():
+                            with gr.Column(scale=1):
+                                health_bmi_macro_html = gr.HTML()
+                            with gr.Column(scale=1):
+                                gr.HTML('<div class="section-title">📈 Dự báo cân nặng 12 tuần</div>'
+                                        '<div class="section-sub">Nếu duy trì mức thặng hụt/thặng dư calo của mục tiêu hiện tại (±500 kcal/ngày)</div>')
+                                health_proj_plot = gr.Plot()
+
+                        pdf_callout_html = gr.HTML()
+                        pdf_download_btn = gr.DownloadButton("📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)", variant="primary")
+
+                    # ══════════════════════════════════════════════════
+                    # TAB 2: QUÉT MÓN ĂN
+                    # ══════════════════════════════════════════════════
+                    with gr.Tab("🍜 Quét món ăn"):
+                        gr.HTML(ui.section_header(
+                            "🍜 Quét món ăn",
+                            "Tải ảnh món ăn (ảnh đơn hoặc đa góc chụp) từ thiết bị của bạn để nhận diện và phân tích dinh dưỡng.",
+                        ))
+
+                        with gr.Group(elem_classes=["fd-panel"]):
+                            with gr.Row():
+                                with gr.Column(scale=1):
+                                    conf_slider = gr.Slider(label="Ngưỡng tin cậy (%)", minimum=10, maximum=100, value=30, step=1)
+                                    ensemble_chk = gr.Checkbox(label="🤝 Bật Ensemble (YOLOv10b + YOLO26m ONNX)", value=False)
+                                with gr.Column(scale=1):
+                                    seg_radio = gr.Dropdown(
+                                        label="Backend phân đoạn (ước lượng khẩu phần)",
+                                        choices=[
+                                            "MobileSAM — TinyViT box-prompted, nhanh nhất ★ mặc định",
+                                            "SAM2 — Hiera-Small box-prompted",
+                                        ],
+                                        value="MobileSAM — TinyViT box-prompted, nhanh nhất ★ mặc định",
+                                    )
+                                    with gr.Accordion("🚩 Ngưỡng tin cậy & 🚦 Màu dinh dưỡng", open=False):
+                                        gr.Markdown("- **≥ 50%**: chính xác cao, ít báo nhầm.\n- **< 50%**: độ bao phủ cao hơn cho mâm nhiều món nhỏ.")
+                                        gr.HTML(ui.traffic_legend_html())
+
+                        gr.HTML(ui.divider_dot("Chọn chế độ quét ảnh"))
+
+                        with gr.Tabs():
+                            # ── Chế độ 1: Tải 1 ảnh ───────────────────
+                            with gr.Tab("📁 Tải ảnh lên"):
+                                with gr.Accordion("📖 Hướng dẫn: tải ảnh lên", open=False):
+                                    gr.Markdown(
+                                        "- Tải ảnh món ăn từ máy (**PNG/JPG/JPEG**) — đủ sáng, hơi nghiêng **15°–35°**.\n"
+                                        "- Đặt **marker ArUco 30 mm** bên cạnh tô/đĩa để đo khối lượng thực tế (gam); nếu thiếu marker hệ thống dùng **khẩu phần chuẩn**."
+                                    )
+                                single_img_in = gr.Image(label="Chọn ảnh món ăn", type="pil", height=360)
+                                single_scan_btn = gr.Button("🔍 Dự đoán", variant="primary")
+
+                                single_annot_out = gr.Image(label="📸 Ảnh đã nhận diện", interactive=False, height=400)
+                                single_kpi_out = gr.HTML()
+                                single_vis_gallery = gr.Gallery(label="🔬 Phân tích 3D (Phân đoạn · Chiều sâu · Thước đo)", columns=3, height=260)
+
+                                with gr.Row():
+                                    with gr.Column(scale=1):
+                                        gr.HTML('<div class="section-title">🍩 Tỷ lệ macro bữa ăn</div>')
+                                        single_donut_plot = gr.Plot()
+                                    with gr.Column(scale=1):
+                                        gr.HTML('<div class="section-title">🎯 So với nhu cầu hằng ngày</div>')
+                                        single_rda_html = gr.HTML()
+
+                                gr.HTML('<div class="section-title">📋 Bảng dinh dưỡng chi tiết</div>')
+                                single_df_out = gr.Dataframe(interactive=False, wrap=True)
+                                gr.HTML('<div class="section-title">🍽️ Chi tiết từng món & Đèn giao thông</div>')
+                                single_cards_html = gr.HTML()
+
+                                with gr.Row():
+                                    dl_jpg = gr.DownloadButton("📷 Ảnh dự đoán (JPG)")
+                                    dl_csv = gr.DownloadButton("📊 Kết quả dự đoán (CSV)")
+                                    dl_json = gr.DownloadButton("🧾 Dữ liệu đầy đủ (JSON)")
+
+                                single_advice_md = gr.Markdown()
+
+                            # ── Chế độ 2: Đa góc chụp ─────────────────
+                            with gr.Tab("📐 Đa góc chụp (Multi-View)"):
+                                with gr.Accordion("📖 Hướng dẫn: phân tích đa góc chụp (Multi-View Median)", open=False):
+                                    gr.Markdown(
+                                        "- Tải lên **2–5 ảnh** của **cùng một bữa ăn** (có đặt marker ArUco 30 mm) chụp ở các góc nghiêng khác nhau.\n"
+                                        "- Hệ thống gộp **trung vị 0 tham số** và lọc bỏ phát hiện nhiễu đơn góc."
+                                    )
+                                mv_files_in = gr.File(label="Chọn 2–5 ảnh từ các góc chụp khác nhau", file_count="multiple", file_types=["image"])
+                                mv_scan_btn = gr.Button("🔍 Phân tích đa góc chụp (Multi-View Median)", variant="primary")
+                                mv_gallery_out = gr.Gallery(label="📸 Ảnh nhận diện theo từng góc chụp", columns=3, height=280)
+                                mv_kpi_out = gr.HTML()
+                                gr.HTML('<div class="section-title">🍽️ Chi tiết từng món (Trung vị đa góc)</div>')
+                                mv_cons_df = gr.Dataframe(interactive=False, wrap=True)
+                                with gr.Accordion("📊 Đối chiếu chi tiết từng góc chụp", open=False):
+                                    mv_views_df = gr.Dataframe(interactive=False, wrap=True)
+                                mv_json_dl = gr.DownloadButton("🧾 Tải báo cáo Multi-View (JSON)")
+                                mv_advice_md = gr.Markdown()
+
+                    # ══════════════════════════════════════════════════
+                    # TAB 3: TƯ VẤN DINH DƯỠNG
+                    # ══════════════════════════════════════════════════
+                    with gr.Tab("💬 Tư vấn dinh dưỡng"):
+                        with gr.Row():
+                            with gr.Column(scale=4):
+                                gr.HTML(ui.section_header(
+                                    "💬 Tư vấn Dinh dưỡng",
+                                    "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn món Việt dựa trên bữa ăn vừa quét và thể trạng của bạn.",
+                                ))
+                            with gr.Column(scale=1):
+                                clear_chat_btn = gr.Button("🗑️ Xóa hội thoại")
+
+                        gr.HTML(ui.chat_empty_hero())
+                        chatbot = gr.Chatbot(label="Hội thoại dinh dưỡng", height=430, elem_classes=["fd-chatbot"])
+
+                        gr.Markdown("**💡 Câu hỏi gợi ý:**")
+                        with gr.Row():
+                            sug_btn_1 = gr.Button("Món phở bò chứa bao nhiêu calo và protein?", elem_classes=["fd-sug-btn"])
+                            sug_btn_2 = gr.Button("Gợi ý thực đơn tăng cơ với các món ăn Việt", elem_classes=["fd-sug-btn"])
+                            sug_btn_3 = gr.Button("Phân tích bữa ăn tôi vừa quét xong & trừ calo ngày", elem_classes=["fd-sug-btn"])
+                            sug_btn_4 = gr.Button("So sánh dinh dưỡng giữa Bún bò Huế và Cơm tấm", elem_classes=["fd-sug-btn"])
+
+                        with gr.Row():
+                            chat_txt = gr.Textbox(
+                                placeholder="Hỏi tôi bất cứ điều gì về dinh dưỡng món Việt...",
+                                show_label=False,
+                                scale=5,
+                            )
+                            chat_send_btn = gr.Button("Gửi câu hỏi", variant="primary", scale=1)
+
+                    # ══════════════════════════════════════════════════
+                    # TAB 4: VỀ MÔ HÌNH
+                    # ══════════════════════════════════════════════════
+                    with gr.Tab("📖 Về mô hình"):
+                        gr.HTML(ui.section_header(
+                            "📖 Về FoodDetector",
+                            "Hệ thống nhận diện món ăn Việt Nam và phân tích dinh dưỡng tự động.",
+                        ))
+                        gr.HTML("""
+                        <div class="about-callout">
+                            <p><b>🍜 FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
+                            với dữ liệu dinh dưỡng chuẩn quốc gia (Viện Dinh dưỡng — NIN) để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
+                            <p>Phiên bản triển khai trên <b>Hugging Face Spaces (Gradio + ZeroGPU)</b> hỗ trợ trực tiếp <b>Qwen3.5-4B</b>,
+                            cùng cấu hình dự phòng qua HF Inference API / Gemini / OpenRouter / Cerebras / Cloudflare.</p>
+                        </div>
+                        """)
+                        gr.HTML(ui.divider_dot("Kiến trúc xử lý 4 bước"))
+                        gr.HTML(ui.pipeline_steps())
+                        with gr.Accordion("📋 Xem danh sách đầy đủ 68 lớp món ăn (VietFood67)", open=False):
+                            gr.Dataframe(value=hb.about_class_table_df(), interactive=False)
+                        gr.HTML(ui.divider_dot("Quy trình xây dựng dữ liệu"))
+                        gr.HTML("""
+                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;">
+                            <div class="info-card">
+                                <div class="info-card-title">🔍 Thu thập dữ liệu</div>
+                                <p>Ảnh đa dạng góc chụp từ Google, Facebook, ShopeeFood, khung hình trích xuất từ YouTube/Shorts và ảnh chụp thực tế.</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-title">✍️ Gán nhãn dữ liệu</div>
+                                <p>Gán nhãn bounding box trên Roboflow, kết hợp huấn luyện trước YOLOv10m, Auto Label và rà soát thủ công.</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-title">⚙️ Tăng cường dữ liệu</div>
+                                <p>Áp dụng cắt bbox (zoom 5–20%), lật dọc, chỉnh sáng (±15%) và Mosaic, nâng quy mô lên 123,644 ảnh huấn luyện.</p>
+                            </div>
+                        </div>
+                        """)
+
+                    # ══════════════════════════════════════════════════
+                    # TAB 5: HƯỚNG DẪN (CUỐI THANH ĐIỀU HƯỚNG)
+                    # ══════════════════════════════════════════════════
+                    with gr.Tab("📘 Hướng dẫn"):
+                        gr.HTML(ui.section_header(
+                            "📘 Hướng dẫn sử dụng",
+                            "Tóm tắt 4 bước sử dụng và mẹo chụp ảnh nhanh.",
+                        ))
+                        gr.HTML(ui.user_guide_cards())
+                        gr.HTML(ui.divider_dot("Mẹo chụp ảnh chuẩn"))
+                        with gr.Row():
+                            with gr.Column(scale=1):
+                                gr.Markdown(
+                                    "#### ✅ Nên làm\n"
+                                    "- Đặt marker ArUco 30 mm phẳng ngay cạnh tô hoặc đĩa.\n"
+                                    "- Chụp đủ sáng, góc nghiêng nhẹ 15°–35° để rõ chiều cao món.\n"
+                                    "- Dùng Đa góc chụp (2–5 ảnh) nếu mâm có nhiều món hoặc tô sâu."
+                                )
+                            with gr.Column(scale=1):
+                                gr.Markdown(
+                                    "#### ⚠️ Cần tránh\n"
+                                    "- Tránh để bóng tay, đũa muỗng hoặc ánh đèn che mất marker.\n"
+                                    "- Tránh chụp sát mép hoặc thẳng đứng 90° quá cao.\n"
+                                    "- Nếu thiếu marker, app tự quy đổi theo khẩu phần chuẩn (chỉ tham khảo)."
+                                )
+                        gr.HTML(ui.divider_dot("Giải thích nhanh tùy chọn"))
+                        gr.Markdown(
+                            "| Tùy chọn | Ý nghĩa ngắn gọn |\n"
+                            "|---|---|\n"
+                            "| **Thông tin thể trạng** | Tính BMI, TDEE, nhu cầu dinh dưỡng ngày và xuất Phiếu PDF |\n"
+                            "| **Ngưỡng tin cậy** | Mặc định 30%; tăng lên ≥ 50% khi muốn lọc bớt nhiễu |\n"
+                            "| **MobileSAM / SAM2** | Mặc định MobileSAM (nhanh nhất); SAM2 phân đoạn chi tiết hơn |\n"
+                            "| **Ensemble** | Kết hợp 2 model YOLO giúp nhận diện ổn định hơn ở mâm nhiều món |"
+                        )
+
+        # ── Event Wiring ───────────────────────────────────────────────
+        llm_choice.change(
+            fn=lambda ch: ui.status_pill(hb.llm_status_text(ch), ok=True),
+            inputs=[llm_choice],
+            outputs=[llm_status],
+        )
+
+        profile_inputs = [name_in, age_in, sex_in, weight_in, height_in, act_in, goal_in, app_state]
+        profile_outputs = [
+            sidebar_box, health_kpi_html, health_bmi_macro_html, health_proj_plot,
+            pdf_callout_html, pdf_download_btn, profile_status_pill, app_state,
+        ]
+        update_profile_btn.click(fn=hb.compute_health_dashboard, inputs=profile_inputs, outputs=profile_outputs)
+        demo.load(fn=hb.compute_health_dashboard, inputs=profile_inputs, outputs=profile_outputs)
+
+        single_scan_btn.click(
+            fn=hb.run_single_scan,
+            inputs=[single_img_in, conf_slider, ensemble_chk, seg_radio, llm_choice, app_state],
+            outputs=[
+                single_annot_out, single_vis_gallery, single_kpi_out,
+                single_donut_plot, single_rda_html, single_df_out, single_cards_html,
+                dl_jpg, dl_csv, dl_json, single_advice_md, app_state,
+            ],
+        )
+
+        mv_scan_btn.click(
+            fn=hb.run_multiview_scan,
+            inputs=[mv_files_in, conf_slider, ensemble_chk, seg_radio, llm_choice, app_state],
+            outputs=[mv_gallery_out, mv_kpi_out, mv_cons_df, mv_views_df, mv_json_dl, mv_advice_md, app_state],
+        )
+
+        chat_send_btn.click(fn=hb.chat_reply, inputs=[chat_txt, chatbot, llm_choice, app_state], outputs=[chatbot, chat_txt])
+        chat_txt.submit(fn=hb.chat_reply, inputs=[chat_txt, chatbot, llm_choice, app_state], outputs=[chatbot, chat_txt])
+        clear_chat_btn.click(fn=lambda: ([], ""), outputs=[chatbot, chat_txt])
+
+        for sb in (sug_btn_1, sug_btn_2, sug_btn_3, sug_btn_4):
+            sb.click(fn=hb.chat_reply, inputs=[sb, chatbot, llm_choice, app_state], outputs=[chatbot, chat_txt])
+
+    return demo
+
+
+if __name__ == "__main__":
+    app = build_demo()
+    app.launch(
+        css=FULL_CSS,
+        theme=gr.themes.Base(primary_hue="amber", neutral_hue="stone"),
+        ssr_mode=False,
+    )

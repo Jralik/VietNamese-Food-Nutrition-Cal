@@ -8,7 +8,10 @@ import base64
 from pathlib import Path
 
 import plotly.graph_objects as go
-import streamlit as st
+try:
+    import streamlit as st
+except ImportError:
+    st = None
 
 ASSET_DIR = Path(__file__).parent / "assets"
 CSS_PATH = ASSET_DIR / "css" / "general-style.css"
@@ -25,8 +28,19 @@ MEDICAL_DISCLAIMER = (
 )
 
 
+def medical_disclaimer_html(context: str = "") -> str:
+    """HTML cảnh báo y tế dùng chung cho Gradio/Streamlit."""
+    prefix = f"<b>{context}</b> · " if context else ""
+    return (
+        f'<div class="sidebar-warn" style="margin-top:0.5rem;">'
+        f'{prefix}{MEDICAL_DISCLAIMER}</div>'
+    )
+
+
 def render_medical_disclaimer(context: str = ""):
     """Cảnh báo y tế cố định — hiển thị ở sidebar và dưới các vùng kết quả."""
+    if st is None:
+        return
     prefix = f"**{context}** · " if context else ""
     st.caption(f"{prefix}{MEDICAL_DISCLAIMER}")
 
@@ -533,19 +547,27 @@ def no_food_alert():
     """)
 
 
-def traffic_legend(expander):
-    """Nội dung expander giải thích hệ thống màu giao thông."""
+def traffic_legend_html() -> str:
+    """HTML giải thích hệ thống màu giao thông dùng chung."""
     img_b64 = img_to_base64(IMG_DIR / "nutrition-table.png")
-    expander.markdown(f"""
+    return _compact(f"""
+<div>
 <img class="legend-img" src="data:image/png;base64,{img_b64}">
 <ul class="legend-list">
     <li><strong class="legend-color-chip" style="background: var(--green-nu);">Xanh (Thấp)</strong> — rất lành mạnh, thoải mái thưởng thức.</li>
     <li><strong class="legend-color-chip" style="background: var(--yellow-nu);">Vàng (Vừa)</strong> — ăn điều độ hoặc kết hợp với lựa chọn lành mạnh hơn.</li>
     <li><strong class="legend-color-chip" style="background: var(--red-nu);">Đỏ (Cao)</strong> — nên hạn chế và tìm lựa chọn thay thế lành mạnh hơn.</li>
 </ul>
-<p>Giá trị dinh dưỡng chỉ mang tính tham khảo. Xem thêm: <a href="https://www.nutricalc.co.uk/case-study/case-study-uk-traffic-light-front-of-pack-colour-thresholds/">NutriCalc</a>,
-<a href="https://heas.health.vic.gov.au/resources/government-guidelines/traffic-light-system/">Healthy Eating Advisory Service</a></p>
-""", unsafe_allow_html=True)
+<p style="font-size:12px;color:var(--text-muted);">Giá trị dinh dưỡng chỉ mang tính tham khảo. Xem thêm:
+<a href="https://www.nutricalc.co.uk/case-study/case-study-uk-traffic-light-front-of-pack-colour-thresholds/" target="_blank">NutriCalc</a>,
+<a href="https://heas.health.vic.gov.au/resources/government-guidelines/traffic-light-system/" target="_blank">Healthy Eating Advisory Service</a></p>
+</div>
+""")
+
+
+def traffic_legend(expander):
+    """Nội dung expander giải thích hệ thống màu giao thông."""
+    expander.markdown(traffic_legend_html(), unsafe_allow_html=True)
 
 
 def quickstart_bar_html() -> str:
