@@ -212,7 +212,9 @@ class FoodVolumePipeline:
 
         import gc
         import torch
-        if torch.cuda.is_available():
+        _seg_cuda = str(getattr(self.segmenter, "device", "cpu")).startswith("cuda")
+        _dep_cuda = str(getattr(self.depth_estimator, "device", "cpu")).startswith("cuda")
+        if _seg_cuda and torch.cuda.is_available():
             torch.cuda.empty_cache()
         gc.collect()
 
@@ -220,7 +222,7 @@ class FoodVolumePipeline:
         logger.info("Step 3: Depth Anything V2...")
         depth_result = self.depth_estimator.estimate(image_rgb)
 
-        if torch.cuda.is_available():
+        if _dep_cuda and torch.cuda.is_available():
             torch.cuda.empty_cache()
         gc.collect()
 

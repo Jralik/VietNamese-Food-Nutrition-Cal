@@ -196,7 +196,7 @@ class DepthEstimator:
 
         logger.info(f"Loading Depth Anything V2 from HuggingFace: {model_id}")
         import gc
-        if torch.cuda.is_available():
+        if self.device == "cuda" and torch.cuda.is_available():
             torch.cuda.empty_cache()
         gc.collect()
 
@@ -342,7 +342,7 @@ class DepthEstimator:
             # Metric model output is in meters → convert to mm in-place
             depth_map *= 1000.0
 
-        if torch.cuda.is_available():
+        if self.device == "cuda" and torch.cuda.is_available():
             torch.cuda.empty_cache()
 
         return depth_map.astype(np.float32, copy=False)

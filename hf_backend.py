@@ -55,9 +55,10 @@ from nutrition_rule_engine import (
 from report_pdf import generate_health_profile_pdf
 
 IS_ZEROGPU = os.environ.get("SPACES_ZERO_GPU", "").strip().lower() in ("1", "true", "yes")
+_ENV_QWEN = os.environ.get("ENABLE_QWEN_ZEROGPU", "").strip().lower()
 ENABLE_QWEN_ZEROGPU = (
-    os.environ.get("ENABLE_QWEN_ZEROGPU", "").strip().lower() in ("1", "true", "yes")
-    or IS_ZEROGPU
+    _ENV_QWEN in ("1", "true", "yes")
+    or (IS_ZEROGPU and _ENV_QWEN not in ("0", "false", "no"))
 )
 
 
@@ -244,13 +245,24 @@ def get_yolo_v10():
         return _MODELS_CACHE["v10"]
 
 
+def _vision_device() -> str:
+    """Trên ZeroGPU Space giữ các model thị giác (YOLO/MobileSAM/Depth) chạy CPU ổn định,
+    không khởi tạo CUDA context ở process chính và không tiêu tốn quota ZeroGPU."""
+    if IS_ZEROGPU:
+        return "cpu"
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
 def get_yolo_v26_onnx():
     with _MODEL_LOCK:
         if "v26" not in _MODELS_CACHE:
             p_onnx = _resolve_model_weight("./model/yolov26/best.onnx", "best.onnx")
             if os.path.exists(p_onnx):
                 try:
-                    _MODELS_CACHE["v26"] = YOLO(p_onnx, task="detect")
+                    m26 = YOLO(p_onnx, task="detect")
+                    if hasattr(m26, "overrides") and isinstance(m26.overrides, dict):
+                        m26.overrides["device"] = "cpu"
+                    _MODELS_CACHE["v26"] = m26
                 except Exception as e:
                     print(f"[Ensemble] Không nạp được YOLO26m ONNX: {e}")
                     _MODELS_CACHE["v26"] = None
@@ -261,7 +273,7 @@ def get_yolo_v26_onnx():
 
 def _get_volume_pipeline(backend: str):
     """Tạo hoặc tái sử dụng FoodVolumePipeline theo device hiện hành (an toàn đa luồng)."""
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = _vision_device()
     key = f"vol_{backend}_{device}"
     with _MODEL_LOCK:
         if key not in _MODELS_CACHE:
@@ -280,7 +292,7 @@ def _get_volume_pipeline(backend: str):
 
 
 def _warmup_worker() -> None:
-    """Tải trước weights lên RAM/cache đĩa (CPU-only, không chạm CUDA ngoài @spaces.GPU)."""
+    """Tải sẵn toàn bộ model thị giác (YOLO + MobileSAM + Depth) vào RAM (CPU-only)."""
     t_start = time.time()
     steps = [
         ("v10", lambda: get_yolo_v10()),
@@ -294,22 +306,12 @@ def _warmup_worker() -> None:
             _WARMUP_STATUS[name] = f"error: {e}"
 
     try:
-        from depth_estimation import DepthEstimator
-
-        DepthEstimator(device="cpu")._load_model()
-        _WARMUP_STATUS["depth"] = "cached"
+        pipe = _get_volume_pipeline("mobilesam")
+        pipe._depth_estimator._load_model()
+        _WARMUP_STATUS["depth"] = "ready" if pipe._depth_estimator.is_available else "unavailable"
+        _WARMUP_STATUS["mobilesam"] = "ready" if pipe._segmenter.is_available else "unavailable"
     except Exception as e:
         _WARMUP_STATUS["depth"] = f"lazy ({e})"
-
-    try:
-        from food_segmentation import MobileSAMSegmenter
-
-        msam = MobileSAMSegmenter(device="cpu")
-        if msam.is_available:
-            _WARMUP_STATUS["mobilesam"] = "cached"
-        else:
-            _WARMUP_STATUS["mobilesam"] = "missing"
-    except Exception as e:
         _WARMUP_STATUS["mobilesam"] = f"lazy ({e})"
 
     _WARMUP_STATUS["qwen"] = "ready" if _QWEN_CACHE.get("model") is not None else "fallback"
@@ -836,12 +838,15 @@ def predict_with_ensemble(model_v10, pil_image, conf, model_v26=None, imgsz=640)
 
 
 def _run_detector(pil_img: Image.Image, conf: float, use_ensemble: bool):
+    v_dev = _vision_device()
     m10 = get_yolo_v10()
     if hasattr(m10, "overrides") and isinstance(m10.overrides, dict):
-        m10.overrides["device"] = "cuda" if torch.cuda.is_available() else "cpu"
+        m10.overrides["device"] = v_dev
     if use_ensemble:
         m26 = get_yolo_v26_onnx()
         if m26 is not None:
+            if hasattr(m26, "overrides") and isinstance(m26.overrides, dict):
+                m26.overrides["device"] = "cpu"
             return predict_with_ensemble(m10, pil_img, conf, model_v26=m26)
     return predict_with_dual_preresize(m10, pil_img, conf)
 
@@ -1064,12 +1069,6 @@ def _single_scan_core_impl(pil_img: Image.Image, conf: float, use_ensemble: bool
     return vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err
 
 
-@_gpu_decorator(duration=20)
-def _single_scan_gpu_core(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
-    """Hàm tính toán 1 ảnh được bọc bởi @spaces.GPU cho ZeroGPU."""
-    return _single_scan_core_impl(pil_img, conf, use_ensemble, seg_backend)
-
-
 def clear_single_scan(state: Dict[str, Any]):
     """Xóa sạch kết quả khi người dùng gỡ ảnh đã tải lên."""
     return (
@@ -1116,17 +1115,9 @@ def run_single_scan(
 
     conf = float(conf_pct) / 100.0
     backend_key = "sam2" if "SAM2" in seg_backend else "mobilesam"
-    used_cpu_fallback = False
-    try:
-        vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err = _single_scan_gpu_core(
-            pil_img, conf, use_ensemble, backend_key
-        )
-    except Exception as gpu_err:
-        print(f"[SingleScan] ZeroGPU fallback sang CPU: {gpu_err}")
-        used_cpu_fallback = True
-        vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err = _single_scan_core_impl(
-            pil_img, conf, use_ensemble, "mobilesam"
-        )
+    vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err = _single_scan_core_impl(
+        pil_img, conf, use_ensemble, backend_key
+    )
     boxes = detected[0].boxes
 
     if boxes is None or len(boxes) == 0:
@@ -1288,14 +1279,13 @@ def run_single_scan(
         for e in active_entries
     ]
 
-    if used_cpu_fallback:
-        status_html = (
-            "<div class='volume-status-note'>⚙️ Đã xử lý tự động trên <b>CPU dự phòng</b> "
-            "(ZeroGPU tạm đạt giới hạn miễn phí).</div>" + status_html
-        )
-
+    eff_llm = resolve_llm_backend(llm_choice)
     fast_advice = _rule_engine_meal_summary(count_dict, total_nutrition, new_state)
-    use_ai_summary = resolve_llm_backend(llm_choice) != "Rule Engine (Offline)" and bool(count_dict)
+    use_ai_summary = (
+        bool(count_dict)
+        and eff_llm != "Rule Engine (Offline)"
+        and (llm_choice == "Qwen3.5-4B (ZeroGPU)" or eff_llm != "Qwen3.5-4B (ZeroGPU)")
+    )
     pending_advice = (
         fast_advice + "\n\n---\n⏳ *Đang tạo nhận xét chuyên sâu từ AI...*"
         if use_ai_summary
@@ -1390,11 +1380,6 @@ def _multiview_core_impl(images_with_names: List[Tuple[str, Image.Image]], conf:
     return records
 
 
-@_gpu_decorator(duration=30)
-def _multiview_scan_gpu_core(images_with_names: List[Tuple[str, Image.Image]], conf: float, use_ensemble: bool, backend_key: str):
-    return _multiview_core_impl(images_with_names, conf, use_ensemble, backend_key)
-
-
 def run_multiview_scan(
     file_objs,
     conf_pct: float,
@@ -1442,14 +1427,8 @@ def run_multiview_scan(
 
     backend_key = "sam2" if "SAM2" in seg_backend else "mobilesam"
     conf_val = float(conf_pct) / 100.0
-    used_cpu_fallback = False
     t0 = time.time()
-    try:
-        records = _multiview_scan_gpu_core(imgs_named, conf_val, use_ensemble, backend_key)
-    except Exception as gpu_err:
-        print(f"[MultiView] ZeroGPU fallback sang CPU: {gpu_err}")
-        used_cpu_fallback = True
-        records = _multiview_core_impl(imgs_named, conf_val, use_ensemble, "mobilesam")
+    records = _multiview_core_impl(imgs_named, conf_val, use_ensemble, backend_key)
     elapsed = round(time.time() - t0, 2)
 
     n_views = len(records)
@@ -1496,15 +1475,8 @@ def run_multiview_scan(
             "_raw_nutrition": item_n,
         })
 
-    cpu_banner = (
-        "<div class='volume-status-note'>⚙️ Đã xử lý tự động trên <b>CPU dự phòng</b> "
-        "(ZeroGPU tạm đạt giới hạn miễn phí).</div>"
-        if used_cpu_fallback
-        else ""
-    )
     kpi_html = (
-        cpu_banner
-        + f"<div class='volume-status-note'>✅ Hoàn tất <b>Multi-View Median ({n_views} góc)</b> · "
+        f"<div class='volume-status-note'>✅ Hoàn tất <b>Multi-View Median ({n_views} góc)</b> · "
         f"Thời gian: <b>{elapsed:.1f}s</b>"
         + (f" · Đã lọc nhiễu đơn góc: {', '.join(outliers)}" if outliers else "")
         + "</div>"
@@ -1542,8 +1514,13 @@ def run_multiview_scan(
         for it in cons_items
     ]
 
+    eff_llm = resolve_llm_backend(llm_choice)
     fast_advice = _rule_engine_meal_summary(count_dict, tot_nutr, new_state)
-    use_ai_summary = resolve_llm_backend(llm_choice) != "Rule Engine (Offline)" and bool(cons_items)
+    use_ai_summary = (
+        bool(cons_items)
+        and eff_llm != "Rule Engine (Offline)"
+        and (llm_choice == "Qwen3.5-4B (ZeroGPU)" or eff_llm != "Qwen3.5-4B (ZeroGPU)")
+    )
     pending_advice = (
         fast_advice + "\n\n---\n⏳ *Đang tạo nhận xét chuyên sâu từ AI...*"
         if use_ai_summary
@@ -1558,8 +1535,8 @@ def run_multiview_scan(
 
 
 # ── LLM Dispatch (ZeroGPU Qwen3.5 -> API -> Ollama -> Rule Engine) ───
-@_gpu_decorator(duration=25)
-def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 240) -> str:
+@_gpu_decorator(duration=18)
+def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 220) -> str:
     processor = _QWEN_CACHE.get("processor")
     model = _QWEN_CACHE.get("model")
     if processor is None or model is None:
@@ -1693,7 +1670,8 @@ def _rule_engine_meal_summary(count_dict: Dict[str, int], total_nutrition: Dict[
         f"`Protein {total_nutrition.get('Protein', 0):.1f}g` | "
         f"`Carb {total_nutrition.get('Carbs', 0):.1f}g` | `Béo {total_nutrition.get('Fat', 0):.1f}g`\n"
         + (f"- **Còn lại trong ngày:** `{rem.get('remaining_kcal', 0):.0f} kcal` · thiếu `{rem.get('remaining_protein_g', 0):.1f}g` Protein\n" if rem else "")
-        + (f"\n**Gợi ý bữa tiếp theo (CSDL NIN):**\n{cand_md}" if cand_md else "")
+        + (f"\n**Gợi ý bữa tiếp theo (CSDL NIN):**\n{cand_md}\n" if cand_md else "")
+        + "\n💡 *Sang tab **💬 Tư vấn dinh dưỡng** để trò chuyện sâu hơn với **Qwen3.5-4B** về bữa ăn vừa quét.*"
     )
 
 
