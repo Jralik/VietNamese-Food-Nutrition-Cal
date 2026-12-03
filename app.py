@@ -48,14 +48,14 @@ INITIAL_STATE = {
 
 
 def build_demo() -> gr.Blocks:
-    with gr.Blocks(title="FoodDetector · Nhận diện món ăn & Dinh dưỡng") as demo:
+    with gr.Blocks(title="FoodDetector · Nhận diện món ăn & Dinh dưỡng", fill_width=True) as demo:
         app_state = gr.State(INITIAL_STATE)
 
         gr.HTML('<div id="top-section"></div>' + ui.navbar())
 
         with gr.Row(equal_height=False):
             # ── Sidebar trái (tương đương st.sidebar) ───────────────────
-            with gr.Column(scale=1, min_width=270, elem_classes=["fd-sidebar"]):
+            with gr.Column(scale=1, min_width=260, elem_classes=["fd-sidebar"]):
                 sidebar_box = gr.HTML(hb.sidebar_html(DEFAULT_PROFILE, DEFAULT_RDA))
                 with gr.Accordion("⚙️ Chế độ AI Tư vấn (Online / Local)", open=False):
                     llm_choice = gr.Dropdown(
@@ -78,7 +78,7 @@ def build_demo() -> gr.Blocks:
                     )
 
             # ── Nội dung chính bên phải ───────────────────────────────
-            with gr.Column(scale=4):
+            with gr.Column(scale=5):
                 gr.HTML(ui.hero())
 
                 with gr.Tabs(elem_classes=["fd-tabs"]):
@@ -346,10 +346,105 @@ def build_demo() -> gr.Blocks:
     return demo
 
 
+DARK_HEAD_HTML = """
+<meta name="color-scheme" content="dark">
+<script>
+(function () {
+    var applyDark = function () {
+        document.documentElement.classList.add("dark");
+        if (document.body) {
+            document.body.classList.add("dark");
+        }
+    };
+    applyDark();
+    document.addEventListener("DOMContentLoaded", applyDark);
+})();
+</script>
+"""
+
+
+def build_theme() -> gr.themes.Base:
+    return gr.themes.Base(primary_hue="amber", neutral_hue="stone").set(
+        body_background_fill="#110E0A",
+        body_background_fill_dark="#110E0A",
+        body_text_color="#FAF5EE",
+        body_text_color_dark="#FAF5EE",
+        body_text_color_subdued="#B8AC9B",
+        body_text_color_subdued_dark="#B8AC9B",
+        background_fill_primary="#110E0A",
+        background_fill_primary_dark="#110E0A",
+        background_fill_secondary="#18140F",
+        background_fill_secondary_dark="#18140F",
+        block_background_fill="#18140F",
+        block_background_fill_dark="#18140F",
+        block_border_color="rgba(255, 245, 230, 0.08)",
+        block_border_color_dark="rgba(255, 245, 230, 0.08)",
+        block_label_background_fill="#1F1A14",
+        block_label_background_fill_dark="#1F1A14",
+        block_label_text_color="#B8AC9B",
+        block_label_text_color_dark="#B8AC9B",
+        block_title_text_color="#FAF5EE",
+        block_title_text_color_dark="#FAF5EE",
+        panel_background_fill="#18140F",
+        panel_background_fill_dark="#18140F",
+        panel_border_color="rgba(255, 245, 230, 0.08)",
+        panel_border_color_dark="rgba(255, 245, 230, 0.08)",
+        input_background_fill="#1F1A14",
+        input_background_fill_dark="#1F1A14",
+        input_background_fill_focus="#262018",
+        input_background_fill_focus_dark="#262018",
+        input_background_fill_hover="#262018",
+        input_background_fill_hover_dark="#262018",
+        input_border_color="rgba(255, 245, 230, 0.14)",
+        input_border_color_dark="rgba(255, 245, 230, 0.14)",
+        input_border_color_focus="#FEC51C",
+        input_border_color_focus_dark="#FEC51C",
+        input_placeholder_color="#7D7264",
+        input_placeholder_color_dark="#7D7264",
+        checkbox_background_color="#1F1A14",
+        checkbox_background_color_dark="#1F1A14",
+        checkbox_background_color_selected="#FEC51C",
+        checkbox_background_color_selected_dark="#FEC51C",
+        checkbox_label_background_fill="#1F1A14",
+        checkbox_label_background_fill_dark="#1F1A14",
+        checkbox_label_background_fill_hover="#262018",
+        checkbox_label_background_fill_hover_dark="#262018",
+        checkbox_label_background_fill_selected="rgba(254, 197, 28, 0.14)",
+        checkbox_label_background_fill_selected_dark="rgba(254, 197, 28, 0.14)",
+        checkbox_label_text_color="#FAF5EE",
+        checkbox_label_text_color_dark="#FAF5EE",
+        checkbox_label_text_color_selected="#FEC51C",
+        checkbox_label_text_color_selected_dark="#FEC51C",
+        color_accent="#FEC51C",
+        color_accent_soft="rgba(254, 197, 28, 0.14)",
+        color_accent_soft_dark="rgba(254, 197, 28, 0.14)",
+        slider_color="#FEC51C",
+        slider_color_dark="#FEC51C",
+        table_even_background_fill="#18140F",
+        table_even_background_fill_dark="#18140F",
+        table_odd_background_fill="#1F1A14",
+        table_odd_background_fill_dark="#1F1A14",
+        table_border_color="rgba(255, 245, 230, 0.08)",
+        table_border_color_dark="rgba(255, 245, 230, 0.08)",
+        table_text_color="#FAF5EE",
+        table_text_color_dark="#FAF5EE",
+        button_primary_background_fill="linear-gradient(135deg, #FEC51C 0%, #FF8A3D 100%)",
+        button_primary_background_fill_dark="linear-gradient(135deg, #FEC51C 0%, #FF8A3D 100%)",
+        button_primary_text_color="#14110C",
+        button_primary_text_color_dark="#14110C",
+        button_secondary_background_fill="#1F1A14",
+        button_secondary_background_fill_dark="#1F1A14",
+        button_secondary_text_color="#FAF5EE",
+        button_secondary_text_color_dark="#FAF5EE",
+    )
+
+
 if __name__ == "__main__":
+    hb.start_background_warmup()
     app = build_demo()
     app.launch(
         css=FULL_CSS,
-        theme=gr.themes.Base(primary_hue="amber", neutral_hue="stone"),
+        theme=build_theme(),
+        head=DARK_HEAD_HTML,
         ssr_mode=False,
     )

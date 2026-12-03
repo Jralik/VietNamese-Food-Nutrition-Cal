@@ -329,10 +329,10 @@ def macro_target_panel(rda, calories_target):
 def _dark_layout(fig, height=300, legend=False):
     fig.update_layout(
         template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="#18140F",
+        plot_bgcolor="#1F1A14",
         font=dict(family="Be Vietnam Pro, Segoe UI, sans-serif", color="#B3A795", size=12),
-        margin=dict(l=10, r=10, t=28 if legend else 10, b=10),
+        margin=dict(l=14, r=14, t=34 if legend else 14, b=14),
         height=height,
         showlegend=legend,
     )

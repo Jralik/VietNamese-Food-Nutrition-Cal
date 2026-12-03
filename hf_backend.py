@@ -27,6 +27,7 @@ import io
 import json
 import re
 import tempfile
+import threading
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -200,7 +201,11 @@ COMPOSITE_DISH_INGREDIENTS = {
 _CALIBRATED_SCALE_SOURCES = ("aruco_marker", "checkerboard")
 
 
-# ── Lazy Model Caches ─────────────────────────────────────────────────
+# ── Lazy Model Caches & Warmup ────────────────────────────────────────
+_MODEL_LOCK = threading.RLock()
+_WARMUP_LOCK = threading.Lock()
+_WARMUP_STARTED = False
+_WARMUP_STATUS: Dict[str, str] = {}
 _MODELS_CACHE: Dict[str, Any] = {}
 _QWEN_CACHE: Dict[str, Any] = {}
 
@@ -221,54 +226,104 @@ def _resolve_model_weight(local_path: str, hf_filename: str) -> str:
 
 
 def get_yolo_v10():
-    if "v10" not in _MODELS_CACHE:
-        p_pt = _resolve_model_weight(
-            "./model/yolov10/YOLOv10b_VietFood67_SGD_new_bigger.pt",
-            "YOLOv10b_VietFood67_SGD_new_bigger.pt",
-        )
-        p_onnx = _resolve_model_weight("./model/yolov26/best.onnx", "best.onnx")
-        if os.path.exists(p_pt):
-            m = YOLO(p_pt)
-            m.overrides["device"] = "cpu"
-            _MODELS_CACHE["v10"] = m
-        elif os.path.exists(p_onnx):
-            _MODELS_CACHE["v10"] = YOLO(p_onnx, task="detect")
-        else:
-            raise FileNotFoundError(f"Không tìm thấy model tại '{p_pt}' hoặc '{p_onnx}'")
-    return _MODELS_CACHE["v10"]
+    with _MODEL_LOCK:
+        if "v10" not in _MODELS_CACHE:
+            p_pt = _resolve_model_weight(
+                "./model/yolov10/YOLOv10b_VietFood67_SGD_new_bigger.pt",
+                "YOLOv10b_VietFood67_SGD_new_bigger.pt",
+            )
+            p_onnx = _resolve_model_weight("./model/yolov26/best.onnx", "best.onnx")
+            if os.path.exists(p_pt):
+                m = YOLO(p_pt)
+                m.overrides["device"] = "cpu"
+                _MODELS_CACHE["v10"] = m
+            elif os.path.exists(p_onnx):
+                _MODELS_CACHE["v10"] = YOLO(p_onnx, task="detect")
+            else:
+                raise FileNotFoundError(f"Không tìm thấy model tại '{p_pt}' hoặc '{p_onnx}'")
+        return _MODELS_CACHE["v10"]
 
 
 def get_yolo_v26_onnx():
-    if "v26" not in _MODELS_CACHE:
-        p_onnx = _resolve_model_weight("./model/yolov26/best.onnx", "best.onnx")
-        if os.path.exists(p_onnx):
-            try:
-                _MODELS_CACHE["v26"] = YOLO(p_onnx, task="detect")
-            except Exception as e:
-                print(f"[Ensemble] Không nạp được YOLO26m ONNX: {e}")
+    with _MODEL_LOCK:
+        if "v26" not in _MODELS_CACHE:
+            p_onnx = _resolve_model_weight("./model/yolov26/best.onnx", "best.onnx")
+            if os.path.exists(p_onnx):
+                try:
+                    _MODELS_CACHE["v26"] = YOLO(p_onnx, task="detect")
+                except Exception as e:
+                    print(f"[Ensemble] Không nạp được YOLO26m ONNX: {e}")
+                    _MODELS_CACHE["v26"] = None
+            else:
                 _MODELS_CACHE["v26"] = None
-        else:
-            _MODELS_CACHE["v26"] = None
-    return _MODELS_CACHE["v26"]
+        return _MODELS_CACHE["v26"]
 
 
 def _get_volume_pipeline(backend: str):
-    """Tạo hoặc tái sử dụng FoodVolumePipeline theo device hiện hành."""
+    """Tạo hoặc tái sử dụng FoodVolumePipeline theo device hiện hành (an toàn đa luồng)."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
     key = f"vol_{backend}_{device}"
-    if key not in _MODELS_CACHE:
-        from depth_estimation import DepthEstimator
-        from food_segmentation import MobileSAMSegmenter, SAM2Segmenter
-        from food_volume_pipeline import FoodVolumePipeline
+    with _MODEL_LOCK:
+        if key not in _MODELS_CACHE:
+            from depth_estimation import DepthEstimator
+            from food_segmentation import MobileSAMSegmenter, SAM2Segmenter
+            from food_volume_pipeline import FoodVolumePipeline
 
-        pipe = FoodVolumePipeline()
-        if backend == "sam2":
-            pipe._segmenter = SAM2Segmenter(device=device)
+            pipe = FoodVolumePipeline()
+            if backend == "sam2":
+                pipe._segmenter = SAM2Segmenter(device=device)
+            else:
+                pipe._segmenter = MobileSAMSegmenter(device=device)
+            pipe._depth_estimator = DepthEstimator(device=device)
+            _MODELS_CACHE[key] = pipe
+        return _MODELS_CACHE[key]
+
+
+def _warmup_worker() -> None:
+    """Tải trước weights lên RAM/cache đĩa (CPU-only, không chạm CUDA ngoài @spaces.GPU)."""
+    t_start = time.time()
+    steps = [
+        ("v10", lambda: get_yolo_v10()),
+        ("v26", lambda: get_yolo_v26_onnx()),
+    ]
+    for name, fn in steps:
+        try:
+            res = fn()
+            _WARMUP_STATUS[name] = "ready" if res is not None else "unavailable"
+        except Exception as e:
+            _WARMUP_STATUS[name] = f"error: {e}"
+
+    try:
+        from depth_estimation import DepthEstimator
+
+        DepthEstimator(device="cpu")._load_model()
+        _WARMUP_STATUS["depth"] = "cached"
+    except Exception as e:
+        _WARMUP_STATUS["depth"] = f"lazy ({e})"
+
+    try:
+        from food_segmentation import MobileSAMSegmenter
+
+        msam = MobileSAMSegmenter(device="cpu")
+        if msam.is_available:
+            _WARMUP_STATUS["mobilesam"] = "cached"
         else:
-            pipe._segmenter = MobileSAMSegmenter(device=device)
-        pipe._depth_estimator = DepthEstimator(device=device)
-        _MODELS_CACHE[key] = pipe
-    return _MODELS_CACHE[key]
+            _WARMUP_STATUS["mobilesam"] = "missing"
+    except Exception as e:
+        _WARMUP_STATUS["mobilesam"] = f"lazy ({e})"
+
+    _WARMUP_STATUS["qwen"] = "ready" if _QWEN_CACHE.get("model") is not None else "fallback"
+    print(f"[Warmup] Hoàn tất trong {time.time() - t_start:.1f}s: {_WARMUP_STATUS}", flush=True)
+
+
+def start_background_warmup() -> None:
+    """Kích hoạt luồng nền tải trước mô hình (chạy 1 lần khi Gradio Space khởi động)."""
+    global _WARMUP_STARTED
+    with _WARMUP_LOCK:
+        if _WARMUP_STARTED:
+            return
+        _WARMUP_STARTED = True
+    threading.Thread(target=_warmup_worker, name="fooddetector-warmup", daemon=True).start()
 
 
 # Nếu chạy trên Hugging Face ZeroGPU, nạp sẵn cấu trúc Qwen/Qwen3.5-4B ở global scope
@@ -691,6 +746,8 @@ def predict_with_ensemble(model_v10, pil_image, conf, model_v26=None, imgsz=640)
 
 def _run_detector(pil_img: Image.Image, conf: float, use_ensemble: bool):
     m10 = get_yolo_v10()
+    if hasattr(m10, "overrides") and isinstance(m10.overrides, dict):
+        m10.overrides["device"] = "cuda" if torch.cuda.is_available() else "cpu"
     if use_ensemble:
         m26 = get_yolo_v26_onnx()
         if m26 is not None:
@@ -1331,14 +1388,21 @@ def _generate_qwen_zerogpu(messages: List[Dict[str, str]]) -> str:
     except TypeError:
         inputs = processor.apply_chat_template(norm_msgs, **template_kwargs).to(device)
 
+    tok = getattr(processor, "tokenizer", processor)
+    pad_id = getattr(tok, "pad_token_id", None)
+    if pad_id is None:
+        pad_id = getattr(tok, "eos_token_id", None)
+    gen_kwargs: Dict[str, Any] = dict(
+        max_new_tokens=650,
+        temperature=0.15,
+        do_sample=True,
+        top_p=0.85,
+    )
+    if pad_id is not None:
+        gen_kwargs["pad_token_id"] = int(pad_id)
+
     with torch.no_grad():
-        out = model.generate(
-            **inputs,
-            max_new_tokens=650,
-            temperature=0.15,
-            do_sample=True,
-            top_p=0.85,
-        )
+        out = model.generate(**inputs, **gen_kwargs)
     gen_ids = out[0][inputs["input_ids"].shape[-1]:]
     raw_text = processor.decode(gen_ids, skip_special_tokens=True).strip()
     return re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
