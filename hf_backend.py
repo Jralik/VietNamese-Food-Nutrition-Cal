@@ -413,43 +413,61 @@ def sidebar_html(profile: Dict[str, Any], rda: Dict[str, float]) -> str:
     </div>
     {name_html}
     <div style="font-size:11.5px;color:var(--text-faint);margin-bottom:10px;">
-        {sex_vi} · {profile["age"]} tuổi · {profile["weight"]} kg · {profile["height"]} cm · {goal_vi}
+        {sex_vi} · {profile["age"]} tuổi · {profile["weight"]:g} kg · {profile["height"]:g} cm · {goal_vi}
     </div>
     <hr style="margin:10px 0;">
     <div style="font-size:11.5px;color:var(--text-faint);line-height:1.55;">
         {ui.MEDICAL_DISCLAIMER}
     </div>
     <div style="margin-top:12px;font-size:11.5px;color:var(--text-faint);">
-        🍜 FoodDetector · <a href="{ui.GITHUB_URL}" target="_blank">Mã nguồn trên GitHub</a>
+        🍜 FoodDetector — Khóa luận tốt nghiệp<br>
+        <a href="{ui.GITHUB_URL}" target="_blank">Mã nguồn trên GitHub</a>
     </div>
     """)
 
 
 # ── Tab 1: Health Profile + Charts + PDF ──────────────────────────────
-def compute_health_dashboard(
+def _build_health_context(
     full_name: str,
-    age: int,
+    age: Any,
     sex_label: str,
-    weight: float,
-    height: float,
+    weight: Any,
+    height: Any,
     activity_label: str,
     goal_label: str,
-    state: Dict[str, Any],
-) -> Tuple[str, str, str, Any, str, str, str, Dict[str, Any]]:
+    user_note: str,
+    state: Optional[Dict[str, Any]],
+) -> Tuple[Dict[str, Any], float, float, float, Dict[str, float], str, Dict[str, Any]]:
+    """Chuẩn hóa thông số thể trạng (an toàn khi người dùng đang gõ dở) và tính BMI/BMR/TDEE/RDA."""
+    prev_prof = (state or {}).get("user_profile") or {}
     sex = "male" if sex_label == "Nam" else "female"
-    activity = ACTIVITY_MAP.get(activity_label, 1.55)
-    goal = GOAL_MAP.get(goal_label, "maintain")
-    clean_name = (full_name or "").strip() or "Hồ Minh Hưng"
+    activity = float(ACTIVITY_MAP.get(activity_label, prev_prof.get("activity_factor", 1.2)))
+    goal = GOAL_MAP.get(goal_label, prev_prof.get("goal", "maintain"))
+
+    def _safe_num(val: Any, fallback: float, lo: float, hi: float) -> float:
+        try:
+            if val is None or (isinstance(val, str) and not val.strip()):
+                return fallback
+            num = float(val)
+            if not (lo <= num <= hi):
+                return fallback
+            return num
+        except (TypeError, ValueError):
+            return fallback
+
+    safe_age = int(round(_safe_num(age, float(prev_prof.get("age", 25)), 1, 120)))
+    safe_weight = _safe_num(weight, float(prev_prof.get("weight", 65.0)), 1.0, 300.0)
+    safe_height = _safe_num(height, float(prev_prof.get("height", 170.0)), 50.0, 250.0)
 
     profile = {
-        "full_name": clean_name,
-        "age": int(age),
+        "full_name": (full_name or "").strip(),
+        "age": safe_age,
         "sex": sex,
-        "weight": float(weight),
-        "height": float(height),
-        "activity_factor": float(activity),
+        "weight": safe_weight,
+        "height": safe_height,
+        "activity_factor": activity,
         "goal": goal,
-        "note": "",
+        "note": (user_note or "").strip(),
     }
     bmi = calculate_bmi(profile["weight"], profile["height"])
     bmr, tdee, _ = calculate_daily_energy_target(profile)
@@ -459,7 +477,18 @@ def compute_health_dashboard(
     new_state = dict(state or {})
     new_state["user_profile"] = profile
     new_state["user_rda"] = rda
+    return profile, bmi, bmr, tdee, rda, bmi_label, new_state
 
+
+def _render_health_visuals(
+    profile: Dict[str, Any],
+    bmi: float,
+    bmr: float,
+    tdee: float,
+    rda: Dict[str, float],
+    bmi_label: str,
+) -> Tuple[str, str, str, Any, str]:
+    goal = profile["goal"]
     kpi_html = ui.kpi_row([
         ui.kpi_card("BMI", f"{bmi:.1f}", unit="kg/m²", sub=f"Phân loại: {bmi_label}", icon="⚖️", accent="amber"),
         ui.kpi_card("TDEE", f"{tdee:.0f}", unit="kcal/ngày", sub="Tổng năng lượng tiêu hao", icon="🔥", accent="red"),
@@ -478,17 +507,56 @@ def compute_health_dashboard(
     macro_html = ui.macro_target_panel(rda, rda["Calories"])
     proj_fig = ui.weight_projection_fig(profile["weight"], profile["height"], goal)
 
+    display_name = profile["full_name"] or "Khách hàng / Người dùng"
     carb_g = max(0.0, (rda["Calories"] * 0.55) / 4.0)
     callout_html = (
         f'<div class="pdf-callout"><div>'
-        f'<div class="pdf-callout-title">📄 Phiếu Thông Tin & Nhu Cầu Dinh Dưỡng Cá Nhân — {clean_name}</div>'
+        f'<div class="pdf-callout-title">📄 Phiếu Thông Tin & Nhu Cầu Dinh Dưỡng Cá Nhân — {display_name}</div>'
         f'<div class="pdf-callout-sub">'
         f'Bao gồm hồ sơ thể trạng (BMI {bmi:.1f} · BMR {bmr:.0f} · TDEE {tdee:.0f} kcal), '
         f'bảng nhu cầu hằng ngày ({rda["Calories"]:.0f} kcal · {rda["Protein"]:.0f}g đạm · '
         f'{carb_g:.0f}g carb · {rda["Fat"]:.0f}g béo · RNI 2016) và phân bổ 4 bữa ăn.'
         f'</div></div></div>'
     )
+    return sidebar_html(profile, rda), kpi_html, bmi_html + macro_html, proj_fig, callout_html
 
+
+def compute_health_live(
+    full_name: str,
+    age: Any,
+    sex_label: str,
+    weight: Any,
+    height: Any,
+    activity_label: str,
+    goal_label: str,
+    user_note: str,
+    state: Optional[Dict[str, Any]],
+) -> Tuple[str, str, str, Any, str, Dict[str, Any]]:
+    """Cập nhật tức thì Sidebar, KPI, BMI, Macro và biểu đồ 12 tuần khi người dùng nhập liệu."""
+    profile, bmi, bmr, tdee, rda, bmi_label, new_state = _build_health_context(
+        full_name, age, sex_label, weight, height, activity_label, goal_label, user_note, state
+    )
+    sb_html, kpi_html, bmi_macro_html, proj_fig, callout_html = _render_health_visuals(
+        profile, bmi, bmr, tdee, rda, bmi_label
+    )
+    return sb_html, kpi_html, bmi_macro_html, proj_fig, callout_html, new_state
+
+
+def compute_health_pdf(
+    full_name: str,
+    age: Any,
+    sex_label: str,
+    weight: Any,
+    height: Any,
+    activity_label: str,
+    goal_label: str,
+    user_note: str,
+    state: Optional[Dict[str, Any]],
+) -> str:
+    """Tạo lại tệp PDF cá nhân theo thông số hiện hành."""
+    profile, bmi, bmr, tdee, rda, bmi_label, _ = _build_health_context(
+        full_name, age, sex_label, weight, height, activity_label, goal_label, user_note, state
+    )
     pdf_bytes = generate_health_profile_pdf(
         profile=profile,
         bmi=bmi,
@@ -500,20 +568,43 @@ def compute_health_dashboard(
         sex_vi=SEX_VI,
         activity_vi=ACTIVITY_VI,
     )
-    safe_slug = re.sub(r"[^A-Za-z0-9_-]+", "_", clean_name).strip("_") or "CaNhan"
+    safe_slug = re.sub(r"[^A-Za-z0-9_-]+", "_", profile["full_name"]).strip("_") or "CaNhan"
     pdf_name = f"Phieu_Dinh_Duong_{safe_slug}_{datetime.datetime.now().strftime('%Y%m%d')}.pdf"
     pdf_path = os.path.join(tempfile.gettempdir(), pdf_name)
     with open(pdf_path, "wb") as f:
         f.write(pdf_bytes)
+    return pdf_path
 
+
+def compute_health_dashboard(
+    full_name: str,
+    age: Any,
+    sex_label: str,
+    weight: Any,
+    height: Any,
+    activity_label: str,
+    goal_label: str,
+    state: Optional[Dict[str, Any]],
+    user_note: str = "",
+) -> Tuple[str, str, str, Any, str, str, str, Dict[str, Any]]:
+    profile, bmi, bmr, tdee, rda, bmi_label, new_state = _build_health_context(
+        full_name, age, sex_label, weight, height, activity_label, goal_label, user_note, state
+    )
+    sb_html, kpi_html, bmi_macro_html, proj_fig, callout_html = _render_health_visuals(
+        profile, bmi, bmr, tdee, rda, bmi_label
+    )
+    pdf_path = compute_health_pdf(
+        full_name, age, sex_label, weight, height, activity_label, goal_label, user_note, state
+    )
+    display_name = profile["full_name"] or "Khách hàng"
     return (
-        sidebar_html(profile, rda),
+        sb_html,
         kpi_html,
-        bmi_html + macro_html,
+        bmi_macro_html,
         proj_fig,
         callout_html,
         pdf_path,
-        ui.status_pill(f"Đã cập nhật · {clean_name} · Calo mục tiêu {rda['Calories']:.0f} kcal"),
+        ui.status_pill(f"Đã cập nhật · {display_name} · Calo mục tiêu {rda['Calories']:.0f} kcal"),
         new_state,
     )
 
@@ -977,6 +1068,24 @@ def _single_scan_core_impl(pil_img: Image.Image, conf: float, use_ensemble: bool
 def _single_scan_gpu_core(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
     """Hàm tính toán 1 ảnh được bọc bởi @spaces.GPU cho ZeroGPU."""
     return _single_scan_core_impl(pil_img, conf, use_ensemble, seg_backend)
+
+
+def clear_single_scan(state: Dict[str, Any]):
+    """Xóa sạch kết quả khi người dùng gỡ ảnh đã tải lên."""
+    return (
+        None,
+        [],
+        "",
+        None,
+        "",
+        pd.DataFrame(),
+        "",
+        None,
+        None,
+        None,
+        "",
+        state,
+    )
 
 
 def run_single_scan(

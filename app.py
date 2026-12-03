@@ -27,12 +27,12 @@ GRADIO_CSS = (BASE_DIR / "assets" / "css" / "gradio-style.css").read_text(encodi
 FULL_CSS = GENERAL_CSS + "\n\n" + GRADIO_CSS
 
 DEFAULT_PROFILE = {
-    "full_name": "Hồ Minh Hưng",
+    "full_name": "",
     "age": 25,
-    "sex": "male",
+    "sex": "female",
     "weight": 65.0,
     "height": 170.0,
-    "activity_factor": 1.55,
+    "activity_factor": 1.2,
     "goal": "maintain",
     "note": "",
 }
@@ -48,15 +48,36 @@ INITIAL_STATE = {
 
 
 def build_demo() -> gr.Blocks:
+    (
+        _init_sb,
+        _init_kpi,
+        _init_bmi_macro,
+        _init_proj_fig,
+        _init_callout,
+        _init_pdf_path,
+        _,
+        _init_state,
+    ) = hb.compute_health_dashboard(
+        DEFAULT_PROFILE["full_name"],
+        DEFAULT_PROFILE["age"],
+        "Nữ",
+        DEFAULT_PROFILE["weight"],
+        DEFAULT_PROFILE["height"],
+        "Ít vận động (ngồi văn phòng)",
+        "Giữ cân",
+        INITIAL_STATE,
+        DEFAULT_PROFILE["note"],
+    )
+
     with gr.Blocks(title="FoodDetector · Nhận diện món ăn & Dinh dưỡng", fill_width=True) as demo:
-        app_state = gr.State(INITIAL_STATE)
+        app_state = gr.State(_init_state)
 
         gr.HTML('<div id="top-section"></div>' + ui.navbar())
 
         with gr.Row(equal_height=False):
-            # ── Sidebar trái (tương đương st.sidebar) ───────────────────
+            # ── Sidebar trái (đồng bộ st.sidebar trên main.py) ───────────
             with gr.Column(scale=1, min_width=260, elem_classes=["fd-sidebar"]):
-                sidebar_box = gr.HTML(hb.sidebar_html(DEFAULT_PROFILE, DEFAULT_RDA))
+                sidebar_box = gr.HTML(_init_sb)
                 with gr.Accordion("⚙️ Chế độ AI Tư vấn (Online / Local)", open=False):
                     llm_choice = gr.Dropdown(
                         label="Nguồn AI",
@@ -83,7 +104,7 @@ def build_demo() -> gr.Blocks:
 
                 with gr.Tabs(elem_classes=["fd-tabs"]):
                     # ══════════════════════════════════════════════════
-                    # TAB 1: THỂ TRẠNG
+                    # TAB 1: THỂ TRẠNG (tự nhảy trực tiếp, không cần bấm nút)
                     # ══════════════════════════════════════════════════
                     with gr.Tab("🧬 Thể trạng"):
                         gr.HTML(ui.section_header(
@@ -92,32 +113,88 @@ def build_demo() -> gr.Blocks:
                         ))
                         with gr.Accordion("📘 Mới sử dụng lần đầu? Xem hướng dẫn nhanh 4 bước", open=False):
                             gr.HTML(ui.quickstart_bar_html())
-                            gr.Markdown("💡 Xem chi tiết cách chụp ảnh với marker ArUco 30 mm ở tab **📘 Hướng dẫn**.")
+                            gr.Markdown("💡 Xem chi tiết cách chụp ảnh với marker ArUco 30 mm và đọc kết quả ở tab **📘 Hướng dẫn** ở cuối thanh điều hướng.")
 
                         with gr.Group(elem_classes=["fd-panel"]):
                             with gr.Row():
-                                name_in = gr.Textbox(label="Họ và tên (in trên phiếu PDF)", value="Hồ Minh Hưng", placeholder="Ví dụ: Nguyễn Văn An")
-                                age_in = gr.Number(label="Tuổi", value=25, minimum=10, maximum=100, step=1, precision=0)
-                                sex_in = gr.Radio(label="Giới tính", choices=["Nam", "Nữ"], value="Nam")
-                                weight_in = gr.Number(label="Cân nặng (kg)", value=65.0, minimum=25.0, maximum=250.0, step=0.5)
+                                name_in = gr.Textbox(
+                                    label="Họ và tên",
+                                    value="",
+                                    placeholder="VD: Nguyễn Văn A (hiển thị trên phiếu PDF)",
+                                    scale=3,
+                                )
+                                age_in = gr.Number(
+                                    label="Tuổi",
+                                    value=25,
+                                    minimum=1,
+                                    maximum=120,
+                                    step=1,
+                                    precision=0,
+                                    scale=1,
+                                )
+                                sex_in = gr.Dropdown(
+                                    label="Giới tính",
+                                    choices=["Nam", "Nữ"],
+                                    value="Nữ",
+                                    scale=2,
+                                )
                             with gr.Row():
-                                height_in = gr.Number(label="Chiều cao (cm)", value=170.0, minimum=100.0, maximum=230.0, step=0.5)
-                                act_in = gr.Dropdown(label="Mức độ vận động", choices=list(hb.ACTIVITY_MAP.keys()), value="Vận động vừa (3–5 ngày/tuần)")
-                                goal_in = gr.Dropdown(label="Mục tiêu", choices=list(hb.GOAL_MAP.keys()), value="Giữ cân")
-                            update_profile_btn = gr.Button("Cập nhật thể trạng & Tạo phiếu PDF", variant="primary")
-                            profile_status_pill = gr.HTML()
+                                height_in = gr.Number(
+                                    label="Chiều cao (cm)",
+                                    value=170.0,
+                                    minimum=50.0,
+                                    maximum=250.0,
+                                    step=0.5,
+                                    scale=2,
+                                )
+                                weight_in = gr.Number(
+                                    label="Cân nặng (kg)",
+                                    value=65.0,
+                                    minimum=1.0,
+                                    maximum=300.0,
+                                    step=0.5,
+                                    scale=2,
+                                )
+                                act_in = gr.Dropdown(
+                                    label="Mức độ vận động",
+                                    choices=list(hb.ACTIVITY_MAP.keys()),
+                                    value="Ít vận động (ngồi văn phòng)",
+                                    scale=3,
+                                )
+                                goal_in = gr.Dropdown(
+                                    label="Mục tiêu sức khỏe",
+                                    choices=list(hb.GOAL_MAP.keys()),
+                                    value="Giữ cân",
+                                    scale=2,
+                                )
+                            note_in = gr.Textbox(
+                                label="Ghi chú chế độ ăn / tình trạng sức khỏe (không bắt buộc)",
+                                value="",
+                                placeholder="VD: Ít ăn mặn, tập gym 3 buổi/tuần...",
+                            )
 
-                        health_kpi_html = gr.HTML()
-                        with gr.Row():
-                            with gr.Column(scale=1):
-                                health_bmi_macro_html = gr.HTML()
-                            with gr.Column(scale=1):
-                                gr.HTML('<div class="section-title">📈 Dự báo cân nặng 12 tuần</div>'
-                                        '<div class="section-sub">Nếu duy trì mức thặng hụt/thặng dư calo của mục tiêu hiện tại (±500 kcal/ngày)</div>')
-                                health_proj_plot = gr.Plot()
+                        gr.HTML(ui.divider_dot("Chỉ số của bạn"))
+                        health_kpi_html = gr.HTML(_init_kpi)
 
-                        pdf_callout_html = gr.HTML()
-                        pdf_download_btn = gr.DownloadButton("📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)", variant="primary")
+                        with gr.Row(equal_height=False):
+                            with gr.Column(scale=1):
+                                health_bmi_macro_html = gr.HTML(_init_bmi_macro)
+                            with gr.Column(scale=1):
+                                with gr.Group(elem_classes=["fd-panel"]):
+                                    gr.HTML(
+                                        '<div class="section-title">📈 Dự báo cân nặng 12 tuần</div>'
+                                        '<div class="section-sub" style="margin-bottom:6px;">Nếu duy trì mức thặng hụt/thặng dư calo của mục tiêu hiện tại (±500 kcal/ngày ≈ ±0.45 kg/tuần)</div>'
+                                    )
+                                    health_proj_plot = gr.Plot(_init_proj_fig, show_label=False, container=False)
+
+                        gr.HTML(ui.divider_dot("Xuất phiếu thông tin dinh dưỡng"))
+                        with gr.Group(elem_classes=["fd-panel"]):
+                            pdf_callout_html = gr.HTML(_init_callout)
+                            pdf_download_btn = gr.DownloadButton(
+                                "📥 Xuất Phiếu Thông Tin Dinh Dưỡng (PDF)",
+                                value=_init_pdf_path,
+                                variant="primary",
+                            )
 
                     # ══════════════════════════════════════════════════
                     # TAB 2: QUÉT MÓN ĂN
@@ -131,7 +208,7 @@ def build_demo() -> gr.Blocks:
                         with gr.Group(elem_classes=["fd-panel"]):
                             with gr.Row():
                                 with gr.Column(scale=1):
-                                    conf_slider = gr.Slider(label="Ngưỡng tin cậy (%)", minimum=10, maximum=100, value=30, step=1)
+                                    conf_slider = gr.Slider(label="Ngưỡng tin cậy (confidence threshold)", minimum=10, maximum=100, value=30, step=1)
                                     ensemble_chk = gr.Checkbox(label="🤝 Bật Ensemble (YOLOv10b + YOLO26m ONNX)", value=False)
                                 with gr.Column(scale=1):
                                     seg_radio = gr.Dropdown(
@@ -142,22 +219,24 @@ def build_demo() -> gr.Blocks:
                                         ],
                                         value="MobileSAM — TinyViT box-prompted, nhanh nhất ★ mặc định",
                                     )
-                                    with gr.Accordion("🚩 Ngưỡng tin cậy & 🚦 Màu dinh dưỡng", open=False):
-                                        gr.Markdown("- **≥ 50%**: chính xác cao, ít báo nhầm.\n- **< 50%**: độ bao phủ cao hơn cho mâm nhiều món nhỏ.")
-                                        gr.HTML(ui.traffic_legend_html())
+                                    with gr.Row():
+                                        with gr.Accordion("🚩 Ngưỡng tin cậy", open=False):
+                                            gr.Markdown("- **≥ 50%**: chính xác cao, ít báo nhầm.\n- **< 50%**: độ bao phủ cao hơn cho mâm nhiều món nhỏ.")
+                                        with gr.Accordion("🚦 Màu dinh dưỡng", open=False):
+                                            gr.HTML(ui.traffic_legend_html())
 
                         gr.HTML(ui.divider_dot("Chọn chế độ quét ảnh"))
 
                         with gr.Tabs():
-                            # ── Chế độ 1: Tải 1 ảnh ───────────────────
+                            # ── Chế độ 1: Tải 1 ảnh (tự quét ngay khi tải ảnh lên) ───
                             with gr.Tab("📁 Tải ảnh lên"):
                                 with gr.Accordion("📖 Hướng dẫn: tải ảnh lên", open=False):
                                     gr.Markdown(
                                         "- Tải ảnh món ăn từ máy (**PNG/JPG/JPEG**) — đủ sáng, hơi nghiêng **15°–35°**.\n"
                                         "- Đặt **marker ArUco 30 mm** bên cạnh tô/đĩa để đo khối lượng thực tế (gam); nếu thiếu marker hệ thống dùng **khẩu phần chuẩn**."
                                     )
-                                single_img_in = gr.Image(label="Chọn ảnh món ăn", type="pil", height=360)
-                                single_scan_btn = gr.Button("🔍 Dự đoán", variant="primary")
+                                single_img_in = gr.Image(label="Chọn ảnh món ăn (tự động phân tích ngay khi tải lên)", type="pil", height=360)
+                                single_scan_btn = gr.Button("🔍 Quét lại với thiết lập hiện tại", variant="secondary")
 
                                 single_annot_out = gr.Image(label="📸 Ảnh đã nhận diện", interactive=False, height=400)
                                 single_kpi_out = gr.HTML()
@@ -165,11 +244,13 @@ def build_demo() -> gr.Blocks:
 
                                 with gr.Row():
                                     with gr.Column(scale=1):
-                                        gr.HTML('<div class="section-title">🍩 Tỷ lệ macro bữa ăn</div>')
-                                        single_donut_plot = gr.Plot()
+                                        with gr.Group(elem_classes=["fd-panel"]):
+                                            gr.HTML('<div class="section-title">🍩 Tỷ lệ macro bữa ăn</div>')
+                                            single_donut_plot = gr.Plot(show_label=False, container=False)
                                     with gr.Column(scale=1):
-                                        gr.HTML('<div class="section-title">🎯 So với nhu cầu hằng ngày</div>')
-                                        single_rda_html = gr.HTML()
+                                        with gr.Group(elem_classes=["fd-panel"]):
+                                            gr.HTML('<div class="section-title">🎯 So với nhu cầu hằng ngày</div>')
+                                            single_rda_html = gr.HTML()
 
                                 gr.HTML('<div class="section-title">📋 Bảng dinh dưỡng chi tiết</div>')
                                 single_df_out = gr.Dataframe(interactive=False, wrap=True)
@@ -310,24 +391,107 @@ def build_demo() -> gr.Blocks:
             fn=lambda ch: ui.status_pill(hb.llm_status_text(ch), ok=True),
             inputs=[llm_choice],
             outputs=[llm_status],
+            queue=False,
+            show_progress="hidden",
         )
 
-        profile_inputs = [name_in, age_in, sex_in, weight_in, height_in, act_in, goal_in, app_state]
-        profile_outputs = [
+        profile_inputs = [name_in, age_in, sex_in, weight_in, height_in, act_in, goal_in, note_in, app_state]
+        live_outputs = [
             sidebar_box, health_kpi_html, health_bmi_macro_html, health_proj_plot,
-            pdf_callout_html, pdf_download_btn, profile_status_pill, app_state,
+            pdf_callout_html, app_state,
         ]
-        update_profile_btn.click(fn=hb.compute_health_dashboard, inputs=profile_inputs, outputs=profile_outputs)
-        demo.load(fn=hb.compute_health_dashboard, inputs=profile_inputs, outputs=profile_outputs)
+        all_profile_outputs = [
+            sidebar_box, health_kpi_html, health_bmi_macro_html, health_proj_plot,
+            pdf_callout_html, pdf_download_btn, app_state,
+        ]
 
+        # Đồng bộ toàn bộ chỉ số & PDF ngay khi trang tải xong (API /compute_health_dashboard vẫn khả dụng)
+        def _load_health_and_pdf(full_name, age, sex_label, weight, height, activity_label, goal_label, user_note, state):
+            sb_h, kpi_h, bmi_m, pfig, call_h, pdf_p, _, new_st = hb.compute_health_dashboard(
+                full_name, age, sex_label, weight, height, activity_label, goal_label, state, user_note=user_note
+            )
+            return sb_h, kpi_h, bmi_m, pfig, call_h, pdf_p, new_st
+
+        demo.load(
+            fn=_load_health_and_pdf,
+            inputs=profile_inputs,
+            outputs=all_profile_outputs,
+            queue=False,
+            show_progress="hidden",
+            api_name="compute_health_dashboard",
+        )
+
+        # Tự động cập nhật ngay lập tức khi gõ hoặc đổi lựa chọn (giống hệt Streamlit)
+        for _comp in (name_in, age_in, weight_in, height_in, note_in):
+            _comp.input(
+                fn=hb.compute_health_live,
+                inputs=profile_inputs,
+                outputs=live_outputs,
+                queue=False,
+                show_progress="hidden",
+                api_visibility="private",
+            )
+            _comp.change(
+                fn=hb.compute_health_live,
+                inputs=profile_inputs,
+                outputs=live_outputs,
+                queue=False,
+                show_progress="hidden",
+                api_visibility="private",
+            )
+            _comp.change(
+                fn=hb.compute_health_pdf,
+                inputs=profile_inputs,
+                outputs=[pdf_download_btn],
+                queue=False,
+                show_progress="hidden",
+                api_visibility="private",
+            )
+
+        for _sel in (sex_in, act_in, goal_in):
+            _sel.change(
+                fn=hb.compute_health_live,
+                inputs=profile_inputs,
+                outputs=live_outputs,
+                queue=False,
+                show_progress="hidden",
+                api_visibility="private",
+            )
+            _sel.change(
+                fn=hb.compute_health_pdf,
+                inputs=profile_inputs,
+                outputs=[pdf_download_btn],
+                queue=False,
+                show_progress="hidden",
+                api_visibility="private",
+            )
+
+        _single_inputs = [single_img_in, conf_slider, ensemble_chk, seg_radio, llm_choice, app_state]
+        _single_outputs = [
+            single_annot_out, single_vis_gallery, single_kpi_out,
+            single_donut_plot, single_rda_html, single_df_out, single_cards_html,
+            dl_jpg, dl_csv, dl_json, single_advice_md, app_state,
+        ]
+        # Tự động quét ngay khi người dùng tải ảnh lên (giống st.file_uploader ở localhost)
+        single_img_in.upload(
+            fn=hb.run_single_scan,
+            inputs=_single_inputs,
+            outputs=_single_outputs,
+            api_visibility="private",
+        )
+        single_img_in.clear(
+            fn=hb.clear_single_scan,
+            inputs=[app_state],
+            outputs=_single_outputs,
+            queue=False,
+            show_progress="hidden",
+            api_visibility="private",
+        )
         single_scan_btn.click(
             fn=hb.run_single_scan,
-            inputs=[single_img_in, conf_slider, ensemble_chk, seg_radio, llm_choice, app_state],
-            outputs=[
-                single_annot_out, single_vis_gallery, single_kpi_out,
-                single_donut_plot, single_rda_html, single_df_out, single_cards_html,
-                dl_jpg, dl_csv, dl_json, single_advice_md, app_state,
-            ],
+            inputs=_single_inputs,
+            outputs=_single_outputs,
+            api_name="run_single_scan",
         )
 
         mv_scan_btn.click(

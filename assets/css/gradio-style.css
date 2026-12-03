@@ -224,6 +224,20 @@ footer {
     border-radius: var(--radius-md) !important;
     overflow: hidden !important;
 }
+.fd-panel [data-testid="plot"],
+.fd-panel .gr-plot,
+.fd-panel .plot-container,
+.fd-panel .plotly-graph-div,
+.fd-panel .js-plotly-plot {
+    border: none !important;
+}
+.fd-sidebar a {
+    color: var(--amber) !important;
+    text-decoration: none !important;
+}
+.fd-sidebar a:hover {
+    text-decoration: underline !important;
+}
 [data-testid="plot"] .label-wrap,
 [data-testid="plot"] > label {
     background: var(--card) !important;
