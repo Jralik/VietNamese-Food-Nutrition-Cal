@@ -1,5 +1,7 @@
 # 🇻🇳 Vietnamese Food Detection & Portion Estimation (VietNamese-Food-Nutrition-Cal)
 
+[![HF Space](https://img.shields.io/badge/🤗_Live_App-Hugging_Face_ZeroGPU-FEC51C?style=for-the-badge)](https://huggingface.co/spaces/minhunhooo/fooddetector-vn)
+[![HF Models](https://img.shields.io/badge/🤗_Detection_Weights-YOLOv10b_%2B_YOLO26m-FF8A3D?style=for-the-badge)](https://huggingface.co/minhunhooo/vietfood67-object-detection)
 [![Live Demo](https://img.shields.io/badge/Live_App-Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit)](https://vietnamese-food-nutrition-cal.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Model](https://img.shields.io/badge/Production-YOLOv10b-green.svg)](https://github.com/Jralik/VietNamese-Food-Nutrition-Cal)
@@ -44,11 +46,16 @@ Khóa luận: **hệ thống nhận diện món ăn Việt Nam và ước lượ
 
 Kiểm chứng + sửa lỗi (2026-09-28, [`data/source_crosscheck_report.md`](data/source_crosscheck_report.md)): (1) các lớp nguyên liệu khớp **0.0%** giữa hai cổng VN; (2) audit **trực tiếp đầu vào tính toán** (`class_names` per-100g × khối lượng ước lượng): **27 match / 8 variant / 5 variant-công-thức / 28 chưa có dòng tương đương**; (3) 67/67 giá trị mật độ đạt trần Choi–Okos (**0 cờ**); (4) projection SSOT nhất quán 100%. **Lỗi đã sửa** (bằng chứng nguồn trong báo cáo): `Trung (Egg)` map nhầm trái cây canistel → "Trứng gà ta"; `Bo kho` map nhầm "Bánh mỳ sốt vang" → "Thịt bò kho"; 17 lớp nguyên liệu align macro về đúng dòng Bảng TPTP VN 2017; **12 bản ghi món NIN bị chuẩn hóa khẩu phần sai đã tính lại per-100g + vi chất** từ khẩu phần thật suy ra bằng mốc nguồn (vd. Bánh cuốn 440→129 kcal/100g, Lẩu 579→90, Phô mai 58→349 — `scripts/fix_serving_sizes.py`, idempotent). Giữ nguyên (không có bản ghi uy tín thay thế): `Mi` (khô vs nấu chín), `Gỏi cuốn` (không có bản ghi NIN/TDGD). Đồng bộ + audit: `python scripts/sync_nin_data.py && python scripts/sync_tdgd_data.py && python scripts/crosscheck_sources.py`.
 
-## 🌐 Live Demo
+## 🌐 Live Demo & Triển khai Online / Local
 
-👉 [https://vietnamese-food-nutrition-cal.streamlit.app/](https://vietnamese-food-nutrition-cal.streamlit.app/)
+- 🤗 **Hugging Face Space (Online Full 3D + ZeroGPU `Qwen/Qwen3.5-4B` — nhánh [`huggingface`](https://github.com/Jralik/VietNamese-Food-Nutrition-Cal/tree/huggingface))**:  
+  👉 [https://huggingface.co/spaces/minhunhooo/fooddetector-vn](https://huggingface.co/spaces/minhunhooo/fooddetector-vn)
+- 📦 **Hugging Face Model Hub (Trọng số `YOLOv10b` + `YOLO26m ONNX`)**:  
+  👉 [https://huggingface.co/minhunhooo/vietfood67-object-detection](https://huggingface.co/minhunhooo/vietfood67-object-detection)
+- 🎈 **Streamlit Cloud Demo (nhánh `main`)**:  
+  👉 [https://vietnamese-food-nutrition-cal.streamlit.app/](https://vietnamese-food-nutrition-cal.streamlit.app/)
 
-**Lưu ý phạm vi demo**: bản cloud chỉ gồm giao diện + detection + nutrition + chatbot (CPU). Pipeline ước lượng khối lượng (SAM2 + depth + ArUco) cần GPU + checkpoint ngoài repo — không chạy được trên Streamlit Cloud; xem [`results/REPRODUCE.md`](results/REPRODUCE.md).
+> **Quy trình 2 luồng**: Nhánh `main` chạy Streamlit + Ollama cục bộ để test tính năng offline; nhánh `huggingface` chạy Gradio 6 + ZeroGPU (`Qwen/Qwen3.5-4B`) trực tuyến cho mọi người dùng. Bản Streamlit Cloud chỉ chạy detection/nutrition/chatbot (CPU), không chạy pipeline 3D cần GPU như ZeroGPU Space.
 
 ## 🛠️ Cài đặt & chạy cục bộ
 
