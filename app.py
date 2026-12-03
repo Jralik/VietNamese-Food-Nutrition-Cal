@@ -601,6 +601,46 @@ def build_demo() -> gr.Blocks:
 DARK_HEAD_HTML = """
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<style id="fd-shell-style">
+html, body, gradio-app, .gradio-container,
+.gradio-container > .main, .gradio-container .main > .wrap, .gradio-container .contain {
+    max-width: 100% !important;
+    width: 100% !important;
+    color-scheme: dark !important;
+}
+html, body, gradio-app {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh !important;
+    background: #110E0A !important;
+}
+.gradio-container {
+    margin: 0 !important;
+    padding: 66px 24px 28px 24px !important;
+    box-sizing: border-box !important;
+    background:
+        radial-gradient(ellipse 75% 38% at 50% -6%, rgba(254, 197, 28, 0.085), transparent 65%),
+        radial-gradient(ellipse 45% 30% at 92% 18%, rgba(255, 138, 61, 0.055), transparent 60%),
+        #110E0A !important;
+}
+@media (max-width: 899px) {
+    .gradio-container {
+        overflow-x: clip !important;
+        padding: 60px 12px 24px 12px !important;
+    }
+    .gradio-container > .main,
+    .gradio-container .main > .wrap,
+    .gradio-container .contain {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+@media (max-width: 640px) {
+    .gradio-container {
+        padding: 58px 8px 20px 8px !important;
+    }
+}
+</style>
 <script>
 (function () {
     var applyDark = function () {

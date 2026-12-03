@@ -116,7 +116,8 @@ strong, b { color: var(--text); }
 #MainMenu, header, footer { visibility: hidden; }
 [data-testid="stHeader"] { background: transparent; }
 [data-testid="stAppViewContainer"] > .main { padding-top: 58px !important; }
-[data-testid="stAppViewBlockContainer"] { padding-top: 0.5rem !important; max-width: 1460px; }
+[data-testid="stAppViewBlockContainer"],
+[data-testid="stMainBlockContainer"] { padding-top: 0.75rem !important; max-width: 1460px; }
 
 /* ── Top navbar (slim glass bar with amber shimmer) ───────────────── */
 .top-navbar {
@@ -311,46 +312,72 @@ strong, b { color: var(--text); }
     .navbar-status { display: none; }
 }
 
-/* ── Streamlit tabs (floating segmented pill bar) ─────────────────── */
-div[data-baseweb="tab-list"] {
-    gap: 6px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 6px;
-    flex-wrap: wrap;
-    box-shadow: var(--shadow-soft);
-    margin-bottom: 0.35rem;
+/* ── Streamlit tabs (floating segmented pill bar — hỗ trợ cả React Aria & BaseWeb) ── */
+div[data-baseweb="tab-list"],
+[data-testid="stTabs"] [role="tablist"] {
+    gap: 6px !important;
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    padding: 6px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    box-shadow: var(--shadow-soft) !important;
+    margin-bottom: 0.55rem !important;
+    height: auto !important;
+    overflow: visible !important;
 }
-button[data-baseweb="tab"] {
-    flex: 1 1 auto;
-    justify-content: center;
-    padding: 10px 20px;
-    border-radius: 11px;
-    font-size: calc(12.5px + 0.2vw) !important;
+button[data-baseweb="tab"],
+[data-testid="stTabs"] [role="tab"] {
+    flex: 1 1 0% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 14px !important;
+    min-height: 42px !important;
+    border-radius: 11px !important;
+    font-size: calc(12.5px + 0.16vw) !important;
     font-weight: 600 !important;
     color: var(--text-muted) !important;
-    background: transparent;
-    border: 1px solid transparent;
-    transition: all 0.22s ease;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    transition: all 0.22s ease !important;
 }
-button[data-baseweb="tab"]:hover {
+button[data-baseweb="tab"]:hover,
+[data-testid="stTabs"] [role="tab"]:hover {
     color: var(--text) !important;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.04) !important;
 }
-button[data-baseweb="tab"][aria-selected="true"] {
+button[data-baseweb="tab"][aria-selected="true"],
+[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+[data-testid="stTabs"] [role="tab"][data-selected="true"] {
     color: #14110C !important;
     background: var(--gradient-brand) !important;
     border-color: transparent !important;
     font-weight: 800 !important;
-    box-shadow: 0 4px 16px rgba(254, 197, 28, 0.28);
+    box-shadow: 0 4px 16px rgba(254, 197, 28, 0.28) !important;
 }
-button[data-baseweb="tab"][aria-selected="true"] p {
+button[data-baseweb="tab"][aria-selected="true"] p,
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p,
+[data-testid="stTabs"] [role="tab"][data-selected="true"] p {
     color: #14110C !important;
 }
-button[data-baseweb="tab"] p { font-size: inherit !important; font-weight: inherit !important; }
-div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"] { display: none; }
-div[data-baseweb="tab-panel"] { padding-top: 1.15rem; }
+button[data-baseweb="tab"] p,
+[data-testid="stTabs"] [role="tab"] p {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    margin: 0 !important;
+}
+div[data-baseweb="tab-highlight"],
+div[data-baseweb="tab-border"],
+[data-testid="stTabs"] .react-aria-SelectionIndicator {
+    display: none !important;
+}
+div[data-baseweb="tab-panel"],
+[data-testid="stTabs"] [role="tabpanel"] {
+    padding-top: 1.0rem !important;
+}
 
 /* ── Bordered Streamlit containers (st.container(border=True)) ────── */
 [data-testid="stVerticalBlockBorderWrapper"] {
@@ -1375,7 +1402,34 @@ button[data-testid="stBaseButton-primary"]:hover {
     .top-navbar { padding: 0 0.8rem; }
     .navbar-pill span.pill-text { display: none; }
     .hero-overlay { padding: 14px; }
+    [data-testid="stAppViewBlockContainer"],
+    [data-testid="stMainBlockContainer"] {
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+    }
+    div[data-baseweb="tab-list"],
+    [data-testid="stTabs"] [role="tablist"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: 1fr !important;
+        gap: 6px !important;
+    }
+    button[data-baseweb="tab"],
+    [data-testid="stTabs"] [role="tab"] {
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 8px 6px !important;
+        font-size: clamp(11px, 3vw, 13px) !important;
+        white-space: normal !important;
+        line-height: 1.25 !important;
+        margin: 0 !important;
+    }
+    button[data-baseweb="tab"]:nth-child(5):last-child,
+    [data-testid="stTabs"] [role="tab"]:nth-child(5):last-child {
+        grid-column: 1 / -1 !important;
+    }
 }
 @media (max-width: 580px) {
     .guide-grid, .quickstart-bar { grid-template-columns: 1fr; }
+    [data-testid="stAppViewContainer"] { overflow-x: clip !important; }
 }

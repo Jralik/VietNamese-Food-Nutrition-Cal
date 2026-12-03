@@ -8,43 +8,11 @@
     color-scheme: dark !important;
 }
 
-html,
-body,
-gradio-app,
-.gradio-container,
-.gradio-container > .main,
-.gradio-container .main > .wrap,
-.gradio-container .contain {
+.contain, .wrap, .main {
     max-width: 100% !important;
     width: 100% !important;
-    background-color: var(--bg) !important;
-    color: var(--text) !important;
-    color-scheme: dark !important;
-}
-
-html,
-body,
-gradio-app {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-height: 100vh !important;
-    background: var(--bg) !important;
-}
-
-body,
-.gradio-container {
-    background:
-        radial-gradient(ellipse 75% 38% at 50% -6%, rgba(254, 197, 28, 0.085), transparent 65%),
-        radial-gradient(ellipse 45% 30% at 92% 18%, rgba(255, 138, 61, 0.055), transparent 60%),
-        var(--bg) !important;
     color: var(--text) !important;
     font-family: var(--font) !important;
-}
-
-.gradio-container {
-    margin: 0 !important;
-    padding: 68px 24px 28px 24px !important;
-    box-sizing: border-box !important;
 }
 
 /* Ghi đè lại quy tắc ẩn header/footer của general-style.css cho riêng Gradio */
@@ -85,32 +53,32 @@ footer {
 }
 
 /* ── Triệt tiêu toàn bộ nền/viền xám mặc định từ Gradio BaseForm/Block ── */
-.gradio-container .form,
-.gradio-container .styler,
-.gradio-container .block,
-.gradio-container .wrap-inner,
-.gradio-container fieldset,
-.gradio-container .container,
-.gradio-container .html-container,
-.gradio-container .prose,
-.gradio-container .gap {
+.form,
+.styler,
+.block,
+.wrap-inner,
+fieldset,
+.container,
+.html-container,
+.prose,
+.gap {
     background: transparent !important;
     background-color: transparent !important;
     box-shadow: none !important;
     border-color: transparent !important;
 }
-.gradio-container .form,
-.gradio-container .block {
+.form,
+.block {
     border-width: 0 !important;
     padding: 0 !important;
 }
-.gradio-container .row {
+.row {
     gap: 12px !important;
     align-items: stretch !important;
 }
-.gradio-container .row > div,
-.gradio-container .column > div,
-.gradio-container .form > div {
+.row > div,
+.column > div,
+.form > div {
     min-width: 0 !important;
     box-sizing: border-box !important;
 }
@@ -160,8 +128,8 @@ footer {
 }
 
 /* ── Tabs (Fixed Segmented Grid — tuyệt đối không nhảy vị trí khi bấm trên Mobile & Desktop) ── */
-.gradio-container .tabs > .tab-wrapper,
-.gradio-container .tabs .tab-wrapper {
+.tabs > .tab-wrapper,
+.tabs .tab-wrapper {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
@@ -177,8 +145,8 @@ footer {
 }
 
 /* Triệt tiêu thanh đo ẩn của Svelte để overflow-menu không bao giờ kích hoạt & đảo thứ tự tab */
-.gradio-container .tabs .tab-container[aria-hidden="true"],
-.gradio-container .tabs .tab-container.visually-hidden {
+.tabs .tab-container[aria-hidden="true"],
+.tabs .tab-container.visually-hidden {
     position: fixed !important;
     top: -9999px !important;
     left: -9999px !important;
@@ -191,8 +159,8 @@ footer {
     flex-wrap: nowrap !important;
     flex-direction: row !important;
 }
-.gradio-container .tabs .tab-container[aria-hidden="true"] button,
-.gradio-container .tabs .tab-container.visually-hidden button {
+.tabs .tab-container[aria-hidden="true"] button,
+.tabs .tab-container.visually-hidden button {
     width: 1px !important;
     min-width: 1px !important;
     max-width: 1px !important;
@@ -203,13 +171,13 @@ footer {
     font-size: 1px !important;
     overflow: hidden !important;
 }
-.gradio-container .tabs .overflow-menu,
-.gradio-container .tabs .tab-container::after,
-.gradio-container .tabs button.selected::after {
+.tabs .overflow-menu,
+.tabs .tab-container::after,
+.tabs button.selected::after {
     display: none !important;
 }
 
-.gradio-container .tabs div[role="tablist"] {
+.tabs div[role="tablist"] {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
@@ -226,14 +194,14 @@ footer {
 }
 
 /* Subtabs (Tải ảnh lên | Đa góc chụp): LUÔN cố định 2 cột 50/50 trên mọi màn hình */
-.gradio-container .fd-subtabs div[role="tablist"] {
+.fd-subtabs div[role="tablist"] {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 6px !important;
     width: 100% !important;
 }
 
-.gradio-container .tabs div[role="tablist"] button {
+.tabs div[role="tablist"] button {
     width: 100% !important;
     height: 100% !important;
     min-height: 42px !important;
@@ -254,13 +222,13 @@ footer {
     transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-.gradio-container .tabs div[role="tablist"] button:hover {
+.tabs div[role="tablist"] button:hover {
     color: var(--text) !important;
     background: rgba(255, 255, 255, 0.04) !important;
 }
 
-.gradio-container .tabs div[role="tablist"] button.selected,
-.gradio-container .tabs div[role="tablist"] button[aria-selected="true"] {
+.tabs div[role="tablist"] button.selected,
+.tabs div[role="tablist"] button[aria-selected="true"] {
     color: #14110C !important;
     background: var(--gradient-brand) !important;
     border-color: transparent !important;
@@ -268,7 +236,7 @@ footer {
     box-shadow: 0 4px 16px rgba(254, 197, 28, 0.28) !important;
 }
 
-.gradio-container .tabs .tabitem {
+.tabs .tabitem {
     border: none !important;
     padding: 6px 0 !important;
     background: transparent !important;
@@ -292,16 +260,16 @@ footer {
 
 /* Accordion */
 .gr-accordion,
-.gradio-container .accordion {
+.accordion {
     background: var(--card) !important;
     border: 1px solid var(--border-strong) !important;
     border-radius: 11px !important;
     width: 100% !important;
     box-sizing: border-box !important;
 }
-.gradio-container .accordion > button.label-wrap,
+.accordion > button.label-wrap,
 .gr-accordion summary,
-.gradio-container .label-wrap {
+.label-wrap {
     color: var(--text) !important;
     background: transparent !important;
     font-weight: 600 !important;
@@ -331,11 +299,11 @@ footer {
 }
 
 /* ── Inputs / Selects / Checkboxes / Sliders (1 lớp nền/viền duy nhất) ── */
-.gradio-container input[type="text"],
-.gradio-container input[type="number"],
-.gradio-container textarea,
-.gradio-container [data-testid="dropdown"] .wrap,
-.gradio-container .wrap.svelte-1dv2vbb {
+input[type="text"],
+input[type="number"],
+textarea,
+[data-testid="dropdown"] .wrap,
+.wrap.svelte-1dv2vbb {
     background: var(--card) !important;
     color: var(--text) !important;
     border: 1px solid var(--border-strong) !important;
@@ -345,60 +313,60 @@ footer {
     box-sizing: border-box !important;
     box-shadow: none !important;
 }
-.gradio-container input[type="text"]:focus,
-.gradio-container input[type="number"]:focus,
-.gradio-container textarea:focus,
-.gradio-container [data-testid="dropdown"] .wrap:focus-within,
-.gradio-container .wrap.svelte-1dv2vbb:focus-within {
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+[data-testid="dropdown"] .wrap:focus-within,
+.wrap.svelte-1dv2vbb:focus-within {
     border-color: var(--amber) !important;
     box-shadow: 0 0 0 1px rgba(254, 197, 28, 0.3) !important;
 }
-.gradio-container .secondary-wrap,
-.gradio-container .wrap-inner {
+.secondary-wrap,
+.wrap-inner {
     border: none !important;
     background: transparent !important;
     min-height: 42px !important;
     box-shadow: none !important;
 }
-.gradio-container .secondary-wrap input,
-.gradio-container [data-testid="dropdown"] input {
+.secondary-wrap input,
+[data-testid="dropdown"] input {
     border: none !important;
     background: transparent !important;
     min-height: 0 !important;
     box-shadow: none !important;
 }
-.gradio-container ul.options {
+ul.options {
     background: var(--bg-elevated) !important;
     border: 1px solid var(--border-strong) !important;
     border-radius: 11px !important;
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55) !important;
 }
-.gradio-container ul.options li.item {
+ul.options li.item {
     background: transparent !important;
     color: var(--text) !important;
 }
-.gradio-container ul.options li.item:hover,
-.gradio-container ul.options li.item.active {
+ul.options li.item:hover,
+ul.options li.item.active {
     background: var(--amber-soft) !important;
     color: var(--amber) !important;
 }
-.gradio-container label > span,
-.gradio-container .block > label > span,
-.gradio-container [data-testid="block-info"] {
+label > span,
+.block > label > span,
+[data-testid="block-info"] {
     color: var(--text-muted) !important;
     font-weight: 600 !important;
     font-size: 13px !important;
     margin-bottom: 5px !important;
 }
-.gradio-container label.svelte-1pi664o,
-.gradio-container .checkbox-wrap {
+label.svelte-1pi664o,
+.checkbox-wrap {
     padding-top: 6px !important;
 }
-.gradio-container input[type="range"] {
+input[type="range"] {
     accent-color: var(--amber) !important;
 }
-.gradio-container input[type="checkbox"]:checked,
-.gradio-container input[type="radio"]:checked {
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
     accent-color: var(--amber) !important;
     background-color: var(--amber) !important;
     border-color: var(--amber) !important;
@@ -406,8 +374,8 @@ footer {
 
 [data-testid="image"],
 [data-testid="gallery"],
-.gradio-container .image-container,
-.gradio-container .upload-container {
+.image-container,
+.upload-container {
     background: var(--bg-elevated) !important;
     border: 1px solid var(--border) !important;
     border-radius: var(--radius-md) !important;
@@ -532,7 +500,7 @@ footer {
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────── */
-.gradio-container button.primary {
+button.primary {
     background: var(--gradient-brand) !important;
     color: #14110C !important;
     border: none !important;
@@ -542,12 +510,12 @@ footer {
     box-shadow: 0 5px 16px rgba(254, 197, 28, 0.28) !important;
     transition: all 0.2s ease !important;
 }
-.gradio-container button.primary:hover {
+button.primary:hover {
     filter: brightness(1.07) !important;
     transform: translateY(-1px);
     box-shadow: 0 7px 22px rgba(254, 197, 28, 0.36) !important;
 }
-.gradio-container button.secondary {
+button.secondary {
     background: var(--card) !important;
     color: var(--text) !important;
     border: 1px solid var(--border-strong) !important;
@@ -556,7 +524,7 @@ footer {
     min-height: 44px !important;
     transition: all 0.2s ease !important;
 }
-.gradio-container button.secondary:hover {
+button.secondary:hover {
     border-color: var(--amber-border) !important;
     color: var(--amber) !important;
     background: var(--amber-soft) !important;
@@ -580,20 +548,20 @@ footer {
     gap: 10px !important;
     width: 100% !important;
 }
-.gradio-container table {
+table {
     background: var(--card) !important;
     border: 1px solid var(--border) !important;
     border-radius: var(--radius-md) !important;
     overflow: hidden !important;
     width: 100% !important;
 }
-.gradio-container th {
+th {
     background: var(--card-soft) !important;
     color: var(--amber) !important;
     font-weight: 700 !important;
     border-color: var(--border) !important;
 }
-.gradio-container td {
+td {
     color: var(--text-muted) !important;
     border-color: var(--border) !important;
 }
@@ -615,16 +583,16 @@ footer {
 }
 .fd-chatbot .message p,
 .fd-chatbot .message li,
-.gradio-container .markdown-text p,
-.gradio-container .markdown-text li,
-.gradio-container .markdown-text h1,
-.gradio-container .markdown-text h2,
-.gradio-container .markdown-text h3,
-.gradio-container .markdown-text strong {
+.markdown-text p,
+.markdown-text li,
+.markdown-text h1,
+.markdown-text h2,
+.markdown-text h3,
+.markdown-text strong {
     color: var(--text) !important;
 }
 .fd-chatbot .message code,
-.gradio-container .markdown-text code {
+.markdown-text code {
     background: var(--card-soft) !important;
     color: var(--amber) !important;
 }
@@ -642,10 +610,6 @@ footer {
 
 /* ── Tablet & Mobile Responsive (mọi kích thước điện thoại từ 320px đến 899px) ── */
 @media (max-width: 899px) {
-    .gradio-container {
-        overflow-x: clip !important;
-        padding: 62px 14px 24px 14px !important;
-    }
     .fd-layout-row {
         flex-direction: column-reverse !important;
     }
@@ -672,15 +636,15 @@ footer {
         grid-template-columns: 1fr !important;
     }
     /* Cố định lưới 2x2 + 1 cho thanh tab trên mọi điện thoại/máy tính bảng */
-    .gradio-container .fd-tabs > .tab-wrapper > div[role="tablist"] {
+    .fd-tabs > .tab-wrapper > div[role="tablist"] {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         grid-auto-rows: 1fr !important;
         gap: 6px !important;
     }
-    .gradio-container .fd-tabs > .tab-wrapper > div[role="tablist"] button:nth-child(5):last-child {
+    .fd-tabs > .tab-wrapper > div[role="tablist"] button:nth-child(5):last-child {
         grid-column: 1 / -1 !important;
     }
-    .gradio-container .tabs div[role="tablist"] button {
+    .tabs div[role="tablist"] button {
         font-size: clamp(11px, 2.9vw, 13px) !important;
         padding: 8px 6px !important;
         min-height: 44px !important;
@@ -711,7 +675,7 @@ footer {
         width: 100% !important;
         flex: none !important;
     }
-    .gradio-container table {
+    table {
         display: block !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch !important;
@@ -719,12 +683,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-    .gradio-container {
-        padding: 58px 8px 20px 8px !important;
-    }
-    .gradio-container > .main,
-    .gradio-container .main > .wrap,
-    .gradio-container .contain,
     .fd-layout-row,
     .fd-layout-row > .column {
         padding-left: 0 !important;
