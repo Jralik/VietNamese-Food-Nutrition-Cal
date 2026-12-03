@@ -346,7 +346,7 @@ import logging
 import torch
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-if DEVICE == "cpu" and os.environ.get("SPACES_ZERO_GPU", "").lower() != "true":
+if DEVICE == "cpu" and os.environ.get("SPACES_ZERO_GPU", "").strip().lower() not in ("1", "true", "yes"):
     # A silent CPU fallback once hid a GPU outage: the volume pipeline ran
     # ~5x slower (~17s vs ~3s per request) with no visible cause. Surface
     # the reason once at import time. Skip probe on HF ZeroGPU startup where

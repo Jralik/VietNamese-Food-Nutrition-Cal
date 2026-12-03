@@ -1,11 +1,13 @@
-gradio==6.14.0
+gradio>=6.0.0
 spaces
 accelerate
-transformers>=4.48.0
+transformers>=5.0.0
 torch
 torchvision
 onnxruntime
 sam2>=1.0
+matplotlib
+seaborn
 opencv-python-headless
 pillow
 numpy

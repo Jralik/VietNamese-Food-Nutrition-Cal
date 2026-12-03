@@ -52,9 +52,9 @@ except ImportError:
     spaces = None
     _HAS_SPACES = False
 
-IS_ZEROGPU = os.environ.get("SPACES_ZERO_GPU", "").lower() == "true"
+IS_ZEROGPU = os.environ.get("SPACES_ZERO_GPU", "").strip().lower() in ("1", "true", "yes")
 ENABLE_QWEN_ZEROGPU = (
-    os.environ.get("ENABLE_QWEN_ZEROGPU", "").lower() in ("1", "true", "yes")
+    os.environ.get("ENABLE_QWEN_ZEROGPU", "").strip().lower() in ("1", "true", "yes")
     or IS_ZEROGPU
 )
 
@@ -205,10 +205,10 @@ _QWEN_CACHE: Dict[str, Any] = {}
 
 
 def _resolve_model_weight(local_path: str, hf_filename: str) -> str:
-    """Ưu tiên dùng weights tại chỗ; fallback tải từ Hugging Face Model Hub nếu cấu hình HF_DETECTION_REPO."""
+    """Ưu tiên dùng weights tại chỗ; fallback tải từ Hugging Face Model Hub minhunhooo/vietfood67-object-detection."""
     if os.path.exists(local_path):
         return local_path
-    repo_id = os.environ.get("HF_DETECTION_REPO", "").strip()
+    repo_id = os.environ.get("HF_DETECTION_REPO", "minhunhooo/vietfood67-object-detection").strip()
     if repo_id:
         try:
             from huggingface_hub import hf_hub_download  # type: ignore
