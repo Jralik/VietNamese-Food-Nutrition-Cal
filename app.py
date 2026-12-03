@@ -340,8 +340,20 @@ def build_demo() -> gr.Blocks:
         chat_txt.submit(fn=hb.chat_reply, inputs=[chat_txt, chatbot, llm_choice, app_state], outputs=[chatbot, chat_txt])
         clear_chat_btn.click(fn=lambda: ([], ""), outputs=[chatbot, chat_txt])
 
-        for sb in (sug_btn_1, sug_btn_2, sug_btn_3, sug_btn_4):
-            sb.click(fn=hb.chat_reply, inputs=[sb, chatbot, llm_choice, app_state], outputs=[chatbot, chat_txt])
+        for idx, sb in enumerate((sug_btn_1, sug_btn_2, sug_btn_3, sug_btn_4), start=1):
+            prompt_text = str(sb.value)
+
+            def _make_sug_handler(q: str):
+                def _ask(history, llm_sel, state):
+                    return hb.chat_reply(q, history, llm_sel, state)
+                return _ask
+
+            sb.click(
+                fn=_make_sug_handler(prompt_text),
+                inputs=[chatbot, llm_choice, app_state],
+                outputs=[chatbot, chat_txt],
+                api_name=f"ask_suggestion_{idx}",
+            )
 
     return demo
 
