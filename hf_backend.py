@@ -204,10 +204,28 @@ _MODELS_CACHE: Dict[str, Any] = {}
 _QWEN_CACHE: Dict[str, Any] = {}
 
 
+def _resolve_model_weight(local_path: str, hf_filename: str) -> str:
+    """Ưu tiên dùng weights tại chỗ; fallback tải từ Hugging Face Model Hub nếu cấu hình HF_DETECTION_REPO."""
+    if os.path.exists(local_path):
+        return local_path
+    repo_id = os.environ.get("HF_DETECTION_REPO", "").strip()
+    if repo_id:
+        try:
+            from huggingface_hub import hf_hub_download  # type: ignore
+
+            return hf_hub_download(repo_id=repo_id, filename=hf_filename)
+        except Exception as e:
+            print(f"[ModelHub] Không tải được '{hf_filename}' từ '{repo_id}': {e}")
+    return local_path
+
+
 def get_yolo_v10():
     if "v10" not in _MODELS_CACHE:
-        p_pt = "./model/yolov10/YOLOv10b_VietFood67_SGD_new_bigger.pt"
-        p_onnx = "./model/yolov26/best.onnx"
+        p_pt = _resolve_model_weight(
+            "./model/yolov10/YOLOv10b_VietFood67_SGD_new_bigger.pt",
+            "YOLOv10b_VietFood67_SGD_new_bigger.pt",
+        )
+        p_onnx = _resolve_model_weight("./model/yolov26/best.onnx", "best.onnx")
         if os.path.exists(p_pt):
             m = YOLO(p_pt)
             m.overrides["device"] = "cpu"
@@ -221,7 +239,7 @@ def get_yolo_v10():
 
 def get_yolo_v26_onnx():
     if "v26" not in _MODELS_CACHE:
-        p_onnx = "./model/yolov26/best.onnx"
+        p_onnx = _resolve_model_weight("./model/yolov26/best.onnx", "best.onnx")
         if os.path.exists(p_onnx):
             try:
                 _MODELS_CACHE["v26"] = YOLO(p_onnx, task="detect")
@@ -255,13 +273,14 @@ def _get_volume_pipeline(backend: str):
 # Nếu chạy trên Hugging Face ZeroGPU, nạp sẵn cấu trúc Qwen/Qwen3.5-4B ở global scope
 if ENABLE_QWEN_ZEROGPU:
     try:
-        from transformers import AutoModelForMultimodalLM, AutoProcessor  # type: ignore
+        import transformers  # type: ignore
 
-        _QWEN_ID = os.environ.get("HF_QWEN_MODEL", "Qwen/Qwen3.5-4B")
-        _QWEN_CACHE["processor"] = AutoProcessor.from_pretrained(_QWEN_ID)
-        _QWEN_CACHE["model"] = AutoModelForMultimodalLM.from_pretrained(
-            _QWEN_ID, dtype=torch.bfloat16
+        _qwen_cls = getattr(transformers, "AutoModelForMultimodalLM", None) or getattr(
+            transformers, "AutoModelForImageTextToText", None
         )
+        _QWEN_ID = os.environ.get("HF_QWEN_MODEL", "Qwen/Qwen3.5-4B")
+        _QWEN_CACHE["processor"] = transformers.AutoProcessor.from_pretrained(_QWEN_ID)
+        _QWEN_CACHE["model"] = _qwen_cls.from_pretrained(_QWEN_ID, dtype=torch.bfloat16)
         _QWEN_CACHE["id"] = _QWEN_ID
     except Exception as _qe:
         print(f"[Qwen ZeroGPU] Khởi tạo bị hoãn / fallback sang API: {_qe}")
@@ -1291,20 +1310,37 @@ def _generate_qwen_zerogpu(messages: List[Dict[str, str]]) -> str:
     processor = _QWEN_CACHE.get("processor")
     model = _QWEN_CACHE.get("model")
     if processor is None or model is None:
-        raise RuntimeError("Qwen3.5-4B chưa sẵn sàng trên ZeroGPU.")
+        raise RuntimeError("Qwen/Qwen3.5-4B chưa sẵn sàng trên ZeroGPU.")
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
     norm_msgs = [
         {"role": m["role"], "content": [{"type": "text", "text": str(m["content"])}]}
         for m in messages
     ]
-    inputs = processor.apply_chat_template(
-        norm_msgs, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt"
-    ).to(device)
+    template_kwargs = dict(
+        add_generation_prompt=True,
+        tokenize=True,
+        return_dict=True,
+        return_tensors="pt",
+    )
+    try:
+        inputs = processor.apply_chat_template(
+            norm_msgs, enable_thinking=False, **template_kwargs
+        ).to(device)
+    except TypeError:
+        inputs = processor.apply_chat_template(norm_msgs, **template_kwargs).to(device)
+
     with torch.no_grad():
-        out = model.generate(**inputs, max_new_tokens=512, temperature=0.15, do_sample=True, top_p=0.85)
+        out = model.generate(
+            **inputs,
+            max_new_tokens=650,
+            temperature=0.15,
+            do_sample=True,
+            top_p=0.85,
+        )
     gen_ids = out[0][inputs["input_ids"].shape[-1]:]
-    return processor.decode(gen_ids, skip_special_tokens=True).strip()
+    raw_text = processor.decode(gen_ids, skip_special_tokens=True).strip()
+    return re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
 
 
 def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động") -> str:
