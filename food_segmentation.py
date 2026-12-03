@@ -121,7 +121,9 @@ class SAM2Segmenter:
 
     def _load_model(self):
         """Lazy-load SAM2 model on first use."""
-        if self._predictor is not None:
+        if self._predictor is not None or (
+            getattr(self, "_use_hf_sam", False) and getattr(self, "_hf_model", None) is not None
+        ):
             return
 
         # 1. Try SAM2 via build_sam2 with local checkpoint (Fast & offline)
@@ -255,7 +257,7 @@ class SAM2Segmenter:
             scale_sam = 1.0
             image_sam = image_rgb
 
-        if self._available:
+        if self._available and not getattr(self, "_use_hf_sam", False) and self._predictor is not None:
             # Set the image once for all prompts with inference mode
             with torch.inference_mode():
                 self._predictor.set_image(image_sam)
