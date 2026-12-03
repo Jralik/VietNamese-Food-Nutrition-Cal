@@ -948,9 +948,8 @@ def _find_est(ests, bbox):
     return best if best_iou > 0.5 else None
 
 
-@_gpu_decorator(duration=90)
-def _single_scan_gpu_core(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
-    """Hàm tính toán lõi được bọc bởi @spaces.GPU cho ZeroGPU."""
+def _single_scan_core_impl(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
+    """Lõi nhận diện YOLO + phân đoạn 3D Depth (gọi trực tiếp trong GPU worker)."""
     pil_upright = ImageOps.exif_transpose(pil_img.convert("RGB"))
     vol_src = pil_upright.copy()
     vol_src.thumbnail((2000, 2000))
@@ -972,6 +971,12 @@ def _single_scan_gpu_core(pil_img: Image.Image, conf: float, use_ensemble: bool,
 
     annot_rgb = detected[0].plot()[:, :, ::-1]
     return vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, vol_err
+
+
+@_gpu_decorator(duration=35)
+def _single_scan_gpu_core(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
+    """Hàm tính toán 1 ảnh được bọc bởi @spaces.GPU cho ZeroGPU."""
+    return _single_scan_core_impl(pil_img, conf, use_ensemble, seg_backend)
 
 
 def run_single_scan(
@@ -1181,11 +1186,11 @@ def run_single_scan(
     )
 
 
-@_gpu_decorator(duration=120)
+@_gpu_decorator(duration=55)
 def _multiview_scan_gpu_core(images_with_names: List[Tuple[str, Image.Image]], conf: float, use_ensemble: bool, backend_key: str):
     records = []
     for idx, (fname, pil_img) in enumerate(images_with_names):
-        vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, _ = _single_scan_gpu_core(
+        vol_src, detected, annot_rgb, vol_res, yolo_s, vol_s, _ = _single_scan_core_impl(
             pil_img, conf, use_ensemble, backend_key
         )
         boxes = detected[0].boxes
@@ -1363,7 +1368,7 @@ def run_multiview_scan(
 
 
 # ── LLM Dispatch (ZeroGPU Qwen3.5 -> API -> Ollama -> Rule Engine) ───
-@_gpu_decorator(duration=60)
+@_gpu_decorator(duration=30)
 def _generate_qwen_zerogpu(messages: List[Dict[str, str]]) -> str:
     processor = _QWEN_CACHE.get("processor")
     model = _QWEN_CACHE.get("model")
@@ -1393,7 +1398,7 @@ def _generate_qwen_zerogpu(messages: List[Dict[str, str]]) -> str:
     if pad_id is None:
         pad_id = getattr(tok, "eos_token_id", None)
     gen_kwargs: Dict[str, Any] = dict(
-        max_new_tokens=650,
+        max_new_tokens=450,
         temperature=0.15,
         do_sample=True,
         top_p=0.85,
