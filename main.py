@@ -450,17 +450,10 @@ def _render_multiview_mode(confidence, model1):
 # ═════════════════════════════════════════════════════════════════════
 def render_chat_tab():
     provider = resolve_llm_backend()
-    hdr_c1, hdr_c2 = st.columns([5, 1.3], vertical_alignment="center")
-    with hdr_c1:
-        st.markdown(ui.section_header(
-            "💬 Tư vấn Dinh dưỡng",
-            "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn lành mạnh dựa trên bữa ăn "
-            "vừa quét và thể trạng của bạn."), unsafe_allow_html=True)
-    with hdr_c2:
-        if st.session_state.get("chat_messages"):
-            if st.button("🗑️ Xóa hội thoại", key="clear_chat_btn", width="stretch"):
-                st.session_state.chat_messages = []
-                st.rerun()
+    st.markdown(ui.section_header(
+        "💬 Tư vấn Dinh dưỡng",
+        "Hỏi về calo, tỷ lệ dinh dưỡng, thực đơn lành mạnh dựa trên bữa ăn "
+        "vừa quét và thể trạng của bạn."), unsafe_allow_html=True)
 
     api_key = get_secret("GEMINI_API_KEY")
     cerebras_api_key = get_secret("CEREBRAS_API_KEY")
@@ -518,6 +511,13 @@ def render_chat_tab():
 
     if "chat_messages" not in st.session_state:
         st.session_state.chat_messages = []
+
+    if st.session_state.chat_messages:
+        _, clear_col = st.columns([4.8, 1.4])
+        with clear_col:
+            if st.button("🗑️ Xóa hội thoại", key="clear_chat_btn", width="stretch"):
+                st.session_state.chat_messages = []
+                st.rerun()
 
     chat_container = st.container(height=620, border=True)
 
