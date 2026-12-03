@@ -543,11 +543,22 @@ def render_chat_tab():
             ]
             last_dishes = st.session_state.get("last_detected_dishes")
             if last_dishes:
-                dishes_names = list(last_dishes.keys())
-                if dishes_names:
-                    suggestions.insert(0, f"Tư vấn bữa ăn vừa quét ({', '.join(dishes_names)}), trừ calo theo TDEE và gợi ý bữa ăn tiếp theo")
-                    if len(suggestions) > 4:
-                        suggestions.pop()
+                import re as _re
+                short_names = [
+                    _re.sub(r"\s*\([^)]*\)\s*", " ", str(n)).strip() or str(n)
+                    for n in last_dishes.keys()
+                ]
+                dishes_label = ", ".join(short_names[:3])
+                last_n = st.session_state.get("last_total_nutrition") or {}
+                tot_k = float(last_n.get("Calories", 0) or 0)
+                rda_k = float((st.session_state.get("user_rda") or {}).get("Calories", 2000) or 2000)
+                rem_k = max(0.0, rda_k - tot_k)
+                suggestions.insert(
+                    0,
+                    f"Phân tích món {dishes_label} vừa quét ({tot_k:.0f} kcal): trừ calo còn lại hôm nay ({rem_k:.0f} kcal) và gợi ý các món tiếp theo đủ mục tiêu",
+                )
+                if len(suggestions) > 4:
+                    suggestions.pop()
             cols = st.columns(2)
             for idx, sug in enumerate(suggestions):
                 col = cols[idx % 2]
@@ -970,11 +981,51 @@ def render_about_tab():
 # ═════════════════════════════════════════════════════════════════════
 def render_guide_tab():
     st.markdown(ui.section_header(
-        "📘 Hướng dẫn sử dụng",
-        "Tóm tắt 4 bước sử dụng và mẹo chụp ảnh nhanh."),
+        "📘 Hướng dẫn sử dụng & Marker ArUco 30 mm",
+        "Tóm tắt 4 bước sử dụng, tải tờ Marker ArUco chuẩn A4 và hướng dẫn đặt marker cạnh món ăn."),
         unsafe_allow_html=True)
 
     st.markdown(ui.user_guide_cards(), unsafe_allow_html=True)
+
+    st.markdown(ui.divider_dot("Tải & đặt Marker ArUco 30 mm cạnh món ăn"), unsafe_allow_html=True)
+    aruco_pdf = Path("assets/aruco/Online ArUco marker sheet generator.pdf")
+    aruco_png = Path("assets/aruco/aruco_marker_sheet_30mm.png")
+    with st.container(border=True):
+        a1, a2 = st.columns([1, 1.2], gap="large")
+        with a1:
+            if aruco_png.exists():
+                st.image(str(aruco_png), caption="Tờ in Marker ArUco 30 mm (DICT_ARUCO_ORIGINAL · ID 0–10)", width="stretch")
+            dl_c1, dl_c2 = st.columns(2, gap="small")
+            with dl_c1:
+                if aruco_pdf.exists():
+                    st.download_button(
+                        "📥 Tải Tờ Marker (PDF A4)",
+                        data=aruco_pdf.read_bytes(),
+                        file_name="Online ArUco marker sheet generator.pdf",
+                        mime="application/pdf",
+                        type="primary",
+                        width="stretch",
+                        key="dl_aruco_pdf_btn",
+                    )
+            with dl_c2:
+                if aruco_png.exists():
+                    st.download_button(
+                        "🖼️ Tải Ảnh Marker (PNG)",
+                        data=aruco_png.read_bytes(),
+                        file_name="aruco_marker_sheet_30mm.png",
+                        mime="image/png",
+                        width="stretch",
+                        key="dl_aruco_png_btn",
+                    )
+        with a2:
+            st.markdown("""
+#### 📐 Hướng dẫn sử dụng Marker ArUco 30 mm chuẩn
+1. **In đúng tỷ lệ 100% (`Actual size / Không phóng to thu nhỏ`) trên giấy A4**: tờ marker gồm 11 thẻ (`ID 0–10`, bộ `DICT_ARUCO_ORIGINAL`), mỗi ô vuông đen có cạnh đúng **30 mm × 30 mm**.
+2. **Cắt thẻ chừa nguyên viền trắng tối thiểu 5 mm**: không cắt sát mép đen để thuật toán bắt đủ 4 góc marker.
+3. **Đặt marker phẳng trên mặt bàn, sát cạnh tô/đĩa (2–5 cm)**: ngang cùng mặt phẳng bàn với đáy tô/đĩa — không kê lên thành bát hay uốn cong giấy.
+4. **Giữ trọn cả marker lẫn món ăn trong khung hình**: chụp góc nghiêng nhẹ **15°–35°**, đủ sáng, tránh bóng tay, đũa muỗng hay ánh đèn lóa che góc đen.
+5. **Kiểm tra sau khi quét**: khi ảnh `Thước đo tỷ lệ (mm/px)` hiện khung xanh quanh marker (`aruco_marker`), khối lượng (g) và calo đã được hiệu chuẩn theo kích thước thực tế.
+            """)
 
     st.markdown(ui.divider_dot("Mẹo chụp ảnh chuẩn"), unsafe_allow_html=True)
     g1, g2 = st.columns(2, gap="large")
@@ -984,7 +1035,7 @@ def render_guide_tab():
             st.markdown("""
             - Đặt marker ArUco 30 mm phẳng ngay cạnh tô hoặc đĩa.
             - Chụp đủ sáng, góc nghiêng nhẹ 15°–35° để rõ chiều cao món.
-            - Dùng Đa góc chụp (2–5 ảnh) nếu mâm có nhiều món hoặc tô sâu.
+            - Dùng Đa góc chụp (2–6 ảnh) nếu mâm có nhiều món hoặc tô sâu.
             """)
     with g2:
         with st.container(border=True):
