@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════
    FoodDetector AI — Gradio 6 Styling ("Bếp Việt về đêm")
    Gắn đè lên general-style.css để đồng bộ giao diện tối/hổ phách
-   100% với bản Streamlit trên nhánh main, phủ full chiều ngang màn hình.
+   100% với bản Streamlit trên nhánh main, chuẩn responsive Desktop & Mobile.
    ═══════════════════════════════════════════════════════════════════ */
 
 :root {
@@ -84,28 +84,41 @@ footer {
     fill: #FEC51C !important;
 }
 
-/* Đảm bảo không có nền xám/trắng thừa từ wrapper mặc định của Gradio */
-.gradio-container .block,
+/* ── Triệt tiêu toàn bộ nền/viền xám mặc định từ Gradio BaseForm/Block ── */
 .gradio-container .form,
+.gradio-container .styler,
+.gradio-container .block,
+.gradio-container .wrap-inner,
+.gradio-container fieldset,
+.gradio-container .container,
 .gradio-container .html-container,
 .gradio-container .prose,
-.gradio-container fieldset,
 .gradio-container .gap {
     background: transparent !important;
+    background-color: transparent !important;
     box-shadow: none !important;
+    border-color: transparent !important;
 }
+.gradio-container .form,
 .gradio-container .block {
-    border-color: var(--border) !important;
+    border-width: 0 !important;
+    padding: 0 !important;
 }
-.kpi-value,
-.kpi-value *,
-.status-pill,
-.sidebar-card * {
-    box-shadow: none;
+.gradio-container .row {
+    gap: 12px !important;
+    align-items: stretch !important;
 }
+.gradio-container .row > div,
+.gradio-container .column > div,
+.gradio-container .form > div {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
 .kpi-value,
 .kpi-value * {
     background: transparent !important;
+    box-shadow: none !important;
 }
 .status-pill.ok {
     background: rgba(74, 222, 128, 0.12) !important;
@@ -127,9 +140,9 @@ footer {
     box-shadow: var(--shadow-soft) !important;
     align-self: flex-start !important;
 }
-@media (min-width: 960px) {
+@media (min-width: 900px) {
     .fd-sidebar {
-        max-width: 310px !important;
+        max-width: 300px !important;
     }
 }
 .fd-sidebar * {
@@ -138,10 +151,21 @@ footer {
 .fd-sidebar strong, .fd-sidebar b {
     color: var(--text) !important;
 }
+.fd-sidebar a {
+    color: var(--amber) !important;
+    text-decoration: none !important;
+}
+.fd-sidebar a:hover {
+    text-decoration: underline !important;
+}
 
-/* ── Tabs (Segmented Pill Bar) ────────────────────────────────────── */
-.fd-tabs > .tab-wrapper,
-.fd-tabs div[role="tablist"] {
+/* ── Tabs (Segmented Pill Bar — hiện đủ cả 5 tab trên Desktop & Mobile) ── */
+.gradio-container .tabs > .tab-wrapper,
+.gradio-container .tabs .tab-wrapper {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 6px !important;
@@ -151,29 +175,86 @@ footer {
     padding: 6px !important;
     box-shadow: var(--shadow-soft) !important;
     margin-bottom: 0.75rem !important;
-    border-bottom: none !important;
+}
+.gradio-container .tabs .tab-container,
+.gradio-container .tabs div[role="tablist"] {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex: 1 1 100% !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+.gradio-container .tabs .tab-container::after,
+.gradio-container .tabs button.selected::after,
+.gradio-container .tabs .overflow-menu.hide {
+    display: none !important;
 }
 
-.fd-tabs button[role="tab"] {
+/* Khi màn hình hẹp khiến Svelte đẩy tab 3..5 sang .overflow-menu, bung thẳng thành hàng pill thứ 2 */
+.gradio-container .tabs .overflow-menu:not(.hide) {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    display: block !important;
+}
+.gradio-container .tabs .overflow-menu:not(.hide) > button {
+    display: none !important;
+}
+.gradio-container .tabs .overflow-menu:not(.hide) .overflow-dropdown {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+}
+
+.gradio-container .tabs .tab-container button,
+.gradio-container .tabs .overflow-dropdown button {
     flex: 1 1 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
     justify-content: center !important;
-    padding: 10px 18px !important;
+    text-align: center !important;
+    padding: 9px 14px !important;
     border-radius: 11px !important;
-    font-size: 14px !important;
+    font-size: 13.5px !important;
     font-weight: 600 !important;
     color: var(--text-muted) !important;
     background: transparent !important;
     border: 1px solid transparent !important;
+    white-space: nowrap !important;
     transition: all 0.22s ease !important;
 }
 
-.fd-tabs button[role="tab"]:hover {
+.gradio-container .tabs .tab-container button:hover,
+.gradio-container .tabs .overflow-dropdown button:hover {
     color: var(--text) !important;
     background: rgba(255, 255, 255, 0.04) !important;
 }
 
-.fd-tabs button[role="tab"].selected,
-.fd-tabs button[role="tab"][aria-selected="true"] {
+.gradio-container .tabs .tab-container button.selected,
+.gradio-container .tabs .tab-container button[aria-selected="true"],
+.gradio-container .tabs .overflow-dropdown button.selected {
     color: #14110C !important;
     background: var(--gradient-brand) !important;
     border-color: transparent !important;
@@ -181,39 +262,50 @@ footer {
     box-shadow: 0 4px 16px rgba(254, 197, 28, 0.28) !important;
 }
 
-.fd-tabs .tabitem {
+.gradio-container .tabs .tabitem {
     border: none !important;
-    padding: 6px 2px !important;
+    padding: 6px 0 !important;
     background: transparent !important;
 }
 
-/* ── Cards / Panels / Accordions / Plot ───────────────────────────── */
-.fd-panel, .gr-box, .gr-panel, .gr-form {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.024) 0%, var(--bg-elevated) 100%) !important;
+/* ── Panel đồng nhất (chỉ viền ngoài .fd-panel, bên trong cân đều) ── */
+.fd-panel {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.025) 0%, var(--bg-elevated) 100%) !important;
     border: 1px solid var(--border) !important;
     border-radius: var(--radius-lg) !important;
     box-shadow: var(--shadow-soft) !important;
-}
-.fd-panel {
-    padding: 16px 18px !important;
+    padding: 18px 20px !important;
     margin-bottom: 12px !important;
 }
+.fd-panel > .form,
+.fd-panel .form,
+.fd-panel .gr-row {
+    width: 100% !important;
+    gap: 12px !important;
+}
 
+/* Accordion */
 .gr-accordion,
 .gradio-container .accordion {
-    background: var(--bg-elevated) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: var(--radius-md) !important;
+    background: var(--card) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 11px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
 }
+.gradio-container .accordion > button.label-wrap,
 .gr-accordion summary,
-.gr-accordion button.label-wrap,
 .gradio-container .label-wrap {
     color: var(--text) !important;
-    background: var(--card) !important;
+    background: transparent !important;
     font-weight: 600 !important;
-    border-radius: var(--radius-md) !important;
+    padding: 11px 14px !important;
+    border-radius: 11px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
 }
 
+/* Plotly */
 [data-testid="plot"],
 .gr-plot,
 .plot-container,
@@ -231,52 +323,57 @@ footer {
 .fd-panel .js-plotly-plot {
     border: none !important;
 }
-.fd-sidebar a {
-    color: var(--amber) !important;
-    text-decoration: none !important;
-}
-.fd-sidebar a:hover {
-    text-decoration: underline !important;
-}
-[data-testid="plot"] .label-wrap,
-[data-testid="plot"] > label {
-    background: var(--card) !important;
-    color: var(--text-muted) !important;
-}
 
-/* ── Inputs / Selects / Radio / Sliders / Image / Gallery ─────────── */
-.gradio-container input,
+/* ── Inputs / Selects / Checkboxes / Sliders (1 lớp nền/viền duy nhất) ── */
+.gradio-container input[type="text"],
+.gradio-container input[type="number"],
 .gradio-container textarea,
-.gradio-container select,
-.gradio-container .wrap-inner,
-.gradio-container .secondary-wrap {
+.gradio-container [data-testid="dropdown"] .wrap,
+.gradio-container .wrap.svelte-1dv2vbb {
     background: var(--card) !important;
     color: var(--text) !important;
-    border-color: var(--border-strong) !important;
+    border: 1px solid var(--border-strong) !important;
     border-radius: 11px !important;
+    min-height: 44px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
 }
-.gradio-container ul.options,
-.gradio-container ul.options li.item {
+.gradio-container input[type="text"]:focus,
+.gradio-container input[type="number"]:focus,
+.gradio-container textarea:focus,
+.gradio-container [data-testid="dropdown"] .wrap:focus-within,
+.gradio-container .wrap.svelte-1dv2vbb:focus-within {
+    border-color: var(--amber) !important;
+    box-shadow: 0 0 0 1px rgba(254, 197, 28, 0.3) !important;
+}
+.gradio-container .secondary-wrap,
+.gradio-container .wrap-inner {
+    border: none !important;
+    background: transparent !important;
+    min-height: 42px !important;
+    box-shadow: none !important;
+}
+.gradio-container .secondary-wrap input,
+.gradio-container [data-testid="dropdown"] input {
+    border: none !important;
+    background: transparent !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+}
+.gradio-container ul.options {
     background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 11px !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55) !important;
+}
+.gradio-container ul.options li.item {
+    background: transparent !important;
     color: var(--text) !important;
-    border-color: var(--border) !important;
 }
 .gradio-container ul.options li.item:hover,
 .gradio-container ul.options li.item.active {
     background: var(--amber-soft) !important;
-    color: var(--amber) !important;
-}
-.gradio-container [role="radiogroup"] label,
-.gradio-container .checkbox-group label {
-    background: var(--card) !important;
-    color: var(--text) !important;
-    border: 1px solid var(--border-strong) !important;
-    border-radius: 10px !important;
-}
-.gradio-container [role="radiogroup"] label.selected,
-.gradio-container [role="radiogroup"] label:has(input:checked) {
-    background: var(--amber-soft) !important;
-    border-color: var(--amber-border) !important;
     color: var(--amber) !important;
 }
 .gradio-container label > span,
@@ -285,6 +382,11 @@ footer {
     color: var(--text-muted) !important;
     font-weight: 600 !important;
     font-size: 13px !important;
+    margin-bottom: 5px !important;
+}
+.gradio-container label.svelte-1pi664o,
+.gradio-container .checkbox-wrap {
+    padding-top: 6px !important;
 }
 .gradio-container input[type="range"] {
     accent-color: var(--amber) !important;
@@ -292,6 +394,8 @@ footer {
 .gradio-container input[type="checkbox"]:checked,
 .gradio-container input[type="radio"]:checked {
     accent-color: var(--amber) !important;
+    background-color: var(--amber) !important;
+    border-color: var(--amber) !important;
 }
 
 [data-testid="image"],
@@ -311,6 +415,7 @@ footer {
     border: none !important;
     border-radius: 12px !important;
     font-weight: 800 !important;
+    min-height: 44px !important;
     box-shadow: 0 5px 16px rgba(254, 197, 28, 0.28) !important;
     transition: all 0.2s ease !important;
 }
@@ -325,6 +430,7 @@ footer {
     border: 1px solid var(--border-strong) !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
+    min-height: 44px !important;
     transition: all 0.2s ease !important;
 }
 .gradio-container button.secondary:hover {
@@ -333,7 +439,12 @@ footer {
     background: var(--amber-soft) !important;
 }
 
-/* ── Tables / DataFrame / Chatbot / Markdown ──────────────────────── */
+/* ── Tables / DataFrame / Chatbot / Grid ──────────────────────────── */
+.fd-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
 .gradio-container table {
     background: var(--card) !important;
     border: 1px solid var(--border) !important;
@@ -385,4 +496,65 @@ footer {
 
 .fd-sug-btn {
     font-size: 13px !important;
+    white-space: normal !important;
+    height: auto !important;
+    padding: 10px 12px !important;
+}
+
+/* ── Mobile Responsive (< 900px và < 640px) ───────────────────────── */
+@media (max-width: 899px) {
+    .fd-layout-row {
+        flex-direction: column-reverse !important;
+    }
+    .fd-sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 8px !important;
+    }
+    .fd-grid-3 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .gradio-container {
+        padding: 60px 10px 22px 10px !important;
+    }
+    .hero {
+        height: auto !important;
+        min-height: 210px !important;
+        max-height: none !important;
+        margin: 0.2rem 0 0.85rem 0 !important;
+    }
+    .hero-overlay {
+        position: relative !important;
+        padding: 16px 14px !important;
+        gap: 8px !important;
+    }
+    .hero-title {
+        font-size: 21px !important;
+        line-height: 1.18 !important;
+    }
+    .hero-subtitle {
+        font-size: 12px !important;
+    }
+    .hero-chips {
+        gap: 6px !important;
+    }
+    .hero-chip {
+        padding: 4px 10px !important;
+        font-size: 10.5px !important;
+    }
+    .gradio-container .tabs .tab-container button,
+    .gradio-container .tabs .overflow-dropdown button {
+        flex: 1 1 calc(50% - 6px) !important;
+        min-height: 38px !important;
+        padding: 8px 6px !important;
+        font-size: 12px !important;
+        white-space: normal !important;
+        line-height: 1.25 !important;
+    }
+    .fd-panel {
+        padding: 12px 12px !important;
+    }
 }

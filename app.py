@@ -74,7 +74,7 @@ def build_demo() -> gr.Blocks:
 
         gr.HTML('<div id="top-section"></div>' + ui.navbar())
 
-        with gr.Row(equal_height=False):
+        with gr.Row(equal_height=False, elem_classes=["fd-layout-row"]):
             # ── Sidebar trái (đồng bộ st.sidebar trên main.py) ───────────
             with gr.Column(scale=1, min_width=260, elem_classes=["fd-sidebar"]):
                 sidebar_box = gr.HTML(_init_sb)
@@ -176,7 +176,7 @@ def build_demo() -> gr.Blocks:
                         gr.HTML(ui.divider_dot("Chỉ số của bạn"))
                         health_kpi_html = gr.HTML(_init_kpi)
 
-                        with gr.Row(equal_height=False):
+                        with gr.Row(equal_height=False, elem_classes=["fd-layout-row"]):
                             with gr.Column(scale=1):
                                 health_bmi_macro_html = gr.HTML(_init_bmi_macro)
                             with gr.Column(scale=1):
@@ -335,7 +335,7 @@ def build_demo() -> gr.Blocks:
                             gr.Dataframe(value=hb.about_class_table_df(), interactive=False)
                         gr.HTML(ui.divider_dot("Quy trình xây dựng dữ liệu"))
                         gr.HTML("""
-                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;">
+                        <div class="fd-grid-3">
                             <div class="info-card">
                                 <div class="info-card-title">🔍 Thu thập dữ liệu</div>
                                 <p>Ảnh đa dạng góc chụp từ Google, Facebook, ShopeeFood, khung hình trích xuất từ YouTube/Shorts và ảnh chụp thực tế.</p>
@@ -551,16 +551,32 @@ def build_theme() -> gr.themes.Base:
         background_fill_primary_dark="#110E0A",
         background_fill_secondary="#18140F",
         background_fill_secondary_dark="#18140F",
-        block_background_fill="#18140F",
-        block_background_fill_dark="#18140F",
-        block_border_color="rgba(255, 245, 230, 0.08)",
-        block_border_color_dark="rgba(255, 245, 230, 0.08)",
-        block_label_background_fill="#1F1A14",
-        block_label_background_fill_dark="#1F1A14",
+        border_color_primary="rgba(255, 245, 230, 0.12)",
+        border_color_primary_dark="rgba(255, 245, 230, 0.12)",
+        border_color_accent="#FEC51C",
+        border_color_accent_dark="#FEC51C",
+        border_color_accent_subdued="rgba(254, 197, 28, 0.32)",
+        border_color_accent_subdued_dark="rgba(254, 197, 28, 0.32)",
+        block_background_fill="transparent",
+        block_background_fill_dark="transparent",
+        block_border_color="transparent",
+        block_border_color_dark="transparent",
+        block_border_width="0px",
+        block_border_width_dark="0px",
+        block_shadow="none",
+        block_shadow_dark="none",
+        block_padding="0px",
+        block_label_background_fill="transparent",
+        block_label_background_fill_dark="transparent",
+        block_label_border_width="0px",
+        block_label_border_width_dark="0px",
+        block_label_padding="0px 0px 4px 0px",
         block_label_text_color="#B8AC9B",
         block_label_text_color_dark="#B8AC9B",
         block_title_text_color="#FAF5EE",
         block_title_text_color_dark="#FAF5EE",
+        form_gap_width="12px",
+        layout_gap="14px",
         panel_background_fill="#18140F",
         panel_background_fill_dark="#18140F",
         panel_border_color="rgba(255, 245, 230, 0.08)",
@@ -575,6 +591,11 @@ def build_theme() -> gr.themes.Base:
         input_border_color_dark="rgba(255, 245, 230, 0.14)",
         input_border_color_focus="#FEC51C",
         input_border_color_focus_dark="#FEC51C",
+        input_border_width="1px",
+        input_border_width_dark="1px",
+        input_shadow="none",
+        input_shadow_dark="none",
+        shadow_drop="none",
         input_placeholder_color="#7D7264",
         input_placeholder_color_dark="#7D7264",
         checkbox_background_color="#1F1A14",
