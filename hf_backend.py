@@ -1347,7 +1347,15 @@ def run_single_scan(
             ing = ", ".join(f"{ci['class_name'].split('(')[0].strip()} ({ci['conf']}%)" for ci in g["contained_ingredients"])
             note += (f"<br>" if note else "") + f"<span class='portion-data-note'>🧩 Đã gộp: {ing}</span>"
         thumbs = g["thumbs"][0] if g["thumbs"] else ""
-        dish_cards_html.append(ui.dish_card(g["display_name"], g["conf"], gs, thumbs, chips, note))
+        item_cal = round(float(gn.get("Calories", 0) or 0))
+        item_summary = f"🍜 {g['display_name']} · {g['conf']}% — {item_cal} kcal"
+        card_html = ui.dish_card(g["display_name"], g["conf"], gs, thumbs, chips, note)
+        dish_cards_html.append(
+            f'<details class="fd-dish-expander">'
+            f'<summary class="fd-dish-summary">{item_summary}</summary>'
+            f'<div class="fd-dish-body">{card_html}</div>'
+            f'</details>'
+        )
         nutrition_data.append({
             "Món ăn": g["display_name"],
             "Tin cậy (%)": g["conf"],
@@ -1365,7 +1373,7 @@ def run_single_scan(
     donut_fig = ui.donut_macro_fig(total_nutrition["Protein"], total_nutrition["Fat"], total_nutrition["Carbs"], total_nutrition["Calories"])
     rda_html = ui.rda_panel(total_nutrition, (state or {}).get("user_rda"))
     df_out = pd.DataFrame(nutrition_data)
-    cards_out = f'<div class="result-panel">{"".join(dish_cards_html)}</div>' if dish_cards_html else ""
+    cards_out = "".join(dish_cards_html) if dish_cards_html else ""
 
     # Gallery ảnh phân tích 3D (mask overlay, depth, scale)
     vis_gallery = []
@@ -1842,7 +1850,7 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
         meal_plan = plan_remaining_meals(rem_kcal, rem_protein, goal_key, exclude_dishes=exclude_set, limit=3)
         cands = meal_plan["single_options"]
         cand_lines = "\n".join(
-            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
+            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
             for idx, m in enumerate(cands)
         )
         pair_txt = ""
@@ -1850,8 +1858,8 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             m1, m2 = meal_plan["two_meal_plan"]
             pair_txt = (
                 f"\n[CẶP 2 BỮA CÂN ĐỐI KHÔNG VƯỢT QUÁ ĐẠM ({meal_plan['pair_total_kcal']:.0f} kcal, {meal_plan['pair_total_protein']:.1f}g Protein vs thiếu {rem_protein:.1f}g)]:\n"
-                f"- Bữa tiếp theo: {m1['name']} (~{m1['portion_g']}g): {m1['calories_kcal']} kcal, {m1['protein_g']}g Protein\n"
-                f"- Bữa còn lại: {m2['name']} (~{m2['portion_g']}g): {m2['calories_kcal']} kcal, {m2['protein_g']}g Protein"
+                f"- Bữa tiếp theo: {m1['name']} ({m1['portion_g']}g): {m1['calories_kcal']} kcal, {m1['protein_g']}g Protein\n"
+                f"- Bữa còn lại: {m2['name']} ({m2['portion_g']}g): {m2['calories_kcal']} kcal, {m2['protein_g']}g Protein"
             )
         items_desc = "\n".join(
             f"- {it.get('name')}: {round(float(it.get('mass') or 0), 1)}g ({round(float((it.get('nutrition') or {}).get('Calories', 0)), 1)} kcal)"
@@ -1876,7 +1884,7 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
     elif user_rda:
         cands = suggest_next_meals(tgt_kcal * 0.4, tgt_protein * 0.4, goal_key, limit=3)
         cand_lines = "\n".join(
-            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
             for idx, m in enumerate(cands)
         )
         meal_context = f"\n\n[MỤC TIÊU NGÀY]: {tgt_kcal} kcal, {tgt_protein:.0f}g Protein.\n[GỢI Ý CSDL NIN (chỉ chọn 1 cho mỗi bữa)]:\n{cand_lines}"

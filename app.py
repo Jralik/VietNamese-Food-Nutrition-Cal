@@ -259,7 +259,10 @@ def build_demo() -> gr.Blocks:
 
                                 gr.HTML('<div class="section-title">📋 Bảng dinh dưỡng chi tiết</div>')
                                 single_df_out = gr.Dataframe(interactive=False, wrap=True)
-                                gr.HTML('<div class="section-title">🍽️ Chi tiết từng món & Đèn giao thông</div>')
+                                gr.HTML(
+                                    '<div class="section-title">🍽️ Chi tiết từng món</div>'
+                                    '<div class="section-sub">Màu của chip thể hiện mức độ dinh dưỡng theo hệ thống đèn giao thông.</div>'
+                                )
                                 single_cards_html = gr.HTML()
 
                                 with gr.Row(elem_classes=["fd-dl-3row"]):
@@ -313,7 +316,7 @@ def build_demo() -> gr.Blocks:
                                 variant="secondary",
                                 elem_classes=["fd-clear-chat-btn"],
                             )
-                        chatbot = gr.Chatbot(label="Hội thoại dinh dưỡng", height=430, elem_classes=["fd-chatbot"])
+                        chatbot = gr.Chatbot(show_label=False, height=480, elem_classes=["fd-chatbot"])
 
                         gr.Markdown("**💡 Câu hỏi gợi ý (tự động cập nhật theo món vừa quét & mục tiêu ngày):**")
                         with gr.Row(elem_classes=["fd-sug-row"]):
