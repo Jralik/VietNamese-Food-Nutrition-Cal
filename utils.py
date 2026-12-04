@@ -1801,7 +1801,7 @@ def detect_image_result(detected_image, model, source_image=None, image_path=Non
         st.session_state.last_total_nutrition = total_nutrition
         st.session_state.last_nutrition_items = nutrition_data
 
-        generate_nutrition_advice(count_dict_names, total_nutrition)
+        st.info("💡 Đã lưu bữa ăn vừa quét — chuyển sang tab **💬 Tư vấn dinh dưỡng** để xem nhận xét và gợi ý các món ăn tiếp theo.")
 
     else:
         st.markdown(ui.no_food_alert(), unsafe_allow_html=True)
@@ -2467,7 +2467,7 @@ def detect_multi_view_images(conf, uploaded_files, model):
         {"name": it["name"], "mass": it["mass_g"], "nutrition": it["nutrition"]}
         for it in consensus_items
     ]
-    generate_nutrition_advice(count_dict_names, full_12_nutrients)
+    st.info("💡 Đã lưu bữa ăn vừa quét — chuyển sang tab **💬 Tư vấn dinh dưỡng** để xem nhận xét và gợi ý các món ăn tiếp theo.")
 
 
 def detect_image(conf, uploaded_file, model, url=False):

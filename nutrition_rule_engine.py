@@ -786,12 +786,15 @@ def format_remaining_meals_md(
             if spare_kcal >= 180
             else ""
         )
-        parts.append(
-            f"**Phương án 2 bữa cân đối cho phần còn lại trong ngày** *(tổng cộng ~`{pk:.0f} kcal` · **`{pp:.1f}g` Protein**, khớp mức thiếu `{remaining_protein_g:.1f}g`, không dư thừa đạm)*:\n"
+        pair_body = (
+            f"**Phương án 2 bữa cân đối cho phần còn lại trong ngày** "
+            f"*(tổng cộng khoảng {pk:.0f} kcal · **{pp:.1f}g Protein**, khớp mức thiếu {remaining_protein_g:.1f}g, không dư thừa đạm)*:\n"
             f"- **Bữa kế tiếp:** **{m1['name']}** (~{m1['portion_g']}g): ~{m1['calories_kcal']} kcal · {m1['protein_g']}g Protein\n"
-            f"- **Bữa còn lại:** **{m2['name']}** (~{m2['portion_g']}g): ~{m2['calories_kcal']} kcal · {m2['protein_g']}g Protein\n"
-            f"*{extra_note.strip()}*"
+            f"- **Bữa còn lại:** **{m2['name']}** (~{m2['portion_g']}g): ~{m2['calories_kcal']} kcal · {m2['protein_g']}g Protein"
         )
+        if extra_note.strip():
+            pair_body += f"\n*{extra_note.strip()}*"
+        parts.append(pair_body)
 
     if opts:
         alt_lines = "\n".join(
@@ -806,6 +809,64 @@ def format_remaining_meals_md(
         parts.append(f"{header}\n{alt_lines}")
 
     return "\n\n".join(parts)
+
+
+def ensure_complete_meal_suggestions(
+    reply_text: str,
+    remaining_kcal: float,
+    remaining_protein_g: float,
+    goal: str = "maintain",
+    exclude_dishes: Optional[set] = None,
+    user_prompt: str = "",
+) -> str:
+    """Bảo đảm phản hồi LLM không bị cắt cụt hay bỏ sót mục 3 (gợi ý món ăn tiếp theo từ CSDL NIN)."""
+    text = (reply_text or "").strip()
+    if not text:
+        return text
+
+    # Gỡ dấu backtick bị mở dở nếu model bị cắt ngang câu
+    if text.count("`") % 2 == 1:
+        last_bt = text.rfind("`")
+        line_start = text.rfind("\n", 0, last_bt)
+        prefix = text[:line_start].rstrip() if line_start != -1 else ""
+        if prefix:
+            text = prefix + " *(nội dung câu đang dở đã được lược gọn)*"
+        else:
+            text = text.replace("`", "")
+
+    low_prompt = (user_prompt or "").lower()
+    asks_suggestions = any(
+        kw in low_prompt
+        for kw in ("gợi ý", "tiếp theo", "thực đơn", "còn lại", "mục tiêu", "ăn gì", "nên ăn")
+    )
+    if not asks_suggestions:
+        return text
+
+    plan = plan_remaining_meals(
+        remaining_kcal, remaining_protein_g, goal=goal, exclude_dishes=exclude_dishes, limit=3
+    )
+    candidate_names = [
+        str(m.get("name", "")).split("(")[0].strip().lower()
+        for m in (plan.get("two_meal_plan") or []) + (plan.get("single_options") or [])
+        if m.get("name")
+    ]
+    low_reply = text.lower()
+    has_section_3 = any(marker in low_reply for marker in ("### 3.", "**3.", "3. gợi ý", "3. đề xuất"))
+    has_candidate = any(name and name in low_reply for name in candidate_names)
+    looks_truncated = not text.rstrip().endswith((".", "!", "?", ")", "*", ":", "”", '"'))
+
+    if has_section_3 and has_candidate and not looks_truncated:
+        return text
+
+    if has_candidate and not looks_truncated and ("hoặc" in low_reply or "bữa kế tiếp" in low_reply):
+        return text
+
+    sug_md = format_remaining_meals_md(
+        remaining_kcal, remaining_protein_g, goal=goal, exclude_dishes=exclude_dishes, single_limit=3
+    )
+    if not sug_md:
+        return text
+    return f"{text.rstrip()}\n\n### 3. Gợi ý các món tiếp theo trong ngày (CSDL NIN)\n{sug_md}"
 
 
 def get_llm_advisory_contract() -> str:

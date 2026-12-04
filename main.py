@@ -512,6 +512,33 @@ def render_chat_tab():
     if "chat_messages" not in st.session_state:
         st.session_state.chat_messages = []
 
+    _banner_dishes = st.session_state.get("last_detected_dishes")
+    _banner_nutri = st.session_state.get("last_total_nutrition")
+    if isinstance(_banner_dishes, dict) and _banner_dishes and isinstance(_banner_nutri, dict):
+        _b_prof = st.session_state.get("user_profile") or {}
+        _b_rda = st.session_state.get("user_rda") or {}
+        _b_goal_vi = GOAL_VI.get(_b_prof.get("goal", "maintain"), "Giữ cân")
+        _b_tgt_k = int(round(float(_b_rda.get("Calories", 2000.0) or 2000.0)))
+        _b_tgt_p = round(float(_b_rda.get("Protein", 60.0) or 60.0), 1)
+        _b_tot_k = int(round(float(_banner_nutri.get("Calories", 0.0) or 0.0)))
+        _b_tot_p = round(float(_banner_nutri.get("Protein", 0.0) or 0.0), 1)
+        _b_rem_k = max(0, _b_tgt_k - _b_tot_k)
+        _b_rem_p = max(0.0, round(_b_tgt_p - _b_tot_p, 1))
+        _b_names = ", ".join(
+            re.sub(r"\s*\([^)]*\)\s*", " ", str(n)).strip() or str(n)
+            for n in _banner_dishes.keys()
+        )
+        st.markdown(
+            f'<div class="about-callout" style="margin-bottom:0.75rem;">'
+            f'<p style="margin:0 0 4px 0;">🍽️ <b>Bữa ăn đang nhớ từ Tab Quét:</b> {_b_names} '
+            f'(<code>{_b_tot_k} kcal</code> · <code>{_b_tot_p:.1f}g Protein</code>)</p>'
+            f'<p style="margin:0;color:var(--text-muted);">'
+            f'📐 <b>Phép trừ mục tiêu ({_b_goal_vi}):</b> <code>{_b_tgt_k} − {_b_tot_k} = {_b_rem_k} kcal</code> '
+            f'còn lại trong ngày (còn thiếu <code>{_b_rem_p:.1f}g</code> Protein) — chọn gợi ý bên dưới hoặc đặt câu hỏi để AI gợi ý món tiếp theo.</p>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
     if st.session_state.chat_messages:
         _, clear_col = st.columns([4.8, 1.4])
         with clear_col:
@@ -543,19 +570,18 @@ def render_chat_tab():
             ]
             last_dishes = st.session_state.get("last_detected_dishes")
             if last_dishes:
-                import re as _re
                 short_names = [
-                    _re.sub(r"\s*\([^)]*\)\s*", " ", str(n)).strip() or str(n)
+                    re.sub(r"\s*\([^)]*\)\s*", " ", str(n)).strip() or str(n)
                     for n in last_dishes.keys()
                 ]
                 dishes_label = ", ".join(short_names[:3])
                 last_n = st.session_state.get("last_total_nutrition") or {}
-                tot_k = float(last_n.get("Calories", 0) or 0)
-                rda_k = float((st.session_state.get("user_rda") or {}).get("Calories", 2000) or 2000)
-                rem_k = max(0.0, rda_k - tot_k)
+                tot_k = int(round(float(last_n.get("Calories", 0) or 0)))
+                rda_k = int(round(float((st.session_state.get("user_rda") or {}).get("Calories", 2000) or 2000)))
+                rem_k = max(0, rda_k - tot_k)
                 suggestions.insert(
                     0,
-                    f"Phân tích món {dishes_label} vừa quét ({tot_k:.0f} kcal): trừ calo còn lại hôm nay ({rem_k:.0f} kcal) và gợi ý các món tiếp theo đủ mục tiêu",
+                    f"Phân tích món {dishes_label} vừa quét ({tot_k} kcal): trừ calo còn lại hôm nay ({rem_k} kcal) và gợi ý các món tiếp theo đủ mục tiêu",
                 )
                 if len(suggestions) > 4:
                     suggestions.pop()
@@ -586,7 +612,15 @@ def render_chat_tab():
                         user_profile = st.session_state.get("user_profile")
                         user_rda = st.session_state.get("user_rda")
                         meal_context = ""
-                        from nutrition_rule_engine import plan_remaining_meals, suggest_next_meals
+                        from nutrition_rule_engine import (
+                            ensure_complete_meal_suggestions,
+                            plan_remaining_meals,
+                            suggest_next_meals,
+                        )
+                        goal_key = user_profile.get("goal", "maintain") if user_profile else "maintain"
+                        exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
+                        rem_kcal = 0.0
+                        rem_protein = 0.0
                         if last_nutri:
                             items_str = []
                             for it in last_items:
@@ -599,19 +633,19 @@ def render_chat_tab():
                                 items_str.append(f"- {it.get('name')}: khối lượng đo được là {m_g}g ({c_kcal} kcal, {p_g}g đạm, {f_g}g chất béo, {cb_g}g carb)")
                             
                             items_desc = "\n".join(items_str) if items_str else (", ".join(last_dishes.keys()) if last_dishes else "")
-                            tot_kcal = float(last_nutri.get("Calories", 0.0))
-                            tot_p = float(last_nutri.get("Protein", 0.0))
-                            tot_f = float(last_nutri.get("Fat", 0.0))
-                            tot_c = float(last_nutri.get("Carbs", 0.0))
+                            tot_kcal_raw = float(last_nutri.get("Calories", 0.0) or 0.0)
+                            tot_kcal = int(round(tot_kcal_raw))
+                            tot_p = round(float(last_nutri.get("Protein", 0.0) or 0.0), 1)
+                            tot_f = round(float(last_nutri.get("Fat", 0.0) or 0.0), 1)
+                            tot_c = round(float(last_nutri.get("Carbs", 0.0) or 0.0), 1)
 
-                            target_kcal = float(user_rda.get("Calories", 2000.0)) if user_rda else 2000.0
-                            target_protein = float(user_rda.get("Protein", 60.0)) if user_rda else 60.0
-                            goal_key = user_profile.get("goal", "maintain") if user_profile else "maintain"
+                            target_kcal = int(round(float(user_rda.get("Calories", 2000.0) if user_rda else 2000.0)))
+                            target_protein = round(float(user_rda.get("Protein", 60.0) if user_rda else 60.0), 1)
                             goal_str = GOAL_VI.get(goal_key, str(goal_key))
-                            rem_kcal = max(0.0, round(target_kcal - tot_kcal, 1))
+                            rem_kcal = float(max(0, target_kcal - tot_kcal))
                             rem_protein = max(0.0, round(target_protein - tot_p, 1))
+                            pct_kcal = round((tot_kcal / max(target_kcal, 1)) * 100)
 
-                            exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
                             meal_plan = plan_remaining_meals(
                                 remaining_kcal=rem_kcal,
                                 remaining_protein_g=rem_protein,
@@ -636,17 +670,15 @@ def render_chat_tab():
                             meal_context = (
                                 f"\n\n[DỮ LIỆU ĐỊNH LƯỢNG THỰC TẾ BỮA ĂN VỪA QUÉT]:\n"
                                 f"{items_desc}\n"
-                                f"• Năng lượng bữa vừa ăn: {tot_kcal:.1f} kcal (Protein: {tot_p:.1f}g, Fat: {tot_f:.1f}g, Carb: {tot_c:.1f}g).\n\n"
+                                f"• Năng lượng bữa vừa ăn: {tot_kcal} kcal (chiếm {pct_kcal}% mục tiêu ngày; Protein: {tot_p:.1f}g, Fat: {tot_f:.1f}g, Carb: {tot_c:.1f}g).\n\n"
                                 f"[MỤC TIÊU THỂ TRẠNG VÀ PHÉP TRỪ CALO CỦA NGƯỜI DÙNG]:\n"
-                                f"• Mục tiêu: {goal_str} | Mục tiêu cả ngày: {target_kcal:.0f} kcal, {target_protein:.1f}g Protein.\n"
-                                f"• PHÉP TÍNH TRỪ CALO CỤ THỂ: {target_kcal:.0f} kcal - {tot_kcal:.1f} kcal = CÒN LẠI {rem_kcal:.1f} kcal cho các bữa tiếp theo (Protein còn thiếu: {rem_protein:.1f}g).\n\n"
+                                f"• Mục tiêu: {goal_str} | Mục tiêu cả ngày: {target_kcal} kcal, {target_protein:.1f}g Protein.\n"
+                                f"• PHÉP TÍNH TRỪ CALO CỤ THỂ: {target_kcal} kcal - {tot_kcal} kcal = CÒN LẠI {rem_kcal:.0f} kcal cho các bữa tiếp theo (Protein còn thiếu: {rem_protein:.1f}g).\n\n"
                                 f"[LỰA CHỌN ĐƠN LẺ TỪ CSDL NIN]:\n{cand_lines}{pair_txt}\n\n"
-                                f"[QUY TẮC PHẢN HỒI BẮT BUỘC - LUÔN TRẢ LỜI ĐẦY ĐỦ 3 PHẦN DƯỚI ĐÂY]:\n"
-                                f"**Phần 1: Đánh giá bữa ăn vừa quét** - Nêu rõ tên món, khối lượng thực tế và con số {tot_kcal:.1f} kcal đo được. Nhận xét ngắn gọn 1 câu về tỷ lệ dinh dưỡng.\n"
-                                f"**Phần 2: Phép trừ calo trong ngày** - Trình bày rõ phép trừ: {target_kcal:.0f} kcal (Mục tiêu ngày) - {tot_kcal:.1f} kcal (Bữa vừa ăn) = Bạn còn lại **{rem_kcal:.1f} kcal** (và {rem_protein:.1f}g protein) cho các bữa còn lại.\n"
-                                f"**Phần 3: Gợi ý thực đơn cho phần còn lại trong ngày** - CHỈ ĐƯỢC CHỌN món trong danh sách [LỰA CHỌN ĐƠN LẺ] hoặc [CẶP 2 BỮA CÂN ĐỐI] ở trên: "
-                                f"nếu liệt kê các lựa chọn đơn lẻ PHẢI viết rõ chữ 'Hoặc' giữa các lựa chọn để người dùng biết chỉ chọn 1; nếu gợi ý 2 bữa cho cả ngày còn lại thì dùng cặp 2 bữa cân đối sao cho tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g (tránh dư thừa đạm; phần calo thiếu nhẹ bổ sung bằng rau/trái cây/tinh bột vừa phải).\n"
-                                f"TUYỆT ĐỐI KHÔNG tự bịa tên món lạ ngoài danh sách trên. Không sửa đổi số liệu."
+                                f"[QUY TẮC PHẢN HỒI BẮT BUỘC - VIẾT ĐẦY ĐỦ 3 PHẦN NGẮN GỌN, KHÔNG CẮT NGANG PHẦN 3, KHÔNG DÙNG DẤU BACKTICK `]:\n"
+                                f"### 1. Nhận xét bữa vừa quét (2 câu ngắn, nêu đúng tỷ lệ {pct_kcal}% mục tiêu ngày và {tot_kcal} kcal)\n"
+                                f"### 2. Phép trừ calo & protein còn lại ({target_kcal} - {tot_kcal} = {rem_kcal:.0f} kcal; {target_protein:.1f} - {tot_p:.1f} = {rem_protein:.1f}g Protein)\n"
+                                f"### 3. Gợi ý các món ăn tiếp theo trong ngày (CSDL NIN): liệt kê đầy đủ tên món, khối lượng (g), kcal và g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI có chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g. TUYỆT ĐỐI KHÔNG bịa tên món lạ."
                             )
                         elif user_rda:
                             target_kcal = float(user_rda.get("Calories", 2000.0))
@@ -685,6 +717,23 @@ def render_chat_tab():
                             f"{meal_context}"
                         )
 
+                        def _publish_reply(raw_text: str, extra_reasoning=None):
+                            cleaned = re.sub(r"<think>.*?</think>", "", str(raw_text or ""), flags=re.DOTALL).strip()
+                            if last_nutri and cleaned and not cleaned.startswith("❌"):
+                                cleaned = ensure_complete_meal_suggestions(
+                                    cleaned,
+                                    rem_kcal,
+                                    rem_protein,
+                                    goal=goal_key,
+                                    exclude_dishes=exclude_set,
+                                    user_prompt=prompt,
+                                )
+                            message_placeholder.markdown(cleaned)
+                            entry = {"role": "assistant", "content": cleaned}
+                            if extra_reasoning is not None:
+                                entry["reasoning_details"] = extra_reasoning
+                            st.session_state.chat_messages.append(entry)
+
                         if llm_provider == "Ollama (Local)":
                             ollama_host = st.session_state.get("ollama_host", "http://localhost:11434").rstrip("/")
                             model_id = st.session_state.get("ollama_model", "dinhduong-ai")
@@ -697,7 +746,7 @@ def render_chat_tab():
                                     "temperature": 0.15,
                                     "top_p": 0.85,
                                     "repeat_penalty": 1.15,
-                                    "num_predict": 500
+                                    "num_predict": 1200
                                 }
                             }
                             try:
@@ -722,8 +771,7 @@ def render_chat_tab():
                                                 
                                     final_disp = (f"> 💭 *Phân tích trung gian: {thinking_text[:120]}...*\n\n" if thinking_text else "") + response_text
                                     output = final_disp if final_disp.strip() else (thinking_text if thinking_text.strip() else "*(Không nhận được phản hồi từ mô hình)*")
-                                    message_placeholder.markdown(output)
-                                    st.session_state.chat_messages.append({"role": "assistant", "content": output})
+                                    _publish_reply(output)
                                 else:
                                     message_placeholder.markdown(f"❌ Lỗi từ Ollama (Mã lỗi {res.status_code}): {res.text}")
                             except Exception as e:
@@ -744,8 +792,7 @@ def render_chat_tab():
                             res = requests.post("https://api.cerebras.ai/v1/chat/completions", headers=headers, json=payload)
                             if res.status_code == 200:
                                 response_text = res.json()["choices"][0]["message"]["content"]
-                                message_placeholder.markdown(response_text)
-                                st.session_state.chat_messages.append({"role": "assistant", "content": response_text})
+                                _publish_reply(response_text)
                             else:
                                 message_placeholder.markdown(f"❌ Lỗi từ Cerebras API (Mã lỗi {res.status_code}): {res.text}")
                             return
@@ -777,12 +824,7 @@ def render_chat_tab():
                                 if reasoning_details:
                                     with st.expander("💭 Phân tích chi tiết"):
                                         st.write(reasoning_details)
-                                message_placeholder.markdown(response_text)
-                                st.session_state.chat_messages.append({
-                                    "role": "assistant",
-                                    "content": response_text,
-                                    "reasoning_details": reasoning_details
-                                })
+                                _publish_reply(response_text, extra_reasoning=reasoning_details)
                             else:
                                 message_placeholder.markdown(f"❌ Lỗi từ OpenRouter API (Mã lỗi {res.status_code}): {res.text}")
                             return
@@ -835,8 +877,7 @@ def render_chat_tab():
                                                 response_text = str(msg_obj["content"])
                                 if not response_text or not response_text.strip() or response_text.strip().lower() == "none":
                                     response_text = "❌ Không nhận được câu trả lời từ mô hình Cloudflare AI này (Phản hồi rỗng). Vui lòng đổi sang mô hình `@cf/meta/llama-3.1-8b-instruct` ở thanh bên."
-                                message_placeholder.markdown(response_text)
-                                st.session_state.chat_messages.append({"role": "assistant", "content": response_text})
+                                _publish_reply(response_text)
                             else:
                                 err_msg = f"❌ Lỗi từ Cloudflare Workers AI (Mã lỗi {res.status_code}): {res.text}"
                                 if res.status_code == 403 and "Free plan" in res.text:
@@ -850,9 +891,7 @@ def render_chat_tab():
                             model = genai.GenerativeModel(working_model, system_instruction=system_context)
                             chat = model.start_chat(history=[])
                             response = chat.send_message(prompt)
-                            response_text = response.text
-                            message_placeholder.markdown(response_text)
-                            st.session_state.chat_messages.append({"role": "assistant", "content": response_text})
+                            _publish_reply(response.text)
                         else:
                             models_to_try = []
                             try:
@@ -887,8 +926,7 @@ def render_chat_tab():
                                     else:
                                         break
                             if success:
-                                message_placeholder.markdown(response_text)
-                                st.session_state.chat_messages.append({"role": "assistant", "content": response_text})
+                                _publish_reply(response_text)
                             else:
                                 message_placeholder.markdown(f"❌ Đã xảy ra lỗi khi kết nối với Gemini API: {last_error}")
                     except Exception as e:
