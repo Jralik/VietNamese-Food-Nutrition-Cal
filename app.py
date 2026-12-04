@@ -338,14 +338,6 @@ def build_demo() -> gr.Blocks:
                             "📖 Về FoodDetector",
                             "Hệ thống nhận diện món ăn Việt Nam và phân tích dinh dưỡng tự động.",
                         ))
-                        gr.HTML("""
-                        <div class="about-callout">
-                            <p><b>🍜 FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
-                            với dữ liệu dinh dưỡng chuẩn quốc gia (Viện Dinh dưỡng — NIN) để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
-                            <p>Phiên bản triển khai trên <b>Hugging Face Spaces (Gradio + ZeroGPU)</b> hỗ trợ trực tiếp <b>Qwen3.5-4B</b>,
-                            cùng cấu hình dự phòng qua HF Inference API / Gemini / OpenRouter / Cerebras / Cloudflare.</p>
-                        </div>
-                        """)
                         gr.HTML(ui.divider_dot("Kiến trúc xử lý 4 bước"))
                         gr.HTML(ui.pipeline_steps())
                         with gr.Accordion("📋 Xem danh sách đầy đủ 68 lớp món ăn (VietFood67)", open=False):
