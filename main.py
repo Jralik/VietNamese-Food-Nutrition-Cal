@@ -586,7 +586,7 @@ def render_chat_tab():
                         user_profile = st.session_state.get("user_profile")
                         user_rda = st.session_state.get("user_rda")
                         meal_context = ""
-                        from nutrition_rule_engine import suggest_next_meals
+                        from nutrition_rule_engine import plan_remaining_meals, suggest_next_meals
                         if last_nutri:
                             items_str = []
                             for it in last_items:
@@ -612,17 +612,26 @@ def render_chat_tab():
                             rem_protein = max(0.0, round(target_protein - tot_p, 1))
 
                             exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
-                            cand_meals = suggest_next_meals(
+                            meal_plan = plan_remaining_meals(
                                 remaining_kcal=rem_kcal,
                                 remaining_protein_g=rem_protein,
                                 goal=goal_key,
                                 exclude_dishes=exclude_set,
                                 limit=3,
                             )
+                            cand_meals = meal_plan["single_options"]
                             cand_lines = "\n".join(
-                                f"- {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
-                                for m in cand_meals
-                            ) or "- Rau luộc + Canh thanh đạm (~400g): 129.5 kcal, Protein 11.1g"
+                                f"- Lựa chọn {idx + 1} (chỉ ăn 1 món này cho 1 bữa): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
+                                for idx, m in enumerate(cand_meals)
+                            ) or "- Lựa chọn 1: Rau luộc + Canh thanh đạm (~400g): 129.5 kcal, Protein 11.1g"
+                            pair_txt = ""
+                            if meal_plan.get("two_meal_plan"):
+                                m1, m2 = meal_plan["two_meal_plan"]
+                                pair_txt = (
+                                    f"\n[CẶP 2 BỮA CÂN ĐỐI KHÔNG VƯỢT QUÁ ĐẠM ({meal_plan['pair_total_kcal']:.0f} kcal, {meal_plan['pair_total_protein']:.1f}g Protein vs thiếu {rem_protein:.1f}g)]:\n"
+                                    f"- Bữa tiếp theo: {m1['name']} (~{m1['portion_g']}g): {m1['calories_kcal']} kcal, {m1['protein_g']}g Protein\n"
+                                    f"- Bữa còn lại: {m2['name']} (~{m2['portion_g']}g): {m2['calories_kcal']} kcal, {m2['protein_g']}g Protein"
+                                )
 
                             meal_context = (
                                 f"\n\n[DỮ LIỆU ĐỊNH LƯỢNG THỰC TẾ BỮA ĂN VỪA QUÉT]:\n"
@@ -631,13 +640,13 @@ def render_chat_tab():
                                 f"[MỤC TIÊU THỂ TRẠNG VÀ PHÉP TRỪ CALO CỦA NGƯỜI DÙNG]:\n"
                                 f"• Mục tiêu: {goal_str} | Mục tiêu cả ngày: {target_kcal:.0f} kcal, {target_protein:.1f}g Protein.\n"
                                 f"• PHÉP TÍNH TRỪ CALO CỤ THỂ: {target_kcal:.0f} kcal - {tot_kcal:.1f} kcal = CÒN LẠI {rem_kcal:.1f} kcal cho các bữa tiếp theo (Protein còn thiếu: {rem_protein:.1f}g).\n\n"
-                                f"[THỰC ĐƠN VIỆT NAM CHUẨN CSDL NIN ĐƯỢC GỢI Ý CHO BỮA TIẾP THEO]:\n"
-                                f"{cand_lines}\n\n"
+                                f"[LỰA CHỌN ĐƠN LẺ TỪ CSDL NIN]:\n{cand_lines}{pair_txt}\n\n"
                                 f"[QUY TẮC PHẢN HỒI BẮT BUỘC - LUÔN TRẢ LỜI ĐẦY ĐỦ 3 PHẦN DƯỚI ĐÂY]:\n"
                                 f"**Phần 1: Đánh giá bữa ăn vừa quét** - Nêu rõ tên món, khối lượng thực tế và con số {tot_kcal:.1f} kcal đo được. Nhận xét ngắn gọn 1 câu về tỷ lệ dinh dưỡng.\n"
                                 f"**Phần 2: Phép trừ calo trong ngày** - Trình bày rõ phép trừ: {target_kcal:.0f} kcal (Mục tiêu ngày) - {tot_kcal:.1f} kcal (Bữa vừa ăn) = Bạn còn lại **{rem_kcal:.1f} kcal** (và {rem_protein:.1f}g protein) cho các bữa còn lại.\n"
-                                f"**Phần 3: Gợi ý thực đơn cho bữa ăn tiếp theo** - CHỈ ĐƯỢC CHỌN 2 món trong danh sách [THỰC ĐƠN VIỆT NAM CHUẨN CSDL NIN] ở trên, giữ nguyên chính xác tên món, khối lượng (g), calo (kcal) và protein (g).\n"
-                                f"TUYỆT ĐỐI KHÔNG tự bịa tên món lạ ngoài danh sách trên (ví dụ không bịa 'gỏi cuốn cá chép', 'bún riêu gà'). Không sửa đổi số liệu."
+                                f"**Phần 3: Gợi ý thực đơn cho phần còn lại trong ngày** - CHỈ ĐƯỢC CHỌN món trong danh sách [LỰA CHỌN ĐƠN LẺ] hoặc [CẶP 2 BỮA CÂN ĐỐI] ở trên: "
+                                f"nếu liệt kê các lựa chọn đơn lẻ PHẢI viết rõ chữ 'Hoặc' giữa các lựa chọn để người dùng biết chỉ chọn 1; nếu gợi ý 2 bữa cho cả ngày còn lại thì dùng cặp 2 bữa cân đối sao cho tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g (tránh dư thừa đạm; phần calo thiếu nhẹ bổ sung bằng rau/trái cây/tinh bột vừa phải).\n"
+                                f"TUYỆT ĐỐI KHÔNG tự bịa tên món lạ ngoài danh sách trên. Không sửa đổi số liệu."
                             )
                         elif user_rda:
                             target_kcal = float(user_rda.get("Calories", 2000.0))
