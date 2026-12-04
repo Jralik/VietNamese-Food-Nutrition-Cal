@@ -49,6 +49,7 @@ from nutrition_rule_engine import (
     calculate_bmi,
     calculate_bmr_mifflin_st_jeor,
     calculate_daily_energy_target,
+    ensure_complete_meal_suggestions,
     format_remaining_meals_md,
     get_llm_advisory_contract,
     plan_remaining_meals,
@@ -1092,28 +1093,28 @@ def build_chat_suggestions(state: Optional[Dict[str, Any]]) -> List[str]:
     rda = st_dict.get("user_rda") or {}
     goal_key = profile.get("goal", "maintain")
     goal_vi = GOAL_VI.get(goal_key, "Giữ cân")
-    target_kcal = float(rda.get("Calories", 2000.0) or 2000.0)
-    target_prot = float(rda.get("Protein", 65.0) or 65.0)
+    tgt_kcal = int(round(float(rda.get("Calories", 2000.0) or 2000.0)))
+    tgt_prot = round(float(rda.get("Protein", 65.0) or 65.0), 1)
 
     last_dishes = st_dict.get("last_detected_dishes")
     last_nutri = st_dict.get("last_total_nutrition")
     if isinstance(last_dishes, dict) and last_dishes and isinstance(last_nutri, dict):
         names = [_short_dish_label(n) for n in last_dishes.keys()]
         dishes_str = ", ".join(names[:3]) + ("..." if len(names) > 3 else "")
-        tot_kcal = float(last_nutri.get("Calories", 0.0) or 0.0)
-        tot_p = float(last_nutri.get("Protein", 0.0) or 0.0)
-        rem_kcal = max(0.0, target_kcal - tot_kcal)
-        rem_p = max(0.0, target_prot - tot_p)
+        tot_kcal = int(round(float(last_nutri.get("Calories", 0.0) or 0.0)))
+        tot_p = round(float(last_nutri.get("Protein", 0.0) or 0.0), 1)
+        rem_kcal = max(0, tgt_kcal - tot_kcal)
+        rem_p = max(0.0, round(tgt_prot - tot_p, 1))
         return [
-            f"Phân tích món {dishes_str} vừa quét ({tot_kcal:.0f} kcal): trừ calo còn lại hôm nay ({rem_kcal:.0f} kcal) & gợi ý các món tiếp theo đủ mục tiêu",
+            f"Phân tích món {dishes_str} vừa quét ({tot_kcal} kcal): trừ calo còn lại hôm nay ({rem_kcal} kcal) & gợi ý các món tiếp theo đủ mục tiêu",
             f"Món {dishes_str} ({tot_p:.1f}g đạm) có hợp mục tiêu {goal_vi} không? Cần bổ sung chất gì?",
-            f"Gợi ý thực đơn các bữa còn lại trong ngày cho đủ {rem_kcal:.0f} kcal và {rem_p:.0f}g Protein",
+            f"Gợi ý thực đơn các bữa còn lại trong ngày cho đủ {rem_kcal} kcal và {rem_p:.0f}g Protein",
             f"So sánh dinh dưỡng giữa {dishes_str} và các món Việt ít béo / giàu đạm hơn",
         ]
 
     return [
         "Món phở bò chứa bao nhiêu calo và protein?",
-        f"Gợi ý thực đơn món Việt cả ngày cho mục tiêu {goal_vi} ({target_kcal:.0f} kcal)",
+        f"Gợi ý thực đơn món Việt cả ngày cho mục tiêu {goal_vi} ({tgt_kcal} kcal)",
         "Cơm tấm sườn bì chả khoảng bao nhiêu calo và nên ăn kèm gì?",
         "So sánh dinh dưỡng giữa Bún bò Huế và Bún chả",
     ]
@@ -1125,27 +1126,38 @@ def chat_context_banner_html(state: Optional[Dict[str, Any]]) -> str:
     profile = st_dict.get("user_profile") or {}
     rda = st_dict.get("user_rda") or {}
     goal_vi = GOAL_VI.get(profile.get("goal", "maintain"), "Giữ cân")
-    target_kcal = float(rda.get("Calories", 2000.0) or 2000.0)
-    target_prot = float(rda.get("Protein", 65.0) or 65.0)
+    tgt_kcal = int(round(float(rda.get("Calories", 2000.0) or 2000.0)))
+    tgt_prot = round(float(rda.get("Protein", 65.0) or 65.0), 1)
     last_dishes = st_dict.get("last_detected_dishes")
     last_nutri = st_dict.get("last_total_nutrition")
 
     if isinstance(last_dishes, dict) and last_dishes and isinstance(last_nutri, dict):
         names = ", ".join(_short_dish_label(n) for n in last_dishes.keys())
-        tot_kcal = float(last_nutri.get("Calories", 0.0) or 0.0)
-        tot_p = float(last_nutri.get("Protein", 0.0) or 0.0)
-        rem_kcal = max(0.0, target_kcal - tot_kcal)
-        rem_p = max(0.0, target_prot - tot_p)
+        tot_kcal = int(round(float(last_nutri.get("Calories", 0.0) or 0.0)))
+        tot_p = round(float(last_nutri.get("Protein", 0.0) or 0.0), 1)
+        rem_kcal = max(0, tgt_kcal - tot_kcal)
+        rem_p = max(0.0, round(tgt_prot - tot_p, 1))
         return (
             f'<div class="about-callout" style="margin-bottom:10px;">'
             f'<p style="margin:0 0 4px 0;">🍽️ <b>Bữa ăn đang nhớ từ Tab Quét:</b> {names} '
-            f'(<code>{tot_kcal:.0f} kcal</code> · <code>{tot_p:.1f}g Protein</code>)</p>'
+            f'(<code>{tot_kcal} kcal</code> · <code>{tot_p:.1f}g Protein</code>)</p>'
             f'<p style="margin:0;color:var(--text-muted);">'
-            f'📐 <b>Phép trừ mục tiêu ({goal_vi}):</b> <code>{target_kcal:.0f} − {tot_kcal:.0f} = {rem_kcal:.0f} kcal</code> '
+            f'📐 <b>Phép trừ mục tiêu ({goal_vi}):</b> <code>{tgt_kcal} − {tot_kcal} = {rem_kcal} kcal</code> '
             f'còn lại trong ngày (còn thiếu <code>{rem_p:.1f}g</code> Protein) — bấm câu gợi ý đầu tiên bên dưới để <b>Qwen3.5-4B</b> gợi ý món tiếp theo.</p>'
             f'</div>'
         )
     return ui.chat_empty_hero()
+
+
+def _scan_chat_pointer(count_dict: Optional[Dict[str, int]]) -> str:
+    """Ghi chú 1 dòng ở cuối Tab Quét (tránh lặp lại bảng tóm tắt & thực đơn vốn thuộc Tab Tư vấn)."""
+    if not count_dict:
+        return ""
+    names = ", ".join(_short_dish_label(n) for n in count_dict.keys())
+    return (
+        f"> 💡 Đã lưu bữa ăn (**{names}**) — chuyển sang tab **💬 Tư vấn dinh dưỡng** "
+        f"để xem phân tích chi tiết và gợi ý các món ăn tiếp theo."
+    )
 
 
 def chat_ui_updates(state: Optional[Dict[str, Any]]):
@@ -1392,19 +1404,6 @@ def run_single_scan(
         for e in active_entries
     ]
 
-    eff_llm = resolve_llm_backend(llm_choice)
-    fast_advice = _rule_engine_meal_summary(count_dict, total_nutrition, new_state)
-    use_ai_summary = (
-        bool(count_dict)
-        and eff_llm != "Rule Engine (Offline)"
-        and (llm_choice == "Qwen3.5-4B (ZeroGPU)" or eff_llm != "Qwen3.5-4B (ZeroGPU)")
-    )
-    pending_advice = (
-        fast_advice + "\n\n---\n⏳ *Đang tạo nhận xét chuyên sâu từ AI...*"
-        if use_ai_summary
-        else fast_advice
-    )
-
     base_payload = (
         annot_rgb,
         _gallery_update(vis_gallery),
@@ -1418,11 +1417,7 @@ def run_single_scan(
         json_path,
     )
     chat_updates = chat_ui_updates(new_state)
-    yield (*base_payload, pending_advice, new_state, *chat_updates)
-
-    if use_ai_summary:
-        final_advice = summarize_meal_advice(count_dict, total_nutrition, new_state, llm_choice)
-        yield (*base_payload, final_advice, new_state, *chat_updates)
+    yield (*base_payload, _scan_chat_pointer(count_dict), new_state, *chat_updates)
 
 
 def _multiview_core_impl(images_with_names: List[Tuple[str, Image.Image]], conf: float, use_ensemble: bool, backend_key: str):
@@ -1630,31 +1625,14 @@ def run_multiview_scan(
         for it in cons_items
     ]
 
-    eff_llm = resolve_llm_backend(llm_choice)
-    fast_advice = _rule_engine_meal_summary(count_dict, tot_nutr, new_state)
-    use_ai_summary = (
-        bool(cons_items)
-        and eff_llm != "Rule Engine (Offline)"
-        and (llm_choice == "Qwen3.5-4B (ZeroGPU)" or eff_llm != "Qwen3.5-4B (ZeroGPU)")
-    )
-    pending_advice = (
-        fast_advice + "\n\n---\n⏳ *Đang tạo nhận xét chuyên sâu từ AI...*"
-        if use_ai_summary
-        else fast_advice
-    )
-
     gallery_upd = _gallery_update(gallery)
     chat_updates = chat_ui_updates(new_state)
-    yield gallery_upd, kpi_html, df_cons, df_views, json_path, pending_advice, new_state, *chat_updates
-
-    if use_ai_summary:
-        final_advice = summarize_meal_advice(count_dict, tot_nutr, new_state, llm_choice)
-        yield gallery_upd, kpi_html, df_cons, df_views, json_path, final_advice, new_state, *chat_updates
+    yield gallery_upd, kpi_html, df_cons, df_views, json_path, _scan_chat_pointer(count_dict), new_state, *chat_updates
 
 
 # ── LLM Dispatch (ZeroGPU Qwen3.5 -> API -> Ollama -> Rule Engine) ───
 @_gpu_decorator(duration=45)
-def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 220) -> str:
+def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 650) -> str:
     processor = _QWEN_CACHE.get("processor")
     model = _QWEN_CACHE.get("model")
     if processor is None or model is None:
@@ -1698,7 +1676,7 @@ def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int =
     return re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
 
 
-def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", max_new_tokens: int = 220) -> str:
+def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", max_new_tokens: int = 650) -> str:
     is_auto = not preferred or preferred == "Tự động"
     backend = resolve_llm_backend(preferred)
 
@@ -1718,11 +1696,12 @@ def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", m
                 chosen = next((p for p in ("dinhduong-ai:latest", "dinhduong-ai", "Qwen3.5-4B:latest", "llama3.2:latest") if p in models), models[0])
                 res = requests.post(
                     "http://localhost:11434/api/chat",
-                    json={"model": chosen, "messages": messages, "stream": False, "options": {"temperature": 0.15, "num_predict": 512}},
+                    json={"model": chosen, "messages": messages, "stream": False, "options": {"temperature": 0.15, "num_predict": max(max_new_tokens, 900)}},
                     timeout=60,
                 )
                 if res.status_code == 200:
-                    return res.json().get("message", {}).get("content", "").strip()
+                    raw = res.json().get("message", {}).get("content", "").strip()
+                    return re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
         except Exception as e:
             if not is_auto:
                 print(f"[Ollama] lỗi: {e}")
@@ -1732,7 +1711,7 @@ def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", m
             res = requests.post(
                 "https://router.huggingface.co/v1/chat/completions",
                 headers={"Authorization": f"Bearer {get_secret('HF_TOKEN')}", "Content-Type": "application/json"},
-                json={"model": os.environ.get("HF_LLM_MODEL", "Qwen/Qwen2.5-72B-Instruct"), "messages": messages, "temperature": 0.15, "max_tokens": 700},
+                json={"model": os.environ.get("HF_LLM_MODEL", "Qwen/Qwen2.5-72B-Instruct"), "messages": messages, "temperature": 0.15, "max_tokens": max(max_new_tokens, 900)},
                 timeout=60,
             )
             if res.status_code == 200:
@@ -1841,25 +1820,29 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
     user_rda = state.get("user_rda") or {}
 
     meal_context = ""
-    if last_nutri:
-        tot_kcal = float(last_nutri.get("Calories", 0.0))
-        tot_p = float(last_nutri.get("Protein", 0.0))
-        tot_f = float(last_nutri.get("Fat", 0.0))
-        tot_c = float(last_nutri.get("Carbs", 0.0))
-        target_kcal = float(user_rda.get("Calories", 2000.0))
-        target_protein = float(user_rda.get("Protein", 60.0))
-        target_fat = float(user_rda.get("Fat", 55.0))
-        goal_key = user_profile.get("goal", "maintain")
-        goal_str = GOAL_VI.get(goal_key, str(goal_key))
-        raw_rem = round(target_kcal - tot_kcal, 1)
-        rem_kcal = max(0.0, raw_rem)
-        rem_protein = max(0.0, round(target_protein - tot_p, 1))
+    rem_kcal = 0.0
+    rem_protein = 0.0
+    tgt_kcal = int(round(float(user_rda.get("Calories", 2000.0) or 2000.0)))
+    tgt_protein = round(float(user_rda.get("Protein", 60.0) or 60.0), 1)
+    goal_key = user_profile.get("goal", "maintain")
+    exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
 
-        exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
+    if last_nutri:
+        tot_kcal = int(round(float(last_nutri.get("Calories", 0.0) or 0.0)))
+        tot_p = round(float(last_nutri.get("Protein", 0.0) or 0.0), 1)
+        tot_f = round(float(last_nutri.get("Fat", 0.0) or 0.0), 1)
+        tot_c = round(float(last_nutri.get("Carbs", 0.0) or 0.0), 1)
+        target_fat = int(round(float(user_rda.get("Fat", 55.0) or 55.0)))
+        goal_str = GOAL_VI.get(goal_key, str(goal_key))
+        raw_rem = tgt_kcal - tot_kcal
+        rem_kcal = float(max(0, raw_rem))
+        rem_protein = max(0.0, round(tgt_protein - tot_p, 1))
+        pct_kcal = round((tot_kcal / max(tgt_kcal, 1)) * 100)
+
         meal_plan = plan_remaining_meals(rem_kcal, rem_protein, goal_key, exclude_dishes=exclude_set, limit=3)
         cands = meal_plan["single_options"]
         cand_lines = "\n".join(
-            f"- Lựa chọn {idx + 1} (chỉ ăn 1 món này cho 1 bữa): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
+            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
             for idx, m in enumerate(cands)
         )
         pair_txt = ""
@@ -1875,31 +1858,28 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             for it in last_items
         )
         diff_note = (
-            f"{target_kcal:.0f} - {tot_kcal:.1f} = CÒN LẠI {rem_kcal:.1f} kcal (thiếu {rem_protein:.1f}g Protein)"
+            f"{tgt_kcal} - {tot_kcal} = CÒN LẠI {rem_kcal:.0f} kcal (chiếm {pct_kcal}% mục tiêu ngày; còn thiếu {tgt_protein:.1f} - {tot_p:.1f} = {rem_protein:.1f}g Protein)"
             if raw_rem >= 0
-            else f"{target_kcal:.0f} - {tot_kcal:.1f} = ĐÃ VƯỢT {abs(raw_rem):.1f} kcal (nên ăn nhẹ tối đa chất xơ/rau)"
+            else f"{tgt_kcal} - {tot_kcal} = ĐÃ VƯỢT {abs(raw_rem):.0f} kcal (chiếm {pct_kcal}% mục tiêu ngày; nên ăn nhẹ tối đa chất xơ/rau)"
         )
         meal_context = (
             f"\n\n[DỮ LIỆU BỮA ĂN VỪA QUÉT]:\n{items_desc}\n"
-            f"Tổng: {tot_kcal:.1f} kcal (Protein {tot_p:.1f}g, Fat {tot_f:.1f}g, Carb {tot_c:.1f}g).\n"
-            f"[PHÉP TRỪ MỤC TIÊU NGÀY ({goal_str}, mục tiêu đạm {target_protein:.0f}g, chất béo giới hạn {target_fat:.0f}g)]:\n"
+            f"Tổng: {tot_kcal} kcal ({pct_kcal}% mục tiêu {tgt_kcal} kcal/ngày; Protein {tot_p:.1f}g, Fat {tot_f:.1f}g, Carb {tot_c:.1f}g).\n"
+            f"[PHÉP TRỪ MỤC TIÊU NGÀY ({goal_str}, mục tiêu đạm {tgt_protein:.1f}g, chất béo giới hạn {target_fat}g)]:\n"
             f"{diff_note}.\n"
             f"[LỰA CHỌN ĐƠN LẺ TỪ CSDL NIN]:\n{cand_lines}{pair_txt}\n"
-            f"QUY TẮC BẮT BUỘC: Trả lời rõ 3 mục:\n"
-            f"1) Nhận xét bữa vừa quét.\n"
-            f"2) Ghi rõ phép trừ calo & protein còn lại trong ngày ({target_kcal:.0f} - {tot_kcal:.1f} = {rem_kcal:.1f} kcal; thiếu {rem_protein:.1f}g Protein).\n"
-            f"3) Đề xuất thực đơn từ danh sách CSDL NIN trên: nếu đưa các món đơn lẻ PHẢI ghi rõ chữ 'Hoặc' giữa từng lựa chọn để người dùng biết chỉ chọn 1; nếu gợi ý 2 bữa cho cả ngày còn lại thì dùng cặp 2 bữa cân đối để tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g (tránh dư thừa đạm; phần calo thiếu nhẹ có thể bù bằng trái cây/rau/tinh bột vừa đủ)."
+            f"QUY TẮC BẮT BUỘC (VIẾT ĐẦY ĐỦ 3 MỤC NGẮN GỌN, TUYỆT ĐỐI KHÔNG CẮT NGANG MỤC 3, KHÔNG DÙNG DẤU BACKTICK `):\n"
+            f"### 1. Nhận xét bữa vừa quét (2 câu ngắn, đúng tỷ lệ {pct_kcal}% mục tiêu ngày)\n"
+            f"### 2. Phép trừ calo & protein còn lại (2 dòng gạch đầu dòng: {tgt_kcal} - {tot_kcal} = {rem_kcal:.0f} kcal; {tgt_protein:.1f} - {tot_p:.1f} = {rem_protein:.1f}g Protein)\n"
+            f"### 3. Gợi ý các món ăn tiếp theo trong ngày (CSDL NIN): BẮT BUỘC liệt kê cụ thể tên món, khối lượng (g), kcal và g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI có chữ 'Hoặc' để biết chỉ chọn 1 món; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g."
         )
     elif user_rda:
-        target_kcal = float(user_rda.get("Calories", 2000.0))
-        target_protein = float(user_rda.get("Protein", 60.0))
-        goal_key = user_profile.get("goal", "maintain")
-        cands = suggest_next_meals(target_kcal * 0.4, target_protein * 0.4, goal_key, limit=3)
+        cands = suggest_next_meals(tgt_kcal * 0.4, tgt_protein * 0.4, goal_key, limit=3)
         cand_lines = "\n".join(
             f"- Lựa chọn {idx + 1} (hoặc): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
             for idx, m in enumerate(cands)
         )
-        meal_context = f"\n\n[MỤC TIÊU NGÀY]: {target_kcal:.0f} kcal, {target_protein:.0f}g Protein.\n[GỢI Ý CSDL NIN (chỉ chọn 1 cho mỗi bữa)]:\n{cand_lines}"
+        meal_context = f"\n\n[MỤC TIÊU NGÀY]: {tgt_kcal} kcal, {tgt_protein:.0f}g Protein.\n[GỢI Ý CSDL NIN (chỉ chọn 1 cho mỗi bữa)]:\n{cand_lines}"
 
     sys_ctx = (
         "Bạn là chuyên gia tư vấn dinh dưỡng ẩm thực Việt Nam (trả lời hoàn toàn bằng tiếng Việt, khoa học, súc tích, không bịa đặt tên món).\n"
@@ -1909,30 +1889,36 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
     api_msgs = [{"role": "system", "content": sys_ctx}] + [
         {"role": m["role"], "content": m["content"]} for m in new_hist
     ]
-    ans = _call_llm(api_msgs, preferred=llm_choice, max_new_tokens=220)
-    if not ans:
-        tot_c = float((last_nutri or {}).get("Calories", 0.0))
-        tot_p = float((last_nutri or {}).get("Protein", 0.0))
-        tgt_c = float(user_rda.get("Calories", 2000.0))
-        tgt_p = float(user_rda.get("Protein", 60.0))
-        rem_c = max(0.0, tgt_c - tot_c)
-        rem_p = max(0.0, tgt_p - tot_p)
-        excl = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
+    ans = _call_llm(api_msgs, preferred=llm_choice, max_new_tokens=650)
+    if ans and last_nutri:
+        ans = ensure_complete_meal_suggestions(
+            ans,
+            rem_kcal,
+            rem_protein,
+            goal=goal_key,
+            exclude_dishes=exclude_set,
+            user_prompt=text,
+        )
+    elif not ans:
+        tot_c = int(round(float((last_nutri or {}).get("Calories", 0.0) or 0.0)))
+        tot_p = round(float((last_nutri or {}).get("Protein", 0.0) or 0.0), 1)
+        rem_c = float(max(0, tgt_kcal - tot_c))
+        rem_p = max(0.0, round(tgt_protein - tot_p, 1))
         sug_md = format_remaining_meals_md(
-            rem_c if last_nutri else tgt_c * 0.4,
-            rem_p if last_nutri else tgt_p * 0.4,
-            user_profile.get("goal", "maintain"),
-            exclude_dishes=excl if last_nutri else None,
+            rem_c if last_nutri else tgt_kcal * 0.4,
+            rem_p if last_nutri else tgt_protein * 0.4,
+            goal_key,
+            exclude_dishes=exclude_set if last_nutri else None,
             single_limit=3,
         )
         calc_line = (
-            f"**Phép trừ mục tiêu ngày:** `{tgt_c:.0f} − {tot_c:.0f} = {rem_c:.0f} kcal` còn lại · thiếu `{rem_p:.1f}g` Protein\n"
+            f"**Phép trừ mục tiêu ngày:** {tgt_kcal} − {tot_c} = **{rem_c:.0f} kcal** còn lại · thiếu **{rem_p:.1f}g Protein**\n"
             if last_nutri
-            else f"**Mục tiêu ngày:** `{tgt_c:.0f} kcal` · `{tgt_p:.0f}g Protein`\n"
+            else f"**Mục tiêu ngày:** {tgt_kcal} kcal · {tgt_protein:.0f}g Protein\n"
         )
         ans = (
             "*(Hiện ZeroGPU Qwen3.5 tạm bận hoặc chưa cấu hình API Key — hiển thị tính toán trực tiếp từ Rule Engine)*\n\n"
-            + (f"**Bữa vừa quét:** `{tot_c:.0f} kcal` · `{tot_p:.1f}g Protein`\n" if last_nutri else "")
+            + (f"**Bữa vừa quét:** {tot_c} kcal · {tot_p:.1f}g Protein\n" if last_nutri else "")
             + calc_line
             + f"\n{sug_md}"
         )
