@@ -14,6 +14,7 @@ Implements a four-layer separated architecture:
 import os
 import json
 import math
+import re
 from typing import Dict, List, Any, Optional, Tuple
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -744,6 +745,134 @@ def plan_remaining_meals(
     }
 
 
+def _dish_name_grams(m: Dict[str, Any]) -> str:
+    """Format dish name cleanly without repeating weight if name already contains grams."""
+    name = str(m.get("name", ""))
+    if re.search(r"\d+\s*g\)", name):
+        return f"**{name}**"
+    return f"**{name}** ({m['portion_g']}g)"
+
+
+def _dish_prompt_label(m: Dict[str, Any]) -> str:
+    """Plain label without Markdown bold for LLM system prompts."""
+    name = str(m.get("name", ""))
+    if re.search(r"\d+\s*g\)", name):
+        return name
+    return f"{name} ({m['portion_g']}g)"
+
+
+def plan_full_day_menu(
+    target_kcal: float,
+    target_protein_g: float,
+    goal: str = "maintain",
+) -> Dict[str, Any]:
+    """Lập thực đơn cả ngày (Bữa sáng, Bữa trưa, Bữa tối + Bữa phụ nếu cần) từ CSDL NIN."""
+    pool = _all_meal_candidates(max(target_kcal, 1200.0), goal)
+    if not pool:
+        return {"meals": [], "total_kcal": 0.0, "total_protein": 0.0, "target_kcal": target_kcal, "target_protein": target_protein_g}
+
+    morning_pool = [m for m in pool if m["tag"] in ("noodle_soup", "rice_plate", "light_protein")]
+    lunch_pool = [m for m in pool if m["tag"] in ("high_protein", "balanced", "rice_plate")]
+    dinner_pool = [m for m in pool if m["tag"] in ("high_protein", "balanced", "light_protein")]
+    snack_pool = [m for m in pool if m["tag"] in ("light", "light_protein", "ultra_light")]
+
+    best_score = -1e9
+    best_meals: List[Tuple[str, Dict[str, Any]]] = []
+
+    for m1 in morning_pool:
+        for m2 in lunch_pool:
+            if m2["name"] == m1["name"]:
+                continue
+            ov12 = (set(m1["classes"]) & set(m2["classes"])) - {"Com (Rice)", "Rau (Vegetables)", "Canh (Soup)"}
+            if ov12:
+                continue
+            for m3 in dinner_pool:
+                if m3["name"] in (m1["name"], m2["name"]):
+                    continue
+                ov23 = (set(m2["classes"]) & set(m3["classes"])) - {"Com (Rice)", "Rau (Vegetables)", "Canh (Soup)"}
+                if ov23:
+                    continue
+                base_k = m1["calories_kcal"] + m2["calories_kcal"] + m3["calories_kcal"]
+                base_p = m1["protein_g"] + m2["protein_g"] + m3["protein_g"]
+                if base_k > target_kcal + 120:
+                    continue
+
+                candidates_combos: List[Tuple[List[Tuple[str, Dict[str, Any]]], float, float]] = [
+                    ([("Bữa sáng", m1), ("Bữa trưa", m2), ("Bữa tối", m3)], base_k, base_p)
+                ]
+                for sn in snack_pool:
+                    if sn["name"] in (m1["name"], m2["name"], m3["name"]):
+                        continue
+                    sk = base_k + sn["calories_kcal"]
+                    sp = base_p + sn["protein_g"]
+                    if sk <= target_kcal + 120 and sp <= target_protein_g + 12.0:
+                        candidates_combos.append(
+                            ([("Bữa sáng", m1), ("Bữa trưa", m2), ("Bữa tối", m3), ("Bữa phụ", sn)], sk, sp)
+                        )
+
+                for combo, tot_k, tot_p in candidates_combos:
+                    under_k = max(0.0, target_kcal - tot_k)
+                    over_k = max(0.0, tot_k - target_kcal)
+                    under_p = max(0.0, target_protein_g - tot_p)
+                    over_p = max(0.0, tot_p - target_protein_g)
+                    if over_p > 12.0:
+                        continue
+                    kcal_score = 2.0 - (under_k / max(target_kcal, 1.0)) * 2.2 - (over_k / max(target_kcal, 1.0)) * 3.0
+                    prot_score = 1.5 - (under_p * 0.025 + over_p * 0.14)
+                    variety_bonus = 0.25 if m1["tag"] == "noodle_soup" else 0.0
+                    goal_bonus = 0.0
+                    if goal == "lose" and sum(x[1]["fat_g"] for x in combo) <= 50.0:
+                        goal_bonus += 0.25
+                    elif goal == "gain" and tot_p >= target_protein_g * 0.85:
+                        goal_bonus += 0.25
+                    sc = kcal_score + prot_score + variety_bonus + goal_bonus
+                    if sc > best_score:
+                        best_score = sc
+                        best_meals = combo
+
+    meals_out = [
+        (slot, {k: v for k, v in m.items() if k not in ("tag", "classes")})
+        for slot, m in best_meals
+    ]
+    tot_k = round(sum(m["calories_kcal"] for _, m in meals_out), 1)
+    tot_p = round(sum(m["protein_g"] for _, m in meals_out), 1)
+    return {
+        "meals": meals_out,
+        "total_kcal": tot_k,
+        "total_protein": tot_p,
+        "target_kcal": round(target_kcal, 0),
+        "target_protein": round(target_protein_g, 1),
+    }
+
+
+def format_full_day_menu_md(
+    target_kcal: float,
+    target_protein_g: float,
+    goal: str = "maintain",
+) -> str:
+    """Định dạng thực đơn gợi ý cả ngày (3–4 bữa) bám sát mục tiêu calo và protein ngày."""
+    day_plan = plan_full_day_menu(target_kcal, target_protein_g, goal=goal)
+    meals = day_plan.get("meals") or []
+    if not meals:
+        return format_remaining_meals_md(target_kcal, target_protein_g, goal=goal, single_limit=3)
+
+    tk, tp = day_plan["total_kcal"], day_plan["total_protein"]
+    lines = [
+        f"**Thực đơn gợi ý cả ngày từ CSDL NIN** "
+        f"*(tổng ≈ {tk:.0f} kcal · {tp:.1f}g Protein so với mục tiêu {target_kcal:.0f} kcal · {target_protein_g:.0f}g Protein)*:"
+    ]
+    for slot, m in meals:
+        lines.append(
+            f"- **{slot}:** {_dish_name_grams(m)}: ≈ {m['calories_kcal']} kcal · {m['protein_g']}g Protein"
+        )
+    spare_k = round(target_kcal - tk, 0)
+    if spare_k >= 120:
+        lines.append(
+            f"\n*Lưu ý: phần năng lượng còn thiếu nhẹ (≈ {spare_k:.0f} kcal) có thể bổ sung thêm 1–2 phần trái cây ít ngọt, sữa chua không đường hoặc thêm nửa chén cơm trong bữa để đạt đủ {target_kcal:.0f} kcal mà không dư đạm.*"
+        )
+    return "\n".join(lines)
+
+
 def format_remaining_meals_md(
     remaining_kcal: float,
     remaining_protein_g: float,
@@ -768,7 +897,7 @@ def format_remaining_meals_md(
 
     if plan["protein_status"] == "done":
         alt_lines = "\n".join(
-            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** **{m['name']}** ({m['portion_g']}g): ≈ {m['calories_kcal']} kcal · {m['protein_g']}g Protein"
+            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** {_dish_name_grams(m)}: ≈ {m['calories_kcal']} kcal · {m['protein_g']}g Protein"
             for idx, m in enumerate(opts)
         )
         parts.append(
@@ -789,8 +918,8 @@ def format_remaining_meals_md(
         pair_body = (
             f"**Phương án 2 bữa cân đối cho phần còn lại trong ngày** "
             f"*(tổng cộng khoảng {pk:.0f} kcal · {pp:.1f}g Protein, khớp mức thiếu {remaining_protein_g:.1f}g, không dư thừa đạm)*:\n"
-            f"- **Bữa kế tiếp:** **{m1['name']}** ({m1['portion_g']}g): ≈ {m1['calories_kcal']} kcal · {m1['protein_g']}g Protein\n"
-            f"- **Bữa còn lại:** **{m2['name']}** ({m2['portion_g']}g): ≈ {m2['calories_kcal']} kcal · {m2['protein_g']}g Protein"
+            f"- **Bữa kế tiếp:** {_dish_name_grams(m1)}: ≈ {m1['calories_kcal']} kcal · {m1['protein_g']}g Protein\n"
+            f"- **Bữa còn lại:** {_dish_name_grams(m2)}: ≈ {m2['calories_kcal']} kcal · {m2['protein_g']}g Protein"
         )
         if extra_note:
             pair_body += f"\n\n*{extra_note}*"
@@ -798,7 +927,7 @@ def format_remaining_meals_md(
 
     if opts:
         alt_lines = "\n".join(
-            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** **{m['name']}** ({m['portion_g']}g): ≈ {m['calories_kcal']} kcal · {m['protein_g']}g Protein"
+            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** {_dish_name_grams(m)}: ≈ {m['calories_kcal']} kcal · {m['protein_g']}g Protein"
             for idx, m in enumerate(opts)
         )
         header = (
@@ -818,8 +947,9 @@ def ensure_complete_meal_suggestions(
     goal: str = "maintain",
     exclude_dishes: Optional[set] = None,
     user_prompt: str = "",
+    full_day_mode: bool = False,
 ) -> str:
-    """Bảo đảm phản hồi LLM không bị cắt cụt hay bỏ sót mục 3 (gợi ý món ăn tiếp theo từ CSDL NIN)."""
+    """Bảo đảm phản hồi LLM không bị cắt cụt hay bỏ sót mục 3 (gợi ý món ăn tiếp theo / cả ngày từ CSDL NIN)."""
     import re as _re
     text = (reply_text or "").strip()
     if not text:
@@ -838,6 +968,20 @@ def ensure_complete_meal_suggestions(
             text = text.replace("`", "")
 
     low_prompt = (user_prompt or "").lower()
+    if full_day_mode:
+        asks_day_menu = any(
+            kw in low_prompt for kw in ("cả ngày", "thực đơn", "mục tiêu", "tăng cơ", "giảm cân", "giữ cân")
+        )
+        if not asks_day_menu:
+            return text
+        low_reply = text.lower()
+        has_all_slots = all(s in low_reply for s in ("sáng", "trưa", "tối"))
+        looks_truncated = not text.rstrip().endswith((".", "!", "?", ")", "*", ":", "”", '"'))
+        if has_all_slots and not looks_truncated:
+            return text
+        day_md = format_full_day_menu_md(remaining_kcal, remaining_protein_g, goal=goal)
+        return f"{text.rstrip()}\n\n### Thực đơn gợi ý cả ngày (CSDL NIN)\n{day_md}"
+
     asks_suggestions = any(
         kw in low_prompt
         for kw in ("gợi ý", "tiếp theo", "thực đơn", "còn lại", "mục tiêu", "ăn gì", "nên ăn")

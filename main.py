@@ -614,11 +614,14 @@ def render_chat_tab():
                         meal_context = ""
                         from nutrition_rule_engine import (
                             ensure_complete_meal_suggestions,
+                            plan_full_day_menu,
                             plan_remaining_meals,
                             suggest_next_meals,
                         )
                         goal_key = user_profile.get("goal", "maintain") if user_profile else "maintain"
                         exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
+                        target_kcal = int(round(float(user_rda.get("Calories", 2000.0) if user_rda else 2000.0)))
+                        target_protein = round(float(user_rda.get("Protein", 60.0) if user_rda else 60.0), 1)
                         rem_kcal = 0.0
                         rem_protein = 0.0
                         if last_nutri:
@@ -681,10 +684,12 @@ def render_chat_tab():
                                 f"- Tiêu đề '### 3. Gợi ý các món ăn tiếp theo trong ngày': liệt kê tên món, khối lượng (g), kcal, g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI viết chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g. TUYỆT ĐỐI KHÔNG bịa tên món lạ."
                             )
                         elif user_rda:
-                            target_kcal = float(user_rda.get("Calories", 2000.0))
-                            target_protein = float(user_rda.get("Protein", 60.0))
-                            goal_key = user_profile.get("goal", "maintain") if user_profile else "maintain"
                             goal_str = GOAL_VI.get(goal_key, str(goal_key))
+                            day_plan = plan_full_day_menu(target_kcal, target_protein, goal=goal_key)
+                            day_lines = "\n".join(
+                                f"- {slot}: {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+                                for slot, m in (day_plan.get("meals") or [])
+                            )
                             cand_meals = suggest_next_meals(
                                 remaining_kcal=target_kcal * 0.4,
                                 remaining_protein_g=target_protein * 0.4,
@@ -697,9 +702,10 @@ def render_chat_tab():
                             )
                             meal_context = (
                                 f"\n\n[MỤC TIÊU THỂ TRẠNG NGƯỜI DÙNG]:\n"
-                                f"• Mục tiêu: {goal_str} | Mục tiêu ngày: {target_kcal:.0f} kcal/ngày, {target_protein:.0f}g Protein.\n"
-                                f"[THỰC ĐƠN MÓN VIỆT CHUẨN CSDL NIN THAM KHẢO]:\n{cand_lines}\n"
-                                f"• Khi gợi ý món ăn, ưu tiên dùng đúng tên món và số liệu từ CSDL NIN ở trên, không bịa tên món lạ."
+                                f"• Mục tiêu: {goal_str} | Mục tiêu ngày: {target_kcal} kcal/ngày, {target_protein:.0f}g Protein.\n"
+                                f"[THỰC ĐƠN MẪU CẢ NGÀY CHUẨN CSDL NIN ({day_plan.get('total_kcal', 0):.0f} kcal, {day_plan.get('total_protein', 0):.1f}g Protein)]:\n{day_lines}\n"
+                                f"[MÓN ĐƠN LẺ THAM KHẢO]:\n{cand_lines}\n"
+                                f"• Nếu người dùng hỏi thực đơn cả ngày/theo mục tiêu, BẮT BUỘC liệt kê đủ Bữa sáng, Bữa trưa, Bữa tối (và Bữa phụ nếu có) từ [THỰC ĐƠN MẪU CẢ NGÀY] sao cho gần mục tiêu {target_kcal} kcal · {target_protein:.0f}g Protein. Không bịa tên món lạ."
                             )
 
                         rag_context = retrieve_context(
@@ -719,14 +725,15 @@ def render_chat_tab():
 
                         def _publish_reply(raw_text: str, extra_reasoning=None):
                             cleaned = re.sub(r"<think>.*?</think>", "", str(raw_text or ""), flags=re.DOTALL).strip()
-                            if last_nutri and cleaned and not cleaned.startswith("❌"):
+                            if cleaned and not cleaned.startswith("❌"):
                                 cleaned = ensure_complete_meal_suggestions(
                                     cleaned,
-                                    rem_kcal,
-                                    rem_protein,
+                                    rem_kcal if last_nutri else float(target_kcal),
+                                    rem_protein if last_nutri else target_protein,
                                     goal=goal_key,
-                                    exclude_dishes=exclude_set,
+                                    exclude_dishes=exclude_set if last_nutri else None,
                                     user_prompt=prompt,
+                                    full_day_mode=not bool(last_nutri),
                                 )
                             message_placeholder.markdown(cleaned)
                             entry = {"role": "assistant", "content": cleaned}
