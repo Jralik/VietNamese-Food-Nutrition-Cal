@@ -675,10 +675,10 @@ def render_chat_tab():
                                 f"• Mục tiêu: {goal_str} | Mục tiêu cả ngày: {target_kcal} kcal, {target_protein:.1f}g Protein.\n"
                                 f"• PHÉP TÍNH TRỪ CALO CỤ THỂ: {target_kcal} kcal - {tot_kcal} kcal = CÒN LẠI {rem_kcal:.0f} kcal cho các bữa tiếp theo (Protein còn thiếu: {rem_protein:.1f}g).\n\n"
                                 f"[LỰA CHỌN ĐƠN LẺ TỪ CSDL NIN]:\n{cand_lines}{pair_txt}\n\n"
-                                f"[QUY TẮC PHẢN HỒI BẮT BUỘC - VIẾT ĐẦY ĐỦ 3 PHẦN NGẮN GỌN, KHÔNG CẮT NGANG PHẦN 3, KHÔNG DÙNG DẤU BACKTICK `]:\n"
-                                f"### 1. Nhận xét bữa vừa quét (2 câu ngắn, nêu đúng tỷ lệ {pct_kcal}% mục tiêu ngày và {tot_kcal} kcal)\n"
-                                f"### 2. Phép trừ calo & protein còn lại ({target_kcal} - {tot_kcal} = {rem_kcal:.0f} kcal; {target_protein:.1f} - {tot_p:.1f} = {rem_protein:.1f}g Protein)\n"
-                                f"### 3. Gợi ý các món ăn tiếp theo trong ngày (CSDL NIN): liệt kê đầy đủ tên món, khối lượng (g), kcal và g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI có chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g. TUYỆT ĐỐI KHÔNG bịa tên món lạ."
+                                f"QUY TẮC TRÌNH BÀY (viết đủ 3 mục với đúng 3 tiêu đề dưới đây, giữ tiêu đề sạch đẹp không thêm ghi chú ngoặc đơn, không dùng dấu backtick):\n"
+                                f"- Tiêu đề '### 1. Nhận xét bữa vừa quét': viết đúng 2 câu ngắn nêu {tot_kcal} kcal (chiếm {pct_kcal}% mục tiêu ngày) và cân bằng chất dinh dưỡng.\n"
+                                f"- Tiêu đề '### 2. Phép trừ calo & protein còn lại': 2 gạch đầu dòng ghi đúng {target_kcal} - {tot_kcal} = {rem_kcal:.0f} kcal còn lại và thiếu {rem_protein:.1f}g Protein ({target_protein:.1f} - {tot_p:.1f}).\n"
+                                f"- Tiêu đề '### 3. Gợi ý các món ăn tiếp theo trong ngày': liệt kê tên món, khối lượng (g), kcal, g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI viết chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g. TUYỆT ĐỐI KHÔNG bịa tên món lạ."
                             )
                         elif user_rda:
                             target_kcal = float(user_rda.get("Calories", 2000.0))
