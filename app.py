@@ -132,8 +132,6 @@ def build_demo() -> gr.Blocks:
                                 age_in = gr.Number(
                                     label="Tuổi",
                                     value=25,
-                                    minimum=1,
-                                    maximum=120,
                                     step=1,
                                     precision=0,
                                     scale=1,
@@ -148,16 +146,12 @@ def build_demo() -> gr.Blocks:
                                 height_in = gr.Number(
                                     label="Chiều cao (cm)",
                                     value=170.0,
-                                    minimum=50.0,
-                                    maximum=250.0,
                                     step=0.5,
                                     scale=2,
                                 )
                                 weight_in = gr.Number(
                                     label="Cân nặng (kg)",
                                     value=65.0,
-                                    minimum=1.0,
-                                    maximum=300.0,
                                     step=0.5,
                                     scale=2,
                                 )

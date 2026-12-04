@@ -49,7 +49,9 @@ from nutrition_rule_engine import (
     calculate_bmi,
     calculate_bmr_mifflin_st_jeor,
     calculate_daily_energy_target,
+    format_remaining_meals_md,
     get_llm_advisory_contract,
+    plan_remaining_meals,
     suggest_next_meals,
 )
 from report_pdf import generate_health_profile_pdf
@@ -1651,8 +1653,8 @@ def run_multiview_scan(
 
 
 # ── LLM Dispatch (ZeroGPU Qwen3.5 -> API -> Ollama -> Rule Engine) ───
-@_gpu_decorator(duration=22)
-def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 300) -> str:
+@_gpu_decorator(duration=45)
+def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int = 220) -> str:
     processor = _QWEN_CACHE.get("processor")
     model = _QWEN_CACHE.get("model")
     if processor is None or model is None:
@@ -1689,85 +1691,105 @@ def _generate_qwen_zerogpu(messages: List[Dict[str, str]], max_new_tokens: int =
     if pad_id is not None:
         gen_kwargs["pad_token_id"] = int(pad_id)
 
-    with torch.no_grad():
+    with torch.inference_mode():
         out = model.generate(**inputs, **gen_kwargs)
     gen_ids = out[0][inputs["input_ids"].shape[-1]:]
     raw_text = processor.decode(gen_ids, skip_special_tokens=True).strip()
     return re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
 
 
-def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", max_new_tokens: int = 240) -> str:
+def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", max_new_tokens: int = 220) -> str:
+    is_auto = not preferred or preferred == "Tự động"
     backend = resolve_llm_backend(preferred)
 
-    if backend == "Qwen3.5-4B (ZeroGPU)" and _QWEN_CACHE.get("model") is not None:
+    if (backend == "Qwen3.5-4B (ZeroGPU)" or is_auto) and _QWEN_CACHE.get("model") is not None:
         try:
-            return _generate_qwen_zerogpu(messages, max_new_tokens=max_new_tokens)
+            ans = _generate_qwen_zerogpu(messages, max_new_tokens=max_new_tokens)
+            if ans:
+                return ans
         except Exception as e:
             print(f"[Qwen ZeroGPU] fallback do lỗi: {e}")
 
-    if backend == "Ollama (Local)":
+    if backend == "Ollama (Local)" or is_auto:
         try:
-            tags = requests.get("http://localhost:11434/api/tags", timeout=1.5).json()
+            tags = requests.get("http://localhost:11434/api/tags", timeout=1.2).json()
             models = [m["name"] for m in tags.get("models", [])]
-            chosen = next((p for p in ("dinhduong-ai:latest", "dinhduong-ai", "Qwen3.5-4B:latest", "llama3.2:latest") if p in models), models[0])
+            if models:
+                chosen = next((p for p in ("dinhduong-ai:latest", "dinhduong-ai", "Qwen3.5-4B:latest", "llama3.2:latest") if p in models), models[0])
+                res = requests.post(
+                    "http://localhost:11434/api/chat",
+                    json={"model": chosen, "messages": messages, "stream": False, "options": {"temperature": 0.15, "num_predict": 512}},
+                    timeout=60,
+                )
+                if res.status_code == 200:
+                    return res.json().get("message", {}).get("content", "").strip()
+        except Exception as e:
+            if not is_auto:
+                print(f"[Ollama] lỗi: {e}")
+
+    if (backend == "Hugging Face API" or is_auto) and get_secret("HF_TOKEN"):
+        try:
             res = requests.post(
-                "http://localhost:11434/api/chat",
-                json={"model": chosen, "messages": messages, "stream": False, "options": {"temperature": 0.15, "num_predict": 512}},
+                "https://router.huggingface.co/v1/chat/completions",
+                headers={"Authorization": f"Bearer {get_secret('HF_TOKEN')}", "Content-Type": "application/json"},
+                json={"model": os.environ.get("HF_LLM_MODEL", "Qwen/Qwen2.5-72B-Instruct"), "messages": messages, "temperature": 0.15, "max_tokens": 700},
                 timeout=60,
             )
             if res.status_code == 200:
-                return res.json().get("message", {}).get("content", "").strip()
+                return res.json()["choices"][0]["message"]["content"].strip()
         except Exception as e:
-            print(f"[Ollama] lỗi: {e}")
+            print(f"[HF API] lỗi: {e}")
 
-    if backend == "Hugging Face API" and get_secret("HF_TOKEN"):
-        res = requests.post(
-            "https://router.huggingface.co/v1/chat/completions",
-            headers={"Authorization": f"Bearer {get_secret('HF_TOKEN')}", "Content-Type": "application/json"},
-            json={"model": os.environ.get("HF_LLM_MODEL", "Qwen/Qwen2.5-72B-Instruct"), "messages": messages, "temperature": 0.15, "max_tokens": 700},
-            timeout=60,
-        )
-        if res.status_code == 200:
-            return res.json()["choices"][0]["message"]["content"].strip()
+    if (backend == "Gemini" or is_auto) and get_secret("GEMINI_API_KEY"):
+        try:
+            import google.generativeai as genai  # type: ignore
+            genai.configure(api_key=get_secret("GEMINI_API_KEY"))
+            sys_txt = "\n".join(m["content"] for m in messages if m["role"] == "system")
+            user_txt = "\n\n".join(f"{m['role']}: {m['content']}" for m in messages if m["role"] != "system")
+            m = genai.GenerativeModel("gemini-2.5-flash", system_instruction=sys_txt)
+            return m.generate_content(user_txt).text.strip()
+        except Exception as e:
+            print(f"[Gemini] lỗi: {e}")
 
-    if backend == "Gemini" and get_secret("GEMINI_API_KEY"):
-        import google.generativeai as genai  # type: ignore
-        genai.configure(api_key=get_secret("GEMINI_API_KEY"))
-        sys_txt = "\n".join(m["content"] for m in messages if m["role"] == "system")
-        user_txt = "\n\n".join(f"{m['role']}: {m['content']}" for m in messages if m["role"] != "system")
-        m = genai.GenerativeModel("gemini-2.5-flash", system_instruction=sys_txt)
-        return m.generate_content(user_txt).text.strip()
+    if (backend == "OpenRouter" or is_auto) and get_secret("OPENROUTER_API_KEY"):
+        try:
+            res = requests.post(
+                "https://openrouter.ai/api/v1/chat/completions",
+                headers={"Authorization": f"Bearer {get_secret('OPENROUTER_API_KEY')}", "Content-Type": "application/json"},
+                json={"model": "google/gemini-2.5-flash:free", "messages": messages, "temperature": 0.15},
+                timeout=60,
+            )
+            if res.status_code == 200:
+                return res.json()["choices"][0]["message"]["content"].strip()
+        except Exception as e:
+            print(f"[OpenRouter] lỗi: {e}")
 
-    if backend == "OpenRouter" and get_secret("OPENROUTER_API_KEY"):
-        res = requests.post(
-            "https://openrouter.ai/api/v1/chat/completions",
-            headers={"Authorization": f"Bearer {get_secret('OPENROUTER_API_KEY')}", "Content-Type": "application/json"},
-            json={"model": "google/gemini-2.5-flash:free", "messages": messages, "temperature": 0.15},
-            timeout=60,
-        )
-        if res.status_code == 200:
-            return res.json()["choices"][0]["message"]["content"].strip()
+    if (backend == "Cerebras" or is_auto) and get_secret("CEREBRAS_API_KEY"):
+        try:
+            res = requests.post(
+                "https://api.cerebras.ai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {get_secret('CEREBRAS_API_KEY')}", "Content-Type": "application/json"},
+                json={"model": "gpt-oss-120b", "messages": messages, "temperature": 0.15},
+                timeout=60,
+            )
+            if res.status_code == 200:
+                return res.json()["choices"][0]["message"]["content"].strip()
+        except Exception as e:
+            print(f"[Cerebras] lỗi: {e}")
 
-    if backend == "Cerebras" and get_secret("CEREBRAS_API_KEY"):
-        res = requests.post(
-            "https://api.cerebras.ai/v1/chat/completions",
-            headers={"Authorization": f"Bearer {get_secret('CEREBRAS_API_KEY')}", "Content-Type": "application/json"},
-            json={"model": "gpt-oss-120b", "messages": messages, "temperature": 0.15},
-            timeout=60,
-        )
-        if res.status_code == 200:
-            return res.json()["choices"][0]["message"]["content"].strip()
-
-    if backend == "Cloudflare" and get_secret("CLOUDFLARE_ACCOUNT_ID") and get_secret("CLOUDFLARE_API_TOKEN"):
-        cid, tok = get_secret("CLOUDFLARE_ACCOUNT_ID"), get_secret("CLOUDFLARE_API_TOKEN")
-        res = requests.post(
-            f"https://api.cloudflare.com/client/v4/accounts/{cid}/ai/v1/chat/completions",
-            headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
-            json={"model": "@cf/meta/llama-3.1-8b-instruct", "messages": messages},
-            timeout=60,
-        )
-        if res.status_code == 200:
-            return res.json()["choices"][0]["message"]["content"].strip()
+    if (backend == "Cloudflare" or is_auto) and get_secret("CLOUDFLARE_ACCOUNT_ID") and get_secret("CLOUDFLARE_API_TOKEN"):
+        try:
+            cid, tok = get_secret("CLOUDFLARE_ACCOUNT_ID"), get_secret("CLOUDFLARE_API_TOKEN")
+            res = requests.post(
+                f"https://api.cloudflare.com/client/v4/accounts/{cid}/ai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                json={"model": "@cf/meta/llama-3.1-8b-instruct", "messages": messages},
+                timeout=60,
+            )
+            if res.status_code == 200:
+                return res.json()["choices"][0]["message"]["content"].strip()
+        except Exception as e:
+            print(f"[Cloudflare] lỗi: {e}")
 
     return ""
 
@@ -1775,18 +1797,18 @@ def _call_llm(messages: List[Dict[str, str]], preferred: str = "Tự động", m
 def _rule_engine_meal_summary(count_dict: Dict[str, int], total_nutrition: Dict[str, float], state: Dict[str, Any]) -> str:
     facts = build_structured_facts(total_nutrition, (state or {}).get("user_profile"), (state or {}).get("user_rda"), count_dict)
     rem = facts.get("remaining_daily_budget") or {}
-    cands = facts.get("next_meal_suggestions") or []
-    cand_md = "\n".join(
-        f"- **{m['name']}** (~{m['portion_g']}g): ~{m['calories_kcal']} kcal · {m['protein_g']}g Protein"
-        for m in cands[:2]
-    )
+    rem_k = float(rem.get("remaining_kcal", 0) or 0)
+    rem_p = float(rem.get("remaining_protein_g", 0) or 0)
+    goal_k = ((state or {}).get("user_profile") or {}).get("goal", "maintain")
+    excl = set(count_dict.keys()) if isinstance(count_dict, dict) else set()
+    sug_md = format_remaining_meals_md(rem_k, rem_p, goal=goal_k, exclude_dishes=excl, single_limit=2)
     return (
         f"### 🥗 Tóm Tắt Dinh Dưỡng (Rule Engine)\n"
         f"- **Bữa vừa quét:** `{total_nutrition.get('Calories', 0):.0f} kcal` | "
         f"`Protein {total_nutrition.get('Protein', 0):.1f}g` | "
         f"`Carb {total_nutrition.get('Carbs', 0):.1f}g` | `Béo {total_nutrition.get('Fat', 0):.1f}g`\n"
-        + (f"- **Còn lại trong ngày:** `{rem.get('remaining_kcal', 0):.0f} kcal` · thiếu `{rem.get('remaining_protein_g', 0):.1f}g` Protein\n" if rem else "")
-        + (f"\n**Gợi ý bữa tiếp theo (CSDL NIN):**\n{cand_md}\n" if cand_md else "")
+        + (f"- **Còn lại trong ngày:** `{rem_k:.0f} kcal` · thiếu `{rem_p:.1f}g` Protein\n" if rem else "")
+        + (f"\n{sug_md}\n" if sug_md else "")
         + "\n💡 *Sang tab **💬 Tư vấn dinh dưỡng** để trò chuyện sâu hơn với **Qwen3.5-4B** về bữa ăn vừa quét.*"
     )
 
@@ -1834,11 +1856,20 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
         rem_protein = max(0.0, round(target_protein - tot_p, 1))
 
         exclude_set = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
-        cands = suggest_next_meals(rem_kcal, rem_protein, goal_key, exclude_dishes=exclude_set, limit=3)
+        meal_plan = plan_remaining_meals(rem_kcal, rem_protein, goal_key, exclude_dishes=exclude_set, limit=3)
+        cands = meal_plan["single_options"]
         cand_lines = "\n".join(
-            f"- {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
-            for m in cands
+            f"- Lựa chọn {idx + 1} (chỉ ăn 1 món này cho 1 bữa): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
+            for idx, m in enumerate(cands)
         )
+        pair_txt = ""
+        if meal_plan.get("two_meal_plan"):
+            m1, m2 = meal_plan["two_meal_plan"]
+            pair_txt = (
+                f"\n[CẶP 2 BỮA CÂN ĐỐI KHÔNG VƯỢT QUÁ ĐẠM ({meal_plan['pair_total_kcal']:.0f} kcal, {meal_plan['pair_total_protein']:.1f}g Protein vs thiếu {rem_protein:.1f}g)]:\n"
+                f"- Bữa tiếp theo: {m1['name']} (~{m1['portion_g']}g): {m1['calories_kcal']} kcal, {m1['protein_g']}g Protein\n"
+                f"- Bữa còn lại: {m2['name']} (~{m2['portion_g']}g): {m2['calories_kcal']} kcal, {m2['protein_g']}g Protein"
+            )
         items_desc = "\n".join(
             f"- {it.get('name')}: {round(float(it.get('mass') or 0), 1)}g ({round(float((it.get('nutrition') or {}).get('Calories', 0)), 1)} kcal)"
             for it in last_items
@@ -1853,11 +1884,11 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             f"Tổng: {tot_kcal:.1f} kcal (Protein {tot_p:.1f}g, Fat {tot_f:.1f}g, Carb {tot_c:.1f}g).\n"
             f"[PHÉP TRỪ MỤC TIÊU NGÀY ({goal_str}, mục tiêu đạm {target_protein:.0f}g, chất béo giới hạn {target_fat:.0f}g)]:\n"
             f"{diff_note}.\n"
-            f"[THỰC ĐƠN VIỆT NAM CHUẨN CSDL NIN ĐƯỢC GỢI Ý CHO PHẦN CÒN LẠI TRONG NGÀY]:\n{cand_lines}\n"
+            f"[LỰA CHỌN ĐƠN LẺ TỪ CSDL NIN]:\n{cand_lines}{pair_txt}\n"
             f"QUY TẮC BẮT BUỘC: Trả lời rõ 3 mục:\n"
             f"1) Nhận xét bữa vừa quét.\n"
-            f"2) Ghi rõ phép trừ calo & protein còn lại trong ngày ({target_kcal:.0f} - {tot_kcal:.1f} = {rem_kcal:.1f} kcal).\n"
-            f"3) Chọn 2–3 món Việt cụ thể từ danh sách CSDL NIN trên để gợi ý cho các bữa tiếp theo trong ngày sao cho đủ mục tiêu (KHÔNG bịa tên món lạ)."
+            f"2) Ghi rõ phép trừ calo & protein còn lại trong ngày ({target_kcal:.0f} - {tot_kcal:.1f} = {rem_kcal:.1f} kcal; thiếu {rem_protein:.1f}g Protein).\n"
+            f"3) Đề xuất thực đơn từ danh sách CSDL NIN trên: nếu đưa các món đơn lẻ PHẢI ghi rõ chữ 'Hoặc' giữa từng lựa chọn để người dùng biết chỉ chọn 1; nếu gợi ý 2 bữa cho cả ngày còn lại thì dùng cặp 2 bữa cân đối để tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g (tránh dư thừa đạm; phần calo thiếu nhẹ có thể bù bằng trái cây/rau/tinh bột vừa đủ)."
         )
     elif user_rda:
         target_kcal = float(user_rda.get("Calories", 2000.0))
@@ -1865,10 +1896,10 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
         goal_key = user_profile.get("goal", "maintain")
         cands = suggest_next_meals(target_kcal * 0.4, target_protein * 0.4, goal_key, limit=3)
         cand_lines = "\n".join(
-            f"- {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
-            for m in cands
+            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+            for idx, m in enumerate(cands)
         )
-        meal_context = f"\n\n[MỤC TIÊU NGÀY]: {target_kcal:.0f} kcal, {target_protein:.0f}g Protein.\n[GỢI Ý CSDL NIN]:\n{cand_lines}"
+        meal_context = f"\n\n[MỤC TIÊU NGÀY]: {target_kcal:.0f} kcal, {target_protein:.0f}g Protein.\n[GỢI Ý CSDL NIN (chỉ chọn 1 cho mỗi bữa)]:\n{cand_lines}"
 
     sys_ctx = (
         "Bạn là chuyên gia tư vấn dinh dưỡng ẩm thực Việt Nam (trả lời hoàn toàn bằng tiếng Việt, khoa học, súc tích, không bịa đặt tên món).\n"
@@ -1878,7 +1909,7 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
     api_msgs = [{"role": "system", "content": sys_ctx}] + [
         {"role": m["role"], "content": m["content"]} for m in new_hist
     ]
-    ans = _call_llm(api_msgs, preferred=llm_choice, max_new_tokens=300)
+    ans = _call_llm(api_msgs, preferred=llm_choice, max_new_tokens=220)
     if not ans:
         tot_c = float((last_nutri or {}).get("Calories", 0.0))
         tot_p = float((last_nutri or {}).get("Protein", 0.0))
@@ -1886,10 +1917,13 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
         tgt_p = float(user_rda.get("Protein", 60.0))
         rem_c = max(0.0, tgt_c - tot_c)
         rem_p = max(0.0, tgt_p - tot_p)
-        rem = suggest_next_meals(rem_c, rem_p, user_profile.get("goal", "maintain"), limit=3)
-        sug_lines = "\n".join(
-            f"- **{m['name']}** (~{m['portion_g']}g): ~{m['calories_kcal']} kcal · {m['protein_g']}g Protein"
-            for m in rem
+        excl = set(last_dishes.keys()) if isinstance(last_dishes, dict) else set()
+        sug_md = format_remaining_meals_md(
+            rem_c if last_nutri else tgt_c * 0.4,
+            rem_p if last_nutri else tgt_p * 0.4,
+            user_profile.get("goal", "maintain"),
+            exclude_dishes=excl if last_nutri else None,
+            single_limit=3,
         )
         calc_line = (
             f"**Phép trừ mục tiêu ngày:** `{tgt_c:.0f} − {tot_c:.0f} = {rem_c:.0f} kcal` còn lại · thiếu `{rem_p:.1f}g` Protein\n"
@@ -1900,7 +1934,7 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             "*(Hiện ZeroGPU Qwen3.5 tạm bận hoặc chưa cấu hình API Key — hiển thị tính toán trực tiếp từ Rule Engine)*\n\n"
             + (f"**Bữa vừa quét:** `{tot_c:.0f} kcal` · `{tot_p:.1f}g Protein`\n" if last_nutri else "")
             + calc_line
-            + f"\n**Gợi ý các món tiếp theo trong ngày (CSDL NIN):**\n{sug_lines}"
+            + f"\n{sug_md}"
         )
 
     new_hist.append({"role": "assistant", "content": ans})

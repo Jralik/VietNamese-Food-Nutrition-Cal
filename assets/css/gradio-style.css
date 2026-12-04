@@ -400,6 +400,14 @@ input[type="radio"]:checked {
     border-radius: var(--radius-md) !important;
     color: var(--text-muted) !important;
 }
+[data-testid="gallery"] > label,
+[data-testid="image"] > label {
+    padding: 8px 12px 4px 12px !important;
+    margin-bottom: 0 !important;
+}
+[data-testid="image"] img {
+    object-fit: contain !important;
+}
 
 /* Gallery 1-6 ảnh: bung đủ toàn bộ không thanh trượt dọc; 7+ ảnh: gọn có thanh trượt */
 .fd-gallery-expanded,
@@ -414,9 +422,25 @@ input[type="radio"]:checked {
 .fd-gallery-expanded .grid-container {
     grid-auto-rows: auto !important;
 }
-.fd-gallery-expanded .thumbnail-lg > img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover !important;
+.fd-gallery-expanded .thumbnail-lg,
+.fd-gallery-expanded .grid-container > button,
+.fd-gallery-scroll .thumbnail-lg,
+.fd-gallery-scroll .grid-container > button {
+    height: auto !important;
+    aspect-ratio: auto !important;
+    background: #14100C !important;
+}
+.fd-gallery-expanded .thumbnail-lg > img,
+.fd-gallery-expanded .grid-container img,
+.fd-gallery-scroll .thumbnail-lg > img,
+.fd-gallery-scroll .grid-container img {
+    aspect-ratio: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 380px !important;
+    object-fit: contain !important;
+    display: block !important;
+    background: #14100C !important;
 }
 .fd-gallery-scroll .grid-wrap {
     max-height: 440px !important;
