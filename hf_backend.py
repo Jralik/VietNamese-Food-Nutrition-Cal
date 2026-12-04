@@ -45,6 +45,7 @@ import pipeline_config as pc
 import ui_components as ui
 from class_names import class_names
 from nutrition_rule_engine import (
+    _dish_prompt_label,
     build_structured_facts,
     calculate_bmi,
     calculate_bmr_mifflin_st_jeor,
@@ -1844,16 +1845,22 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
         meal_plan = plan_remaining_meals(rem_kcal, rem_protein, goal_key, exclude_dishes=exclude_set, limit=3)
         cands = meal_plan["single_options"]
         cand_lines = "\n".join(
-            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
+            f"- Lựa chọn {idx + 1} (hoặc): {_dish_prompt_label(m)}: {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
             for idx, m in enumerate(cands)
         )
         pair_txt = ""
-        if meal_plan.get("two_meal_plan"):
-            m1, m2 = meal_plan["two_meal_plan"]
+        m_plan = meal_plan.get("multi_meal_plan") or meal_plan.get("two_meal_plan") or []
+        if m_plan:
+            mp_k = meal_plan.get("multi_total_kcal", meal_plan.get("pair_total_kcal", 0.0))
+            mp_p = meal_plan.get("multi_total_protein", meal_plan.get("pair_total_protein", 0.0))
+            slot_lbls = ["Bữa chính 1 (Trưa)", "Bữa chính 2 (Tối)", "Bữa còn lại (Sáng/Phụ)"] if len(m_plan) >= 3 else ["Bữa tiếp theo", "Bữa còn lại"]
+            m_lines = "\n".join(
+                f"- {slot_lbls[idx]}: {_dish_prompt_label(m)}: {m['calories_kcal']} kcal, {m['protein_g']}g Protein"
+                for idx, m in enumerate(m_plan[:len(slot_lbls)])
+            )
             pair_txt = (
-                f"\n[CẶP 2 BỮA CÂN ĐỐI KHÔNG VƯỢT QUÁ ĐẠM ({meal_plan['pair_total_kcal']:.0f} kcal, {meal_plan['pair_total_protein']:.1f}g Protein vs thiếu {rem_protein:.1f}g)]:\n"
-                f"- Bữa tiếp theo: {m1['name']} ({m1['portion_g']}g): {m1['calories_kcal']} kcal, {m1['protein_g']}g Protein\n"
-                f"- Bữa còn lại: {m2['name']} ({m2['portion_g']}g): {m2['calories_kcal']} kcal, {m2['protein_g']}g Protein"
+                f"\n[PHƯƠNG ÁN {len(m_plan)} BỮA CÂN ĐỐI ({mp_k:.0f} kcal, {mp_p:.1f}g Protein vs thiếu {rem_protein:.1f}g)]:\n"
+                f"{m_lines}"
             )
         items_desc = "\n".join(
             f"- {it.get('name')}: {round(float(it.get('mass') or 0), 1)}g ({round(float((it.get('nutrition') or {}).get('Calories', 0)), 1)} kcal)"
@@ -1873,17 +1880,17 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             f"QUY TẮC TRÌNH BÀY (viết đủ 3 mục với đúng 3 tiêu đề dưới đây, giữ tiêu đề sạch đẹp không thêm ghi chú ngoặc đơn, không dùng dấu backtick):\n"
             f"- Tiêu đề '### 1. Nhận xét bữa vừa quét': viết đúng 2 câu ngắn nêu {tot_kcal} kcal (chiếm {pct_kcal}% mục tiêu ngày) và cân bằng chất dinh dưỡng.\n"
             f"- Tiêu đề '### 2. Phép trừ calo & protein còn lại': 2 gạch đầu dòng ghi đúng {tgt_kcal} - {tot_kcal} = {rem_kcal:.0f} kcal còn lại và thiếu {rem_protein:.1f}g Protein ({tgt_protein:.1f} - {tot_p:.1f}).\n"
-            f"- Tiêu đề '### 3. Gợi ý các món ăn tiếp theo trong ngày': liệt kê tên món, khối lượng (g), kcal, g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI viết chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g."
+            f"- Tiêu đề '### 3. Gợi ý các món ăn tiếp theo trong ngày': BẮT BUỘC ghi rõ định lượng từng thành phần (ví dụ: 150g cơm (1 chén) + 150g thịt/ức gà + 100g rau xanh) từ [PHƯƠNG ÁN {len(m_plan) or 2} BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI viết chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g."
         )
     elif user_rda:
         day_plan = plan_full_day_menu(tgt_kcal, tgt_protein, goal=goal_key)
         day_lines = "\n".join(
-            f"- {slot}: {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+            f"- {slot}: {_dish_prompt_label(m)}: {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
             for slot, m in (day_plan.get("meals") or [])
         )
         cands = suggest_next_meals(tgt_kcal * 0.4, tgt_protein * 0.4, goal_key, limit=3)
         cand_lines = "\n".join(
-            f"- Lựa chọn đơn {idx + 1}: {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+            f"- Lựa chọn đơn {idx + 1}: {_dish_prompt_label(m)}: {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
             for idx, m in enumerate(cands)
         )
         goal_str = GOAL_VI.get(goal_key, str(goal_key))
@@ -1891,7 +1898,7 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             f"\n\n[MỤC TIÊU NGÀY ({goal_str})]: {tgt_kcal} kcal, {tgt_protein:.0f}g Protein.\n"
             f"[THỰC ĐƠN MẪU CẢ NGÀY TỪ CSDL NIN ({day_plan.get('total_kcal', 0):.0f} kcal, {day_plan.get('total_protein', 0):.1f}g Protein)]:\n{day_lines}\n"
             f"[MỘT SỐ MÓN ĐƠN LẺ THAM KHẢO]:\n{cand_lines}\n"
-            f"QUY TẮC: Nếu người dùng hỏi thực đơn cả ngày/theo mục tiêu, BẮT BUỘC liệt kê đủ Bữa sáng, Bữa trưa, Bữa tối (và Bữa phụ nếu có) từ [THỰC ĐƠN MẪU CẢ NGÀY] sao cho gần mục tiêu {tgt_kcal} kcal · {tgt_protein:.0f}g Protein (KHÔNG đưa 2 bữa 500 kcal cho cả ngày). Dùng tên món & số liệu CSDL NIN."
+            f"QUY TẮC: Nếu người dùng hỏi thực đơn cả ngày/theo mục tiêu, BẮT BUỘC liệt kê đủ Bữa sáng, Bữa trưa, Bữa tối (và Bữa phụ nếu có) từ [THỰC ĐƠN MẪU CẢ NGÀY], giữ nguyên định lượng chi tiết cơm/thịt/rau từng phần sao cho gần mục tiêu {tgt_kcal} kcal · {tgt_protein:.0f}g Protein."
         )
 
     sys_ctx = (
