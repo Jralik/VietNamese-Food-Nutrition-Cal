@@ -1048,10 +1048,10 @@ def _find_est(ests, bbox):
 
 
 def _single_scan_core_impl(pil_img: Image.Image, conf: float, use_ensemble: bool, seg_backend: str):
-    """Lõi nhận diện YOLO + phân đoạn 3D Depth (gọi trực tiếp trong GPU worker hoặc CPU fallback)."""
+    """Lõi nhận diện YOLO + phân đoạn 3D Depth (khớp giới hạn 2000px của localhost)."""
     pil_upright = ImageOps.exif_transpose(pil_img.convert("RGB"))
     vol_src = pil_upright.copy()
-    vol_src.thumbnail((1024, 1024))
+    vol_src.thumbnail((2000, 2000))
 
     t0 = time.time()
     detected = _run_detector(vol_src, conf, use_ensemble)
@@ -1352,8 +1352,8 @@ def run_single_scan(
             "Món ăn": g["display_name"],
             "Tin cậy (%)": g["conf"],
             "Khẩu phần": gs,
-            "Khối lượng (g)": f"{g['mass_g']:.0f} ± {g['mass_std_g']:.0f} g" if g["has_volume"] else "—",
-            "Thể tích (cm³)": f"{g['volume_cm3']:.0f} cm³" if g["has_volume"] else "—",
+            "Khối lượng (g)": f"{g['mass_g']:.0f} ± {g['mass_std_g']:.0f} g" if g["has_volume"] else "Cần ArUco",
+            "Thể tích (cm³)": f"{g['volume_cm3']:.0f} cm³" if g["has_volume"] else "Cần ArUco",
             "Calo (kcal)": round(float(gn.get("Calories", 0) or 0), 1),
             "Protein (g)": round(float(gn.get("Protein", 0) or 0), 1),
             "Carb (g)": round(float(gn.get("Carbs", 0) or 0), 1),
@@ -1578,7 +1578,7 @@ def run_multiview_scan(
             tot_nutr[k] += float(item_n.get(k, 0.0) or 0.0)
         cons_items.append({
             "Món ăn": cn, "Xuất hiện": f"{len(vals)}/{n_views} góc", "Tin cậy TB (%)": avg_c,
-            "Khối lượng trung vị (g)": med_m, "Thể tích (cm³)": med_v if med_v is not None else "—",
+            "Khối lượng trung vị (g)": med_m, "Thể tích (cm³)": med_v if med_v is not None else "Cần ArUco",
             "Calo (kcal)": round(float(item_n.get("Calories", 0)), 1),
             "Protein (g)": round(float(item_n.get("Protein", 0)), 1),
             "Carb (g)": round(float(item_n.get("Carbs", 0)), 1),
