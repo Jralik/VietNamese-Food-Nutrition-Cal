@@ -50,8 +50,10 @@ from nutrition_rule_engine import (
     calculate_bmr_mifflin_st_jeor,
     calculate_daily_energy_target,
     ensure_complete_meal_suggestions,
+    format_full_day_menu_md,
     format_remaining_meals_md,
     get_llm_advisory_contract,
+    plan_full_day_menu,
     plan_remaining_meals,
     suggest_next_meals,
 )
@@ -1347,15 +1349,7 @@ def run_single_scan(
             ing = ", ".join(f"{ci['class_name'].split('(')[0].strip()} ({ci['conf']}%)" for ci in g["contained_ingredients"])
             note += (f"<br>" if note else "") + f"<span class='portion-data-note'>🧩 Đã gộp: {ing}</span>"
         thumbs = g["thumbs"][0] if g["thumbs"] else ""
-        item_cal = round(float(gn.get("Calories", 0) or 0))
-        item_summary = f"🍜 {g['display_name']} · {g['conf']}% — {item_cal} kcal"
-        card_html = ui.dish_card(g["display_name"], g["conf"], gs, thumbs, chips, note)
-        dish_cards_html.append(
-            f'<details class="fd-dish-expander">'
-            f'<summary class="fd-dish-summary">{item_summary}</summary>'
-            f'<div class="fd-dish-body">{card_html}</div>'
-            f'</details>'
-        )
+        dish_cards_html.append(ui.dish_card(g["display_name"], g["conf"], gs, thumbs, chips, note))
         nutrition_data.append({
             "Món ăn": g["display_name"],
             "Tin cậy (%)": g["conf"],
@@ -1373,7 +1367,7 @@ def run_single_scan(
     donut_fig = ui.donut_macro_fig(total_nutrition["Protein"], total_nutrition["Fat"], total_nutrition["Carbs"], total_nutrition["Calories"])
     rda_html = ui.rda_panel(total_nutrition, (state or {}).get("user_rda"))
     df_out = pd.DataFrame(nutrition_data)
-    cards_out = "".join(dish_cards_html) if dish_cards_html else ""
+    cards_out = f'<div class="result-panel">{"".join(dish_cards_html)}</div>' if dish_cards_html else ""
 
     # Gallery ảnh phân tích 3D (mask overlay, depth, scale)
     vis_gallery = []
@@ -1882,12 +1876,23 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             f"- Tiêu đề '### 3. Gợi ý các món ăn tiếp theo trong ngày': liệt kê tên món, khối lượng (g), kcal, g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI viết chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g."
         )
     elif user_rda:
+        day_plan = plan_full_day_menu(tgt_kcal, tgt_protein, goal=goal_key)
+        day_lines = "\n".join(
+            f"- {slot}: {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+            for slot, m in (day_plan.get("meals") or [])
+        )
         cands = suggest_next_meals(tgt_kcal * 0.4, tgt_protein * 0.4, goal_key, limit=3)
         cand_lines = "\n".join(
-            f"- Lựa chọn {idx + 1} (hoặc): {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+            f"- Lựa chọn đơn {idx + 1}: {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
             for idx, m in enumerate(cands)
         )
-        meal_context = f"\n\n[MỤC TIÊU NGÀY]: {tgt_kcal} kcal, {tgt_protein:.0f}g Protein.\n[GỢI Ý CSDL NIN (chỉ chọn 1 cho mỗi bữa)]:\n{cand_lines}"
+        goal_str = GOAL_VI.get(goal_key, str(goal_key))
+        meal_context = (
+            f"\n\n[MỤC TIÊU NGÀY ({goal_str})]: {tgt_kcal} kcal, {tgt_protein:.0f}g Protein.\n"
+            f"[THỰC ĐƠN MẪU CẢ NGÀY TỪ CSDL NIN ({day_plan.get('total_kcal', 0):.0f} kcal, {day_plan.get('total_protein', 0):.1f}g Protein)]:\n{day_lines}\n"
+            f"[MỘT SỐ MÓN ĐƠN LẺ THAM KHẢO]:\n{cand_lines}\n"
+            f"QUY TẮC: Nếu người dùng hỏi thực đơn cả ngày/theo mục tiêu, BẮT BUỘC liệt kê đủ Bữa sáng, Bữa trưa, Bữa tối (và Bữa phụ nếu có) từ [THỰC ĐƠN MẪU CẢ NGÀY] sao cho gần mục tiêu {tgt_kcal} kcal · {tgt_protein:.0f}g Protein (KHÔNG đưa 2 bữa 500 kcal cho cả ngày). Dùng tên món & số liệu CSDL NIN."
+        )
 
     sys_ctx = (
         "Bạn là chuyên gia tư vấn dinh dưỡng ẩm thực Việt Nam (trả lời hoàn toàn bằng tiếng Việt, khoa học, súc tích, không bịa đặt tên món).\n"
@@ -1898,31 +1903,36 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
         {"role": m["role"], "content": m["content"]} for m in new_hist
     ]
     ans = _call_llm(api_msgs, preferred=llm_choice, max_new_tokens=650)
-    if ans and last_nutri:
+    if ans:
         ans = ensure_complete_meal_suggestions(
             ans,
-            rem_kcal,
-            rem_protein,
+            rem_kcal if last_nutri else float(tgt_kcal),
+            rem_protein if last_nutri else tgt_protein,
             goal=goal_key,
-            exclude_dishes=exclude_set,
+            exclude_dishes=exclude_set if last_nutri else None,
             user_prompt=text,
+            full_day_mode=not bool(last_nutri),
         )
-    elif not ans:
+    else:
         tot_c = int(round(float((last_nutri or {}).get("Calories", 0.0) or 0.0)))
         tot_p = round(float((last_nutri or {}).get("Protein", 0.0) or 0.0), 1)
         rem_c = float(max(0, tgt_kcal - tot_c))
         rem_p = max(0.0, round(tgt_protein - tot_p, 1))
-        sug_md = format_remaining_meals_md(
-            rem_c if last_nutri else tgt_kcal * 0.4,
-            rem_p if last_nutri else tgt_protein * 0.4,
-            goal_key,
-            exclude_dishes=exclude_set if last_nutri else None,
-            single_limit=3,
+        sug_md = (
+            format_remaining_meals_md(
+                rem_c,
+                rem_p,
+                goal_key,
+                exclude_dishes=exclude_set,
+                single_limit=3,
+            )
+            if last_nutri
+            else format_full_day_menu_md(tgt_kcal, tgt_protein, goal=goal_key)
         )
         calc_line = (
             f"**Phép trừ mục tiêu ngày:** {tgt_kcal} − {tot_c} = **{rem_c:.0f} kcal** còn lại · thiếu **{rem_p:.1f}g Protein**\n"
             if last_nutri
-            else f"**Mục tiêu ngày:** {tgt_kcal} kcal · {tgt_protein:.0f}g Protein\n"
+            else f"**Mục tiêu ngày ({GOAL_VI.get(goal_key, goal_key)}):** {tgt_kcal} kcal · {tgt_protein:.0f}g Protein\n"
         )
         ans = (
             "*(Hiện ZeroGPU Qwen3.5 tạm bận hoặc chưa cấu hình API Key — hiển thị tính toán trực tiếp từ Rule Engine)*\n\n"

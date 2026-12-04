@@ -641,56 +641,6 @@ td {
 .fd-chatbot .bubble-wrap {
     padding-top: 12px !important;
 }
-.fd-dish-expander {
-    background: rgba(255, 245, 230, 0.03);
-    border: 1px solid rgba(254, 197, 28, 0.32);
-    border-radius: 12px;
-    margin: 8px 0 10px 0;
-    overflow: hidden;
-    transition: border-color 0.16s ease, background 0.16s ease;
-}
-.fd-dish-expander:hover {
-    border-color: rgba(254, 197, 28, 0.65);
-}
-.fd-dish-expander[open] {
-    border-color: var(--amber-border);
-    background: var(--card);
-}
-.fd-dish-summary {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-}
-.fd-dish-summary::-webkit-details-marker {
-    display: none;
-}
-.fd-dish-summary::before {
-    content: "›";
-    display: inline-block;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--text-muted);
-    transition: transform 0.16s ease, color 0.16s ease;
-    margin-right: 4px;
-}
-.fd-dish-expander[open] .fd-dish-summary::before {
-    transform: rotate(90deg);
-    color: var(--amber);
-}
-.fd-dish-body {
-    padding: 4px 12px 12px 12px;
-}
-.fd-dish-body .dish-card {
-    margin-bottom: 0 !important;
-}
 .fd-chatbot .message.user {
     background: rgba(254, 197, 28, 0.14) !important;
     border: 1px solid var(--amber-border) !important;

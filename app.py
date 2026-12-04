@@ -259,11 +259,8 @@ def build_demo() -> gr.Blocks:
 
                                 gr.HTML('<div class="section-title">📋 Bảng dinh dưỡng chi tiết</div>')
                                 single_df_out = gr.Dataframe(interactive=False, wrap=True)
-                                gr.HTML(
-                                    '<div class="section-title">🍽️ Chi tiết từng món</div>'
-                                    '<div class="section-sub">Màu của chip thể hiện mức độ dinh dưỡng theo hệ thống đèn giao thông.</div>'
-                                )
-                                single_cards_html = gr.HTML()
+                                with gr.Accordion("🍽️ Chi tiết từng món & Đèn giao thông", open=False):
+                                    single_cards_html = gr.HTML()
 
                                 with gr.Row(elem_classes=["fd-dl-3row"]):
                                     dl_jpg = gr.DownloadButton("📷 Ảnh dự đoán (JPG)")
