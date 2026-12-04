@@ -655,16 +655,16 @@ def render_chat_tab():
                             )
                             cand_meals = meal_plan["single_options"]
                             cand_lines = "\n".join(
-                                f"- Lựa chọn {idx + 1} (chỉ ăn 1 món này cho 1 bữa): {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
+                                f"- Lựa chọn {idx + 1} (chỉ ăn 1 món này cho 1 bữa): {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g, Fat {m['fat_g']}g, Carb {m['carbs_g']}g"
                                 for idx, m in enumerate(cand_meals)
-                            ) or "- Lựa chọn 1: Rau luộc + Canh thanh đạm (~400g): 129.5 kcal, Protein 11.1g"
+                            ) or "- Lựa chọn 1: Rau luộc + Canh thanh đạm (400g): 129.5 kcal, Protein 11.1g"
                             pair_txt = ""
                             if meal_plan.get("two_meal_plan"):
                                 m1, m2 = meal_plan["two_meal_plan"]
                                 pair_txt = (
                                     f"\n[CẶP 2 BỮA CÂN ĐỐI KHÔNG VƯỢT QUÁ ĐẠM ({meal_plan['pair_total_kcal']:.0f} kcal, {meal_plan['pair_total_protein']:.1f}g Protein vs thiếu {rem_protein:.1f}g)]:\n"
-                                    f"- Bữa tiếp theo: {m1['name']} (~{m1['portion_g']}g): {m1['calories_kcal']} kcal, {m1['protein_g']}g Protein\n"
-                                    f"- Bữa còn lại: {m2['name']} (~{m2['portion_g']}g): {m2['calories_kcal']} kcal, {m2['protein_g']}g Protein"
+                                    f"- Bữa tiếp theo: {m1['name']} ({m1['portion_g']}g): {m1['calories_kcal']} kcal, {m1['protein_g']}g Protein\n"
+                                    f"- Bữa còn lại: {m2['name']} ({m2['portion_g']}g): {m2['calories_kcal']} kcal, {m2['protein_g']}g Protein"
                                 )
 
                             meal_context = (
@@ -692,7 +692,7 @@ def render_chat_tab():
                                 limit=3,
                             )
                             cand_lines = "\n".join(
-                                f"- {m['name']} (~{m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
+                                f"- {m['name']} ({m['portion_g']}g): {m['calories_kcal']} kcal, Protein {m['protein_g']}g"
                                 for m in cand_meals
                             )
                             meal_context = (

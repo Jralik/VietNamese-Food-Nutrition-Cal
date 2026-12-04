@@ -762,18 +762,18 @@ def format_remaining_meals_md(
     if remaining_kcal <= 80:
         parts.append(
             "**Gợi ý phần còn lại trong ngày:** Ngân sách calo hôm nay gần chạm ngưỡng — "
-            "chỉ nên bổ sung **Rau xanh luộc / Dưa leo** (~150g: ~35 kcal · 3g Protein) và nước lọc."
+            "chỉ nên bổ sung **Rau xanh luộc / Dưa leo** (150g: ≈ 35 kcal · 3g Protein) và nước lọc."
         )
         return "\n".join(parts)
 
     if plan["protein_status"] == "done":
         alt_lines = "\n".join(
-            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** **{m['name']}** (~{m['portion_g']}g): ~{m['calories_kcal']} kcal · {m['protein_g']}g Protein"
+            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** **{m['name']}** ({m['portion_g']}g): ≈ {m['calories_kcal']} kcal · {m['protein_g']}g Protein"
             for idx, m in enumerate(opts)
         )
         parts.append(
-            f"**Gợi ý bữa nhẹ tiếp theo** *(Protein hôm nay đã gần đủ — chỉ chọn **1** món nhẹ tránh dư đạm)*:\n{alt_lines}\n"
-            f"*(Nếu vẫn thiếu calo có thể thêm trái cây ít ngọt, khoai hoặc rau xanh thay vì ăn thêm nhiều thịt/cá).*"
+            f"**Gợi ý bữa nhẹ tiếp theo** *(Protein hôm nay đã gần đủ — chỉ chọn 1 món nhẹ tránh dư đạm)*:\n{alt_lines}\n\n"
+            f"*Lưu ý: nếu vẫn thiếu calo có thể thêm trái cây ít ngọt, khoai hoặc rau xanh thay vì ăn thêm nhiều thịt/cá.*"
         )
         return "\n".join(parts)
 
@@ -782,29 +782,29 @@ def format_remaining_meals_md(
         pk, pp = plan["pair_total_kcal"], plan["pair_total_protein"]
         spare_kcal = max(0.0, round(remaining_kcal - pk, 0))
         extra_note = (
-            f" Lượng calo còn lại (~{spare_kcal:.0f} kcal) nếu đói có thể bổ sung nhẹ bằng trái cây ít ngọt, cơm/khoai hoặc rau xanh — **không cần nạp thêm thịt/cá để tránh dư Protein**."
+            f"Lưu ý: lượng calo còn lại (≈ {spare_kcal:.0f} kcal) nếu đói có thể bổ sung nhẹ bằng trái cây ít ngọt, cơm/khoai hoặc rau xanh — không cần nạp thêm thịt/cá để tránh dư Protein."
             if spare_kcal >= 180
             else ""
         )
         pair_body = (
             f"**Phương án 2 bữa cân đối cho phần còn lại trong ngày** "
-            f"*(tổng cộng khoảng {pk:.0f} kcal · **{pp:.1f}g Protein**, khớp mức thiếu {remaining_protein_g:.1f}g, không dư thừa đạm)*:\n"
-            f"- **Bữa kế tiếp:** **{m1['name']}** (~{m1['portion_g']}g): ~{m1['calories_kcal']} kcal · {m1['protein_g']}g Protein\n"
-            f"- **Bữa còn lại:** **{m2['name']}** (~{m2['portion_g']}g): ~{m2['calories_kcal']} kcal · {m2['protein_g']}g Protein"
+            f"*(tổng cộng khoảng {pk:.0f} kcal · {pp:.1f}g Protein, khớp mức thiếu {remaining_protein_g:.1f}g, không dư thừa đạm)*:\n"
+            f"- **Bữa kế tiếp:** **{m1['name']}** ({m1['portion_g']}g): ≈ {m1['calories_kcal']} kcal · {m1['protein_g']}g Protein\n"
+            f"- **Bữa còn lại:** **{m2['name']}** ({m2['portion_g']}g): ≈ {m2['calories_kcal']} kcal · {m2['protein_g']}g Protein"
         )
-        if extra_note.strip():
-            pair_body += f"\n*{extra_note.strip()}*"
+        if extra_note:
+            pair_body += f"\n\n*{extra_note}*"
         parts.append(pair_body)
 
     if opts:
         alt_lines = "\n".join(
-            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** **{m['name']}** (~{m['portion_g']}g): ~{m['calories_kcal']} kcal · {m['protein_g']}g Protein"
+            f"- **{'Hoặc ' if idx > 0 else ''}Lựa chọn {idx + 1}:** **{m['name']}** ({m['portion_g']}g): ≈ {m['calories_kcal']} kcal · {m['protein_g']}g Protein"
             for idx, m in enumerate(opts)
         )
         header = (
-            "**Hoặc chỉ chọn 1 món đơn lẻ cho bữa tiếp theo** *(mỗi dòng là 1 phương án thay thế cho 1 bữa, **không** ăn gộp tất cả)*:"
+            "**Hoặc chỉ chọn 1 món đơn lẻ cho bữa tiếp theo** *(mỗi dòng là 1 phương án thay thế cho 1 bữa, không ăn gộp tất cả)*:"
             if pair
-            else f"**Gợi ý cho bữa còn lại trong ngày** *(chỉ chọn **1** trong các phương án thay thế bên dưới)*:"
+            else "**Gợi ý cho bữa còn lại trong ngày** *(chỉ chọn 1 trong các phương án thay thế bên dưới)*:"
         )
         parts.append(f"{header}\n{alt_lines}")
 
@@ -820,9 +820,12 @@ def ensure_complete_meal_suggestions(
     user_prompt: str = "",
 ) -> str:
     """Bảo đảm phản hồi LLM không bị cắt cụt hay bỏ sót mục 3 (gợi ý món ăn tiếp theo từ CSDL NIN)."""
+    import re as _re
     text = (reply_text or "").strip()
     if not text:
         return text
+    # Ngăn lỗi parser Markdown GFM hiểu nhầm cặp ký tự '~...~' thành gạch ngang chữ (strikethrough)
+    text = _re.sub(r"~(\s*\d)", r"≈ \1".replace("  ", " "), text)
 
     # Gỡ dấu backtick bị mở dở nếu model bị cắt ngang câu
     if text.count("`") % 2 == 1:
