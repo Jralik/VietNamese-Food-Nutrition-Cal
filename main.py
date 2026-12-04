@@ -919,15 +919,6 @@ def render_about_tab():
         "📖 Về FoodDetector",
         "Hệ thống nhận diện món ăn Việt Nam và phân tích dinh dưỡng tự động."), unsafe_allow_html=True)
 
-    st.markdown("""
-    <div class="about-callout">
-        <p><b>🍜 FoodDetector</b> kết hợp thị giác máy tính (nhận diện, phân đoạn, ước lượng chiều sâu 3D)
-        với dữ liệu dinh dưỡng chuẩn quốc gia (Viện Dinh dưỡng — NIN) để phân tích dinh dưỡng bữa ăn Việt Nam theo thời gian thực.</p>
-        <p>Ứng dụng hỗ trợ phân tích <b>ảnh đơn và đa góc chụp (Multi-View)</b>, đánh giá dinh dưỡng theo
-        <b>hệ thống đèn giao thông</b> và so sánh với nhu cầu hằng ngày (RDA) tính từ BMI/TDEE của người dùng.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
     st.markdown(ui.divider_dot("Kiến trúc xử lý 4 giai đoạn"), unsafe_allow_html=True)
     st.markdown(ui.pipeline_steps(), unsafe_allow_html=True)
 
