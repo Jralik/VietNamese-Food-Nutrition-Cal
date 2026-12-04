@@ -1868,10 +1868,10 @@ def chat_reply(user_msg: str, history: List[Dict[str, str]], llm_choice: str, st
             f"[PHÉP TRỪ MỤC TIÊU NGÀY ({goal_str}, mục tiêu đạm {tgt_protein:.1f}g, chất béo giới hạn {target_fat}g)]:\n"
             f"{diff_note}.\n"
             f"[LỰA CHỌN ĐƠN LẺ TỪ CSDL NIN]:\n{cand_lines}{pair_txt}\n"
-            f"QUY TẮC BẮT BUỘC (VIẾT ĐẦY ĐỦ 3 MỤC NGẮN GỌN, TUYỆT ĐỐI KHÔNG CẮT NGANG MỤC 3, KHÔNG DÙNG DẤU BACKTICK `):\n"
-            f"### 1. Nhận xét bữa vừa quét (2 câu ngắn, đúng tỷ lệ {pct_kcal}% mục tiêu ngày)\n"
-            f"### 2. Phép trừ calo & protein còn lại (2 dòng gạch đầu dòng: {tgt_kcal} - {tot_kcal} = {rem_kcal:.0f} kcal; {tgt_protein:.1f} - {tot_p:.1f} = {rem_protein:.1f}g Protein)\n"
-            f"### 3. Gợi ý các món ăn tiếp theo trong ngày (CSDL NIN): BẮT BUỘC liệt kê cụ thể tên món, khối lượng (g), kcal và g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI có chữ 'Hoặc' để biết chỉ chọn 1 món; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g."
+            f"QUY TẮC TRÌNH BÀY (viết đủ 3 mục với đúng 3 tiêu đề dưới đây, giữ tiêu đề sạch đẹp không thêm ghi chú ngoặc đơn, không dùng dấu backtick):\n"
+            f"- Tiêu đề '### 1. Nhận xét bữa vừa quét': viết đúng 2 câu ngắn nêu {tot_kcal} kcal (chiếm {pct_kcal}% mục tiêu ngày) và cân bằng chất dinh dưỡng.\n"
+            f"- Tiêu đề '### 2. Phép trừ calo & protein còn lại': 2 gạch đầu dòng ghi đúng {tgt_kcal} - {tot_kcal} = {rem_kcal:.0f} kcal còn lại và thiếu {rem_protein:.1f}g Protein ({tgt_protein:.1f} - {tot_p:.1f}).\n"
+            f"- Tiêu đề '### 3. Gợi ý các món ăn tiếp theo trong ngày': liệt kê tên món, khối lượng (g), kcal, g Protein từ [CẶP 2 BỮA CÂN ĐỐI] và/hoặc [LỰA CHỌN ĐƠN LẺ]; nếu nêu lựa chọn đơn lẻ PHẢI viết chữ 'Hoặc' giữa từng lựa chọn để biết chỉ chọn 1; tổng Protein KHÔNG vượt quá {rem_protein + 8:.0f}g."
         )
     elif user_rda:
         cands = suggest_next_meals(tgt_kcal * 0.4, tgt_protein * 0.4, goal_key, limit=3)
